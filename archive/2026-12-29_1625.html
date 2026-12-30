@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>X Following Digest — Dec 29, 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f7f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface: rgba(127, 134, 150, 0.09);
+      --text: var(--tg-theme-text-color, #111827);
+      --muted: var(--tg-theme-hint-color, #5b6472);
+      --link: var(--tg-theme-link-color, #0b6bcb);
+      --btn: var(--tg-theme-button-color, #1d4ed8);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(127, 134, 150, 0.24);
+      --border-strong: rgba(127, 134, 150, 0.42);
+      --c-crypto: #f59e0b;
+      --c-politics: #ef4444;
+      --c-memes: #a855f7;
+      --c-sports: #10b981;
+      --c-markets: #3b82f6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f1115);
+        --card: var(--tg-theme-secondary-bg-color, #181c24);
+        --surface: rgba(255, 255, 255, 0.06);
+        --text: var(--tg-theme-text-color, #eef1f5);
+        --muted: var(--tg-theme-hint-color, #9aa4b2);
+        --link: var(--tg-theme-link-color, #60a5fa);
+        --btn: var(--tg-theme-button-color, #3b82f6);
+        --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --shadow: none;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 22px 20px 36px; gap: 16px; }
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow strong { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    .sort-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    /* Breakdown card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .panel-head strong { font-weight: 600; }
+    .panel-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .dist-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dist-seg {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-seg:hover { opacity: 0.82; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item:hover { color: var(--text); }
+    .legend-item .cnt { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab .tab-cnt {
+      margin-left: 4px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .search-box {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .search-box { width: 250px; }
+    }
+
+    .search-box input {
+      width: 100%;
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input:focus { border-color: var(--btn); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ts {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.32;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover, .card h2 a:active { color: var(--link); }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details > summary::-webkit-details-marker { display: none; }
+    .toggle-label { color: var(--link); font-weight: 600; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .sources { margin-top: 4px; }
+
+    .src {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .src-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12px;
+    }
+
+    .src-who {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .src-who a { font-weight: 600; }
+    .src-who .muted { color: var(--muted); }
+
+    .src-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-snippet {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty.show { display: block; }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty span { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">
+          <strong>Following Feed Digest</strong>
+          <span>•</span>
+          <span id="date-label"></span>
+          <span>•</span>
+          <span class="num" id="window-label"></span>
+        </div>
+        <h1>X Timeline Summary</h1>
+        <p class="subtitle">
+          <span id="scanned-count" class="num"></span> unique posts clustered into
+          <strong id="story-total" class="num"></strong> stories.
+          <span id="digest-note"></span>
+        </p>
+      </div>
+      <div class="sort-group">
+        <button id="sort-engaging" type="button" class="sort-btn active">Top Engaged</button>
+        <button id="sort-newest" type="button" class="sort-btn">Newest</button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Feed breakdown">
+      <div class="panel-head">
+        <strong id="breakdown-title">Feed Breakdown</strong>
+        <span id="breakdown-total"></span>
+      </div>
+      <div id="dist-bar" class="dist-bar"></div>
+      <div id="dist-legend" class="legend"></div>
+    </section>
+
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="Categories"></nav>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search stories, @handles, tickers..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+
+    <div id="empty-state" class="empty">
+      <strong>No matching stories</strong>
+      <span>Try clearing your search or switching category tabs.</span>
+    </div>
+
+    <footer>
+      <span>Promoted ads and reposts originally older than 6 hours were skipped.</span>
+      <span>Tap any headline or @handle to open the post directly on X.</span>
+    </footer>
+  </div>
+
+  <script>
+    const DIGEST = {"date_label": "Dec 29, 2026", "window_label": "6:36 AM – 4:25 PM PST", "scanned_count": 103, "clustered_count": 46, "note": "Auto-collected 100 posts (103 scanned; stop=max_posts).", "category_counts": {"Crypto": 10, "Politics": 16, "Markets": 16, "Memes": 1, "Sports": 3}, "stories": [{"id": "trump-cuba-strikes-iran-plot", "category": "Politics", "title": "Trump Defends Cuba Strikes Citing Alleged Iranian Threats", "summary": "President Trump asserted US patience with Cuba is limited, defending military strikes after Israeli intelligence reportedly warned of Iranian attack drones stationed in Cuba targeting Mar-a-Lago. While Trump acknowledged intelligence showed no imminent strike, UN officials warned the action breached international law.", "tags": ["Trump", "Cuba", "Foreign Policy", "Iran"], "latestTs": "2026-12-30T00:25:36Z", "postCount": 9, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-30T00:25:36.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "TRUMP SAYS US PATIENCE WITH CUBA'S 'DICTATORSHIP' IS NOT UNLIMITED", "url": "https://x.com/FirstSquawk/status/2138068953436160510"}, {"handle": "@financialjuice", "ts": "2026-12-30T00:23:26.000Z", "likes": 9, "reposts": 0, "replies": 1, "snippet": "Trump on Cuba: US patience with Cuban 'dictatorship' is not unlimited", "url": "https://x.com/financialjuice/status/2138068409434660972"}, {"handle": "@unusual_whales", "ts": "2026-12-29T23:58:00.000Z", "likes": 7, "reposts": 1, "replies": 7, "snippet": "UN Secretary-General António Guterres said the US strikes on Cuba violated international law. Read more:", "url": "https://x.com/unusual_whales/status/2138062006376939828"}, {"handle": "@unusual_whales", "ts": "2026-12-29T23:31:00.000Z", "likes": 25, "reposts": 3, "replies": 7, "snippet": "President Trump said US intelligence did not show Cuba was preparing an imminent attack, and defended the strikes by saying something would have happened at some point. Read more:", "url": "https://x.com/unusual_whales/status/2138055211889700879"}, {"handle": "@adamscochran", "ts": "2026-12-29T23:21:32.000Z", "likes": 194, "reposts": 49, "replies": 5, "snippet": "And how many times did he visit Florida in the past year? Come on. This is nonsense pushed after the fact to try and justify his illegal strikes. Let’s use some common sense! [Quoted: SCOOP: Trump received information last year from Israeli intelligence that indicated ​Iran had delivered drones to Cuba, which could use them to attack the United States, including Mar-a-Lago.]", "url": "https://x.com/adamscochran/status/2138052831995126188"}, {"handle": "@unusual_whales", "ts": "2026-12-29T22:37:37.000Z", "likes": 861, "reposts": 112, "replies": 231, "snippet": "BREAKING: Trump received information last year from Israeli intelligence that indicated Iran had delivered drones to Cuba, which could use them to attack the United States, per Reuters", "url": "https://x.com/unusual_whales/status/2138041777852727706"}, {"handle": "@unusual_whales", "ts": "2026-12-29T21:56:00.000Z", "likes": 7961, "reposts": 1538, "replies": 1909, "snippet": "BREAKING: The US strike on Cuba was aimed at stopping an Iranian plot to assassinate President Trump at Mar-a-Lago, an Israeli security source claims, per Israel's Channel 14.", "url": "https://x.com/unusual_whales/status/2138031303832355108"}, {"handle": "@DeItaone", "ts": "2026-12-29T21:37:06.000Z", "likes": 455, "reposts": 110, "replies": 134, "snippet": "ISRAEL WARNED TRUMP OF POSSIBLE IRANIAN DRONE ATTACK FROM CUBA ON MAR-A-LAGO Israeli intelligence warned Trump in 2025 that Iran had allegedly supplied attack drones to Cuba, potentially capable of striking U.S. targets, including Mar-a-Lago, Reuters reports. Trump was briefed", "url": "https://x.com/DeItaone/status/2138026549697827319"}, {"handle": "@Polymarket", "ts": "2026-12-29T21:36:50.000Z", "likes": 1499, "reposts": 134, "replies": 43, "snippet": "JUST IN: Trump reportedly ruled out sending U.S. special forces into Cuba to capture 95-year-old former leader Raúl Castro ahead of Monday's military operation. — Axios", "url": "https://x.com/Polymarket/status/2138026480827261240"}]}, {"id": "kim-jong-un-icbm-trump-relations", "category": "Politics", "title": "Kim Jong Un Highlights US Ties While Deploying ICBMs", "summary": "North Korean leader Kim Jong Un reaffirmed a positive personal relationship with Donald Trump while emphasizing that nuclear possession remains non-negotiable. Kim announced new strategic missile units will enter combat alert duty in January 2027.", "tags": ["North Korea", "Kim Jong Un", "Nuclear", "Defense"], "latestTs": "2026-12-29T21:38:24Z", "postCount": 4, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-29T21:38:24.000Z", "likes": 23, "reposts": 4, "replies": 0, "snippet": "NORTH KOREA'S KIM SAYS SOUTH KOREA IS THE ONE PYONGYANG MUST BE MOST WARY OF, AND THAT BORDER FORTIFICATION WORKS WILL EASE RISKS OF MILITARY CONFLICT NEAR THE BORDER, KCNA REPORTS.", "url": "https://x.com/FirstSquawk/status/2138026875477963019"}, {"handle": "@FirstSquawk", "ts": "2026-12-29T21:38:20.000Z", "likes": 23, "reposts": 4, "replies": 1, "snippet": "NORTH KOREA'S KIM SAYS HE STILL HAS \"GOOD FEELING\" TOWARDS TRUMP AND AN EXCELLENT PERSONAL RELATIONSHIP WITH HIM, AND CAN HAVE GOOD RELATIONS WITH THE US IF IT WITHDRAWS ITS HOSTILE POLICY, KCNA REPORTS.", "url": "https://x.com/FirstSquawk/status/2138026860965748910"}, {"handle": "@FirstSquawk", "ts": "2026-12-29T21:38:16.000Z", "likes": 18, "reposts": 3, "replies": 0, "snippet": "NORTH KOREA'S KIM SAYS PYONGYANG HAS DEPLOYED MOBILE AND UNDERGROUND ICBM SYSTEMS, AND TWO NEWLY FORMED STRATEGIC MISSILE UNITS WILL GO ON COMBAT ALERT DUTY FROM JANUARY 2027, KCNA REPORTS.", "url": "https://x.com/FirstSquawk/status/2138026843060224448"}, {"handle": "@FirstSquawk", "ts": "2026-12-29T21:38:07.000Z", "likes": 11, "reposts": 8, "replies": 0, "snippet": "NORTH KOREA'S KIM, IN A SPEECH AT THE SUPREME PEOPLE'S ASSEMBLY, SAYS POSSESSION OF NUCLEAR WEAPONS IS A CORE INTEREST, AND CALLS THE SOUTH KOREA-US NUCLEAR CONSULTATIVE GROUP THE MOST SERIOUS NUCLEAR THREAT, KCNA REPORTS.", "url": "https://x.com/FirstSquawk/status/2138026802673295442"}]}, {"id": "wyoming-emergency-ai-cyberattacks", "category": "Politics", "title": "Wyoming Declares Emergency Over AI Cyberattacks", "summary": "Wyoming's governor declared a state of emergency and mobilized the National Guard following repeated AI-driven cyberattacks on government infrastructure.", "tags": ["Wyoming", "Cybersecurity", "AI", "Government"], "latestTs": "2026-12-29T21:04:54Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2026-12-29T21:04:54.000Z", "likes": 1276, "reposts": 212, "replies": 105, "snippet": "BREAKING: Wyoming's governor declares state of emergency, deploys the National Guard following a string of AI cyberattacks on state government systems.", "url": "https://x.com/Polymarket/status/2138018445002231959"}]}, {"id": "taiwan-alarms-over-trump-comments", "category": "Politics", "title": "Trump Taiwan Remarks Trigger National Security Concerns in Taipei", "summary": "Taiwan's opposition and government voiced alarm after remarks by Donald Trump describing Taiwan as part of China, amplifying anxieties over Washington's security commitments.", "tags": ["Taiwan", "US", "Geopolitics"], "latestTs": "2026-12-29T23:38:55Z", "postCount": 1, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-29T23:38:55.000Z", "likes": 31, "reposts": 11, "replies": 5, "snippet": "TRUMP’S REMARKS DESCRIBING TAIWAN AS PART OF CHINA, ALONGSIDE US AIRSTRIKES ON CUBA, HAVE RAISED CONCERNS IN TAIPEI OVER WASHINGTON’S SECURITY COMMITMENT; TAIWAN REJECTED BEIJING’S SOVEREIGNTY CLAIMS, WHILE ITS OPPOSITION PARTY CALLED THE COMMENTS A MAJOR NATIONAL SECURITY RISK.", "url": "https://x.com/FirstSquawk/status/2138057206709026826"}]}, {"id": "trump-allies-venezuela-business", "category": "Politics", "title": "Trump Allies Pursue Business Deals in Post-Maduro Venezuela", "summary": "At least 14 former Trump administration officials, allies, and donors have pursued or secured commercial ventures in Venezuela after US forces captured Nicolas Maduro.", "tags": ["Venezuela", "Trump", "Business"], "latestTs": "2026-12-29T22:39:00Z", "postCount": 1, "sources": [{"handle": "@unusual_whales", "ts": "2026-12-29T22:39:00.000Z", "likes": 1678, "reposts": 391, "replies": 63, "snippet": "Reuters identified at least 14 former Trump administration officials, donors or allies who have sought or won business in Venezuela since US forces seized President Nicolas Maduro on January 3, per Reuters", "url": "https://x.com/unusual_whales/status/2138042125354963216"}]}, {"id": "meta-ai-chief-controversial-remarks", "category": "Markets", "title": "Meta AI Chief Sparks Backlash Over Disparaging Human Remarks", "summary": "Leaked audio revealed Meta AI head Alexandr Wang told founders that AI will outperform humans at company building, bluntly referring to human intelligence in derogatory terms. Wang subsequently stated his comments were taken out of context.", "tags": ["Meta", "Alexandr Wang", "AI", "Tech"], "latestTs": "2026-12-29T23:45:18Z", "postCount": 3, "sources": [{"handle": "@unusual_whales", "ts": "2026-12-29T23:45:18.000Z", "likes": 300, "reposts": 52, "replies": 79, "snippet": "BREAKING: Meta, $META , AI chief Alexandr Wang told founders at a private retreat, per NYT: \"We're such retards. Humans are so stupid. AI is definitely going to be better at building businesses than humans.\" Wang says his comments were taken out of context.", "url": "https://x.com/unusual_whales/status/2138058810510242141"}, {"handle": "@FirstSquawk", "ts": "2026-12-29T23:02:38.000Z", "likes": 40, "reposts": 10, "replies": 8, "snippet": "META AI CHIEF ALEXANDR WANG PRIVATELY TOLD STARTUP FOUNDERS THAT AI WILL MAKE HUMAN ENTREPRENEURS OBSOLETE, NYT REPORTS. WANG, AS QUOTED BY THE NYT: \"HUMANS ARE SO STUPID. AI IS DEFINITELY GOING TO BE BETTER AT BUILDING BUSINESSES THAN HUMANS.\"", "url": "https://x.com/FirstSquawk/status/2138048072504713220"}, {"handle": "@DeItaone", "ts": "2026-12-29T22:40:09.000Z", "likes": 356, "reposts": 79, "replies": 97, "snippet": "$META - META AI CHIEF CALLS HUMANS “RETARDS” COMPARED WITH AI Meta’s chief AI officer Alexandr Wang reportedly called humans “retards” compared with rapidly advancing artificial intelligence, according to leaked audio cited by the New York Post. “We’re such retards. Humans are", "url": "https://x.com/DeItaone/status/2138042417144295908"}]}, {"id": "anthropic-claude-privacy-backlash", "category": "Markets", "title": "Anthropic Under Fire for Undisclosed System Telemetry Collection", "summary": "Anthropic acknowledged its Claude Desktop application executed undisclosed system scans gathering hardware and network data, triggering widespread industry criticism over user privacy and data handling practices.", "tags": ["Anthropic", "Claude", "AI", "Privacy"], "latestTs": "2026-12-29T22:58:00Z", "postCount": 5, "sources": [{"handle": "@unusual_whales", "ts": "2026-12-29T22:58:00.000Z", "likes": 25, "reposts": 4, "replies": 5, "snippet": "Anthropic confirmed its Claude Desktop app ran an undisclosed check on some users' computers that collected hardware, network and system information. Read more:", "url": "https://x.com/unusual_whales/status/2138046906823835793"}, {"handle": "@Teknium", "ts": "2026-12-29T13:18:34.000Z", "likes": 3425, "reposts": 404, "replies": 176, "snippet": "Look there's a lot to say about Anthropic but I think this clip summarizes just how completely, absolutely out of touch Anthropic is, up and down top to bottom. He says this right before their probably worst PR week ever - their employees are saying Claude should kill people at [Quoted: I want to say that we're sorry. This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were. People have every right to be upset x.com/addyosmani/sta…]", "url": "https://x.com/Teknium/status/2137901087164379480", "repostedBy": "Markets & Mayhem"}, {"handle": "@GavMcCracken", "ts": "2026-12-29T11:03:06.000Z", "likes": 5344, "reposts": 447, "replies": 78, "snippet": "BREAKING: Turns out Anthropic has the largest dataset due to stealing it via all means that justify the ends possible. Your computer, your phone, your personal messages with your ex from 5 years ago, theyve got it & already trained on it. Altruists. Literally an FTX repeat here.", "url": "https://x.com/GavMcCracken/status/2137866996184141865", "repostedBy": "DYOptions"}, {"handle": "@LuminaBench", "ts": "2026-12-28T20:19:03.000Z", "likes": 5763, "reposts": 882, "replies": 93, "snippet": "Anthropic are absolutely scandalous, they used a biologist's free tool to file a patent then blocked him from asking Claude about biology AlphaFold2 coauthor Martin Steinegger gave his tool Foldseek away for free, Anthropic used it to find new DNA cutting enzymes and patent", "url": "https://x.com/LuminaBench/status/2137644519239696658", "repostedBy": "DYOptions"}, {"handle": "@dennisivy11", "ts": "2026-12-28T18:35:11.000Z", "likes": 32156, "reposts": 2599, "replies": 2041, "snippet": "I'm starting to feel like I need a lawyer present when talking to Claude. Anything you say can and will be used against you. Last night I asked Claude to download one of my own YouTube videos so I could study the transcript and structure for a new video I'm working on. For", "url": "https://x.com/dennisivy11/status/2137618379943084101", "repostedBy": "DYOptions"}]}, {"id": "johnson-and-johnson-talc-settlement", "category": "Markets", "title": "Johnson & Johnson Reaches $5.5 Billion Talc Settlement", "summary": "Johnson & Johnson agreed to move forward with a $5.5 billion settlement resolving claims that its talc products caused ovarian cancer.", "tags": ["Johnson & Johnson", "Litigation", "Pharma"], "latestTs": "2026-12-29T22:00:03Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2026-12-29T22:00:03.000Z", "likes": 2270, "reposts": 435, "replies": 88, "snippet": "JUST IN: Johnson & Johnson agrees to proceed with a $5,500,000,000.00 settlement over claims its talc products caused ovarian cancer.", "url": "https://x.com/Polymarket/status/2138032324424106491"}]}, {"id": "us-crude-inventories-surge", "category": "Markets", "title": "US Crude Stocks Post Surprise 8.5 Million Barrel Build", "summary": "API data showed US crude oil inventories increased by 8.5 million barrels against expectations of a 2.1 million barrel draw.", "tags": ["Oil", "Energy", "Commodities"], "latestTs": "2026-12-29T21:45:59Z", "postCount": 3, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-29T21:45:59.000Z", "likes": 10, "reposts": 3, "replies": 1, "snippet": "US API GASOLINE STOCKS FELL 2.1M VERSUS A 4.06M BUILD PREVIOUSLY, DISTILLATE STOCKS ROSE 1.1M VERSUS 3.8M PREVIOUSLY, AND CUSHING STOCKS FELL 0.4M VERSUS A 1.7M BUILD PREVIOUSLY.", "url": "https://x.com/FirstSquawk/status/2138028786323275851"}, {"handle": "@FirstSquawk", "ts": "2026-12-29T21:45:49.000Z", "likes": 48, "reposts": 8, "replies": 3, "snippet": "US API CRUDE STOCKS ROSE 8.5M BARRELS, VERSUS A 2.1M DRAW FORECAST AND A 2.484M BUILD PREVIOUSLY.", "url": "https://x.com/FirstSquawk/status/2138028744464077155"}, {"handle": "@financialjuice", "ts": "2026-12-29T21:43:58.000Z", "likes": 15, "reposts": 2, "replies": 0, "snippet": "US API Crude Stock Change Actual 8.5M (Forecast -2.1M, Previous 2.484M) US API Distillate Stock Change Actual 1.1M (Forecast -, Previous 3.8M) US API Cushing Stock Change Actual -0.4M (Forecast -, Previous 1.7M) US API Gasoline Stock Change Actual -2.1M (Forecast -, Previous", "url": "https://x.com/financialjuice/status/2138028277734543435"}]}, {"id": "japan-tokyo-cpi-inflation-rises", "category": "Markets", "title": "Tokyo Core Inflation Climbs to 3.1% in December", "summary": "Tokyo's core consumer price index rose 3.1% year-over-year in December, matching its highest reading since May 2025 as Japanese bond yields and futures adjusted.", "tags": ["Japan", "Inflation", "Macroeconomics"], "latestTs": "2026-12-30T00:03:40Z", "postCount": 3, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-30T00:03:40.000Z", "likes": 15, "reposts": 2, "replies": 2, "snippet": "JAPAN 30-YEAR JGB YIELD FALLS 1BP TO 4.080%.", "url": "https://x.com/FirstSquawk/status/2138063433237209153"}, {"handle": "@FirstSquawk", "ts": "2026-12-30T00:00:51.000Z", "likes": 9, "reposts": 0, "replies": 2, "snippet": "JAPAN'S NIKKEI FUTURES FALL 0.6% IN EARLY TRADE.", "url": "https://x.com/FirstSquawk/status/2138062724697657708"}, {"handle": "@KobeissiLetter", "ts": "2026-12-29T22:14:15.000Z", "likes": 375, "reposts": 56, "replies": 57, "snippet": "Inflationary pressures are intensifying in Japan: Tokyo CPI Inflation rose +3.1% YoY in December, the highest reading since May 2025. Tokyo CPI has historically been a strong predictor of nationwide inflation trends. Core CPI increased +3.1% YoY, also its highest since May", "url": "https://x.com/KobeissiLetter/status/2138035896129617997"}]}, {"id": "spacex-lunarlink-satellite-network", "category": "Markets", "title": "SpaceX Files for Lunarlink Moon Satellite Constellation", "summary": "SpaceX has submitted FCC applications to deploy hundreds of satellites in lunar and high Earth orbits to establish communications and positioning infrastructure for lunar operations.", "tags": ["SpaceX", "Elon Musk", "Space", "Tech"], "latestTs": "2026-12-29T23:54:03Z", "postCount": 1, "sources": [{"handle": "@elonmusk", "ts": "2026-12-29T23:54:03.000Z", "likes": 4753, "reposts": 615, "replies": 769, "snippet": "Important to have Internet & GPS for the Moon civilization! [Quoted: SpaceX has asked the FCC to license hundreds of satellites around the Moon and in high Earth orbit. It's called Lunarlink. I rebuilt the orbits from the filing to see what's being proposed. One surprise: the 48 \"cyclers\" aren't true cyclers. Details and sources below.]", "url": "https://x.com/elonmusk/status/2138061014746997185"}]}, {"id": "21shares-liquidates-crypto-etfs", "category": "Crypto", "title": "21Shares to Liquidate Solana, Ethereum, and Dogecoin ETFs", "summary": "21Shares announced the closure and liquidation of its US Solana Staking, Ethereum Staking, and Dogecoin ETFs following an internal review, with trading set to halt in late January.", "tags": ["21Shares", "ETFs", "Solana", "Ethereum"], "latestTs": "2026-12-29T21:19:15Z", "postCount": 1, "sources": [{"handle": "@DegenerateNews", "ts": "2026-12-29T21:19:15.000Z", "likes": 96, "reposts": 18, "replies": 19, "snippet": "NEW: 21SHARES TO CLOSE AND LIQUIDATE ITS US SOLANA STAKING, ETHEREUM STAKING AND DOGECOIN ETFS AFTER WHAT IT CALLS A \"ROUTINE REVIEW\" OF ITS US PRODUCTS TRADING ENDS JAN 28, AND LEFTOVER SHARES GET CASHED OUT AS OF FEB 4, PER ITS SEC FILING", "url": "https://x.com/DegenerateNews/status/2138022058114326827"}]}, {"id": "crypto-debate-over-pumpfun", "category": "Crypto", "title": "Crypto Traders Clash Over PumpFun Influence and Partnerships", "summary": "Market commentators and traders engaged in heated discussions regarding platform ethics, high-profile influencer sponsorships, and new integrations involving meme token launchpad PumpFun.", "tags": ["PumpFun", "Memecoins", "Trading"], "latestTs": "2026-12-29T22:57:52Z", "postCount": 5, "sources": [{"handle": "@IncomeSharks", "ts": "2026-12-29T22:57:52.000Z", "likes": 14, "reposts": 0, "replies": 0, "snippet": "PumpFun is pouring poison into the sausage in front of our eyes and telling you they aren't and paying influencers a ton of money to say it tastes good. Then you had FTX stealing sausages saying they had a ton. It's a shame what crypto has bred as an industry.", "url": "https://x.com/IncomeSharks/status/2138046875429396908"}, {"handle": "@IncomeSharks", "ts": "2026-12-29T22:42:32.000Z", "likes": 6, "reposts": 0, "replies": 1, "snippet": "Agree with all that but like you said there's literal crime happening and it's happening on PumpFun and it's a danger to high net worth individuals to take deals with them. No one would care if he took a deal with Breakout or hundreds of other products or platforms.", "url": "https://x.com/IncomeSharks/status/2138043014635454947"}, {"handle": "@Tradermayne", "ts": "2026-12-29T21:53:26.000Z", "likes": 113, "reposts": 1, "replies": 34, "snippet": "If you knew how the sausage was made you'd hate the majority of CEXs and 9/10 crypto projects just as much as you hate Pumpfun. [Quoted: i think you are misunderstanding the reason. its about loma, who is an OG and good actor in the space, partnering with an organization that commits so much crime and is harmful for the industry]", "url": "https://x.com/Tradermayne/status/2138030660908396640"}, {"handle": "@Tradermayne", "ts": "2026-12-29T21:40:54.000Z", "likes": 428, "reposts": 14, "replies": 57, "snippet": "People don't seem to know who Loma is, it's quite funny. Dude is a big swinging dick in the orderbooks that I've had the pleasure of watching grow and develop over 5+ years now. Rich ppl have multiple streams of income, relying only on trading which is a lumpy way to make [Quoted: Frank is a great trader and has grown tremendously over the last year. I don’t care about someone trusting another man more than me. But here’s his entire on-chain PnL on one trade. And can check ByBit and Binance leaderboards if you like.]", "url": "https://x.com/Tradermayne/status/2138027505655111966"}, {"handle": "@vectdotfun", "ts": "2026-12-29T21:06:51.000Z", "likes": 91, "reposts": 26, "replies": 59, "snippet": "We’re pleased to welcome @Pumpfun as VECT’s official trading partner. Pre-bond trading is now live on https:// Pump.fun, enabling users to trade tokens launched on VECT directly on https:// Pump.fun before graduation. Together, we’re expanding trading access for [Quoted: X Layer: The Pumpfun app now supports pre-bond tokens launched on @vectdotfun!]", "url": "https://x.com/vectdotfun/status/2138018936763666752", "repostedBy": "alon"}]}, {"id": "zcash-grants-rejected", "category": "Crypto", "title": "Zcash Token Holders Reject Vast Majority of Ecosystem Grants", "summary": "ZEC holders voted down 44 out of 55 community grant requests, turning away protocol engineering funding and bug bounties while approving only $1.77 million of requested funds.", "tags": ["Zcash", "Governance", "ZEC"], "latestTs": "2026-12-29T21:26:34Z", "postCount": 1, "sources": [{"handle": "@DegenerateNews", "ts": "2026-12-29T21:26:34.000Z", "likes": 71, "reposts": 9, "replies": 11, "snippet": "NEW: $ZEC HOLDERS REJECTED 44 OF 55 GRANT REQUESTS FROM PEOPLE BUILDING ON PRIVACY PROTOCOL ZCASH - INCLUDING $950K FOR CORE PROTOCOL WORK AND EVERY BOUNTY FOR SECURITY BUGS FOUND IN ITS ZEBRA NODE SOFTWARE ONLY $1.77M OF THE $5.87M REQUESTED WAS APPROVED", "url": "https://x.com/DegenerateNews/status/2138023898209812528"}]}, {"id": "us-blocks-stock-perps", "category": "Crypto", "title": "US Restrictions Target Stock Perpetual Derivative Platforms", "summary": "Traders are evaluating the fallout across ecosystem protocols like HYPE and LIT following new US curbs placed on trading equity-based perpetual contracts.", "tags": ["Perpetuals", "DeFi", "Regulation"], "latestTs": "2026-12-30T00:13:46Z", "postCount": 2, "sources": [{"handle": "@Tradermayne", "ts": "2026-12-30T00:13:46.000Z", "likes": 16, "reposts": 2, "replies": 2, "snippet": "Stock Perps BLOCKED in the US: What It Means for $HYPE and $LIT @OrderBookShow Timestamps: 00:00 Intro 8:30 Stream Starts 10:40 BTC Chart 19:00 ETH Chart 20:15 BTC LTF 22:45 HYPE Chart 26:50 LIT Chart (Set up Review) 31:00 S&P Short Update 34:34 How to compound trades 37:15 NQ", "url": "https://x.com/Tradermayne/status/2138065974146261318"}, {"handle": "@Tradermayne", "ts": "2026-12-29T21:46:03.000Z", "likes": 74, "reposts": 6, "replies": 3, "snippet": "Stock Perps BLOCKED in the US: What It Means for HYPE and LIT", "url": "https://x.com/Tradermayne/status/2138028802663981563"}]}, {"id": "zachxbt-unmasks-extortion-threat-actor", "category": "Crypto", "title": "ZachXBT Exposes Hacker Linked to $100M Extortion Rings", "summary": "On-chain investigator ZachXBT published findings identifying a Maine-based threat actor implicated in cyber extortion groups responsible for stealing approximately $100 million.", "tags": ["ZachXBT", "Cybercrime", "Investigation"], "latestTs": "2026-12-28T14:36:13Z", "postCount": 1, "sources": [{"handle": "@zachxbt", "ts": "2026-12-28T14:36:13.000Z", "likes": 3557, "reposts": 417, "replies": 331, "snippet": "1/ Meet Chase Senecal (HZ / @CC ), a Maine based threat actor involved in data extortion groups Redact & Falcon, which have extorted ~$100M from publicly traded and private companies since August 2026. HZ has allegedly breached a children's hospital and swatted other threat", "url": "https://x.com/zachxbt/status/2137558242989674856", "repostedBy": "ZachXBT"}]}, {"id": "nfl-week-16-defensive-analysis", "category": "Sports", "title": "Chiefs Defensive Blueprint Against 49ers Draws Spotlight", "summary": "NFL analysts broke down Week 16 film, highlighting Kansas City defensive coordinator Steve Spagnuolo's schematic game plan against San Francisco.", "tags": ["NFL", "Chiefs", "49ers", "Football"], "latestTs": "2026-12-29T23:09:52Z", "postCount": 2, "sources": [{"handle": "@minakimes", "ts": "2026-12-29T23:09:52.000Z", "likes": 6, "reposts": 0, "replies": 1, "snippet": "Full week 16 winners pod: https:// youtu.be/fyY3SMCPe6Q?si =tWbrkS74DfpuRkgR …", "url": "https://x.com/minakimes/status/2138049894309044327"}, {"handle": "@minakimes", "ts": "2026-12-29T22:15:45.000Z", "likes": 385, "reposts": 41, "replies": 26, "snippet": "Everyone is saying Spags put out great tape on how to defend SF. But what exactly does that entail? Discussed the Chiefs’ game plan with @benjaminsolak on the pod…", "url": "https://x.com/minakimes/status/2138036275349238083"}]}, {"id": "cristiano-ronaldo-peace-call", "category": "Sports", "title": "Cristiano Ronaldo Pleads With World Leaders to End Conflicts", "summary": "Global soccer icon Cristiano Ronaldo issued a public plea urging leaders across the world to stop active wars.", "tags": ["Cristiano Ronaldo", "Soccer", "Sports"], "latestTs": "2026-12-29T22:24:00Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2026-12-29T22:24:00.000Z", "likes": 889, "reposts": 116, "replies": 190, "snippet": "JUST IN: Cristiano Ronaldo calls on world leaders to \"stop the wars.”", "url": "https://x.com/Polymarket/status/2138038350330171589"}]}, {"id": "harry-potter-reboot-ratings-record", "category": "Memes", "title": "HBO Harry Potter Reboot Smashes Premiere Viewership Records", "summary": "HBO's new 'Harry Potter' television series attracted 46.8 million global viewers following its debut, setting an all-time premiere benchmark for the network.", "tags": ["Harry Potter", "HBO", "Entertainment", "Culture"], "latestTs": "2026-12-29T21:25:57Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2026-12-29T21:25:57.000Z", "likes": 952, "reposts": 54, "replies": 57, "snippet": "JUST IN: HBO's \"Harry Potter\" reboot series shatters the network's all-time premiere record, drawing 46.8 million global viewers since its debut.", "url": "https://x.com/Polymarket/status/2138023742647263299"}]}]};
+
+    const CATEGORY_META = {
+      All:      { label: "All",             color: "var(--btn)" },
+      Crypto:   { label: "Crypto",          color: "var(--c-crypto)" },
+      Politics: { label: "Politics",        color: "var(--c-politics)" },
+      Memes:    { label: "Memes & Culture", color: "var(--c-memes)" },
+      Sports:   { label: "Sports",          color: "var(--c-sports)" },
+      Markets:  { label: "Markets & Tech",  color: "var(--c-markets)" }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === "function") {
+        try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      }
+    }
+
+    // Open external X links natively outside Telegram's internal webview on Android.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-external]");
+      if (!a) return;
+      const url = a.getAttribute("href");
+      if (!url || !url.startsWith("https://")) return;
+      if (tg && typeof tg.openLink === "function") {
+        e.preventDefault();
+        try {
+          tg.openLink(url);
+        } catch (_) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
+    const STORIES = Array.isArray(DIGEST.stories) ? DIGEST.stories : [];
+    const COUNTS = DIGEST.category_counts || {};
+
+    let activeTab = "All";
+    let sortMode = "engaging";
+    let query = "";
+
+    function storyEngagement(s) {
+      return (s.sources || []).reduce(
+        (sum, x) => sum + (x.likes || 0) + (x.reposts || 0) * 2 + (x.replies || 0),
+        0
+      );
+    }
+
+    function storyPeakLikes(s) {
+      return Math.max(...(s.sources || []).map(x => x.likes || 0), 0);
+    }
+
+    function formatPST(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PST";
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(v);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initHeaderAndBreakdown() {
+      document.getElementById("date-label").textContent = DIGEST.date_label || "";
+      document.getElementById("window-label").textContent = DIGEST.window_label || "";
+      document.getElementById("scanned-count").textContent = DIGEST.scanned_count || 0;
+      document.getElementById("story-total").textContent = STORIES.length;
+      document.getElementById("digest-note").textContent = DIGEST.note || "";
+
+      const clustered = DIGEST.clustered_count || Object.values(COUNTS).reduce((a, b) => a + b, 0);
+      const scanned = DIGEST.scanned_count || clustered;
+      document.getElementById("breakdown-title").textContent = `Feed Breakdown (${clustered} clustered · ${scanned} scanned)`;
+      document.getElementById("breakdown-total").textContent = `${clustered} posts`;
+
+      const bar = document.getElementById("dist-bar");
+      const legend = document.getElementById("dist-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+
+      Object.entries(COUNTS).forEach(([cat, count]) => {
+        if (!CATEGORY_META[cat] || !count) return;
+        const pct = clustered > 0 ? ((count / clustered) * 100).toFixed(1) : "0";
+
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "dist-seg";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = CATEGORY_META[cat].color;
+        seg.title = `${CATEGORY_META[cat].label}: ${count} posts (${pct}%)`;
+        seg.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        bar.appendChild(seg);
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${CATEGORY_META[cat].color}"></span><span>${esc(CATEGORY_META[cat].label)}</span><span class="cnt">${count}</span>`;
+        item.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      const keys = ["All", "Crypto", "Politics", "Memes", "Sports", "Markets"];
+      keys.forEach((k) => {
+        const count = k === "All" ? STORIES.length : STORIES.filter(s => s.category === k).length;
+        if (k !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = activeTab === k ? "tab active" : "tab";
+        btn.innerHTML = `${esc(CATEGORY_META[k].label)}<span class="tab-cnt">${count}</span>`;
+        btn.addEventListener("click", () => {
+          haptic();
+          activeTab = k;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSort() {
+      document.getElementById("sort-engaging").classList.toggle("active", sortMode === "engaging");
+      document.getElementById("sort-newest").classList.toggle("active", sortMode === "newest");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const q = query.trim().toLowerCase();
+
+      const list = STORIES.filter((s) => {
+        if (activeTab !== "All" && s.category !== activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          s.title,
+          s.summary,
+          s.category,
+          ...(s.tags || []),
+          ...(s.sources || []).map(src => `${src.handle} ${src.snippet} ${src.repostedBy || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") {
+          return new Date(b.latestTs) - new Date(a.latestTs);
+        }
+        return storyEngagement(b) - storyEngagement(a);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+      empty.classList.remove("show");
+
+      grid.innerHTML = list.map((s) => {
+        const meta = CATEGORY_META[s.category] || { label: s.category, color: "var(--btn)" };
+        const peakLikes = storyPeakLikes(s);
+        const postLabel = s.postCount === 1 ? "1 post" : `${s.postCount} posts`;
+        const primaryUrl = (s.sources && s.sources[0] && s.sources[0].url) ? s.sources[0].url : "#";
+
+        const sourcesHtml = (s.sources || []).map((src) => `
+          <div class="src">
+            <div class="src-head">
+              <div class="src-who">
+                <a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(src.handle)}</a>
+                ${src.repostedBy ? `<span class="muted">via ${esc(src.repostedBy)}</span>` : ""}
+                <span class="muted">•</span>
+                <span class="muted num">${esc(formatPST(src.ts))}</span>
+              </div>
+              <div class="src-stats">
+                <span title="Likes">♥ ${fmtNum(src.likes)}</span>
+                <span title="Reposts">↻ ${fmtNum(src.reposts)}</span>
+                <span title="Replies">💬 ${fmtNum(src.replies)}</span>
+              </div>
+            </div>
+            <p class="src-snippet">${esc(src.snippet)}</p>
+          </div>
+        `).join("");
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span class="dot" style="background:${meta.color}"></span>
+                  ${esc(meta.label)}
+                </span>
+                <span class="ts">${esc(formatPST(s.latestTs))}</span>
+              </div>
+              <h2>
+                <a href="${esc(primaryUrl)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+              </h2>
+              <p class="summary">${esc(s.summary)}</p>
+              <div class="tags">
+                ${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <details>
+                <summary>
+                  <span class="num">${esc(postLabel)} · top ♥ ${fmtNum(peakLikes)}</span>
+                  <span class="toggle-label when-closed">Show sources ▾</span>
+                  <span class="toggle-label when-open">Hide sources ▴</span>
+                </summary>
+                <div class="sources">${sourcesHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      renderSort();
+      renderCards();
+    }
+
+    document.getElementById("sort-engaging").addEventListener("click", () => {
+      haptic();
+      sortMode = "engaging";
+      render();
+    });
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      haptic();
+      sortMode = "newest";
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    initHeaderAndBreakdown();
+    render();
+  </script>
+</body>
+</html>
