@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>X Following Digest — Dec 31, 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f7f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface: rgba(127, 134, 150, 0.09);
+      --text: var(--tg-theme-text-color, #111827);
+      --muted: var(--tg-theme-hint-color, #5b6472);
+      --link: var(--tg-theme-link-color, #0b6bcb);
+      --btn: var(--tg-theme-button-color, #1d4ed8);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(127, 134, 150, 0.24);
+      --border-strong: rgba(127, 134, 150, 0.42);
+      --c-crypto: #f59e0b;
+      --c-politics: #ef4444;
+      --c-memes: #a855f7;
+      --c-sports: #10b981;
+      --c-markets: #3b82f6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f1115);
+        --card: var(--tg-theme-secondary-bg-color, #181c24);
+        --surface: rgba(255, 255, 255, 0.06);
+        --text: var(--tg-theme-text-color, #eef1f5);
+        --muted: var(--tg-theme-hint-color, #9aa4b2);
+        --link: var(--tg-theme-link-color, #60a5fa);
+        --btn: var(--tg-theme-button-color, #3b82f6);
+        --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --shadow: none;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 22px 20px 36px; gap: 16px; }
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow strong { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    .sort-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    /* Breakdown card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .panel-head strong { font-weight: 600; }
+    .panel-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .dist-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dist-seg {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-seg:hover { opacity: 0.82; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item:hover { color: var(--text); }
+    .legend-item .cnt { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab .tab-cnt {
+      margin-left: 4px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .search-box {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .search-box { width: 250px; }
+    }
+
+    .search-box input {
+      width: 100%;
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input:focus { border-color: var(--btn); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ts {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.32;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover, .card h2 a:active { color: var(--link); }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details > summary::-webkit-details-marker { display: none; }
+    .toggle-label { color: var(--link); font-weight: 600; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .sources { margin-top: 4px; }
+
+    .src {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .src-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12px;
+    }
+
+    .src-who {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .src-who a { font-weight: 600; }
+    .src-who .muted { color: var(--muted); }
+
+    .src-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-snippet {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty.show { display: block; }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty span { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">
+          <strong>Following Feed Digest</strong>
+          <span>•</span>
+          <span id="date-label"></span>
+          <span>•</span>
+          <span class="num" id="window-label"></span>
+        </div>
+        <h1>X Timeline Summary</h1>
+        <p class="subtitle">
+          <span id="scanned-count" class="num"></span> unique posts clustered into
+          <strong id="story-total" class="num"></strong> stories.
+          <span id="digest-note"></span>
+        </p>
+      </div>
+      <div class="sort-group">
+        <button id="sort-engaging" type="button" class="sort-btn active">Top Engaged</button>
+        <button id="sort-newest" type="button" class="sort-btn">Newest</button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Feed breakdown">
+      <div class="panel-head">
+        <strong id="breakdown-title">Feed Breakdown</strong>
+        <span id="breakdown-total"></span>
+      </div>
+      <div id="dist-bar" class="dist-bar"></div>
+      <div id="dist-legend" class="legend"></div>
+    </section>
+
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="Categories"></nav>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search stories, @handles, tickers..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+
+    <div id="empty-state" class="empty">
+      <strong>No matching stories</strong>
+      <span>Try clearing your search or switching category tabs.</span>
+    </div>
+
+    <footer>
+      <span>Promoted ads and reposts originally older than 6 hours were skipped.</span>
+      <span>Tap any headline or @handle to open the post directly on X.</span>
+    </footer>
+  </div>
+
+  <script>
+    const DIGEST = {"date_label": "Dec 31, 2026", "window_label": "2:56 PM – 8:00 AM PST", "scanned_count": 103, "clustered_count": 70, "note": "Auto-collected 100 posts (103 scanned; stop=max_posts).", "category_counts": {"Crypto": 15, "Politics": 13, "Markets": 37, "Memes": 3, "Sports": 2}, "stories": [{"id": "cuba-us-military-strikes-tensions", "category": "Politics", "title": "Cuba Deploys Troops in Havana After U.S. Strikes", "summary": "Cuba deployed armed military vehicles across Havana following U.S. strikes that President Miguel Díaz-Canel claimed hit cookware factories. Amid the escalating conflict, American Airlines resumed select flights over Cuba, while prediction markets assess diplomatic and leadership outcomes.", "tags": ["Cuba", "Geopolitics", "Military"], "latestTs": "2026-12-31T15:58:49Z", "postCount": 8, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T15:58:49.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "54% chance the U.S. & Cuba reach an economic deal by end of 2027.", "url": "https://x.com/Polymarket/status/2138666193019916570"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:58:22.000Z", "likes": 17, "reposts": 4, "replies": 6, "snippet": "JUST IN: American Airlines resumes flights over most of Cuba.", "url": "https://x.com/Polymarket/status/2138666081006801149"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:47:01.000Z", "likes": 5, "reposts": 0, "replies": 0, "snippet": "51% chance US & Cuba hold diplomatic meeting before July.", "url": "https://x.com/Polymarket/status/2138663223989596247"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:46:00.000Z", "likes": 48, "reposts": 5, "replies": 12, "snippet": "BREAKING: Cuba deploys soldiers & armed military vehicles across Havana following U.S. strikes. — Reuters", "url": "https://x.com/Polymarket/status/2138662966434373839"}, {"handle": "@financialjuice", "ts": "2026-12-31T14:52:33.000Z", "likes": 13, "reposts": 4, "replies": 6, "snippet": "Armed military vehicles seen at Havana's Plaza de la Revolucion, western suburbs of Havana - witness", "url": "https://x.com/financialjuice/status/2138649515054055458"}, {"handle": "@DeItaone", "ts": "2026-12-31T14:52:10.000Z", "likes": 284, "reposts": 43, "replies": 19, "snippet": "ARMED MILITARY VEHICLES SEEN AT HAVANA'S PLAZA DE LA REVOLUCION, WESTERN SUBURBS OF HAVANA - REUTERS WITNESS", "url": "https://x.com/DeItaone/status/2138649421407572078"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:37:25.000Z", "likes": 6, "reposts": 0, "replies": 1, "snippet": "24% chance Díaz-Canel is removed from power before April.", "url": "https://x.com/Polymarket/status/2138645708790227043"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:30:27.000Z", "likes": 378, "reposts": 63, "replies": 102, "snippet": "JUST IN: Cuban President Miguel Díaz-Canel claims U.S. strikes hit factories making \"pots and pans.\"", "url": "https://x.com/Polymarket/status/2138643952790065319"}]}, {"id": "trump-considers-communist-control-act", "category": "Politics", "title": "Trump Considers Invoking 1954 Communist Ban Against DSA", "summary": "Reports indicate Donald Trump is considering using a 1954 law against the Democratic Socialists of America following praise for Cuba's regime. Legal commentators highlight past Supreme Court precedent protecting speech and affiliation rights.", "tags": ["Trump", "Politics", "DSA", "Law"], "latestTs": "2026-12-31T15:52:00Z", "postCount": 2, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T15:52:00.000Z", "likes": 67, "reposts": 5, "replies": 12, "snippet": "BREAKING: Trump considers using a 1954 law banning the Communist Party against the Democratic Socialists of America. — Politico", "url": "https://x.com/Polymarket/status/2138664476333518860"}, {"handle": "@Deadswan65", "ts": "2026-12-31T06:19:46.000Z", "likes": 313, "reposts": 63, "replies": 147, "snippet": "In the United States of America, you have a constitutional right to: Praise the Soviet Union and communist ideology - Yates v. United States, 354 U.S. 298 (1957) Receive communist political propaganda - Lamont v. Postmaster General, 381 U.S. 301 (1965) Join the Communist Party [Quoted: REPORT: Trump is looking into utilizing The Communist Control Act after the DSA praised Cuba’s Communist Regime following U.S. Strikes. DSA called Cuba “an example of an alternative to U.S. capitalism,” demanded reparations for the regime, and called for prosecuting Trump,]", "url": "https://x.com/Deadswan65/status/2138520468630192213", "repostedBy": "Adam Cochran (adamscochran.eth)"}]}, {"id": "trump-epstein-loan-allegation", "category": "Politics", "title": "Footnote in Epstein Report Alleges Trump Loan Claims", "summary": "A footnote in New Mexico's newly released Epstein report reveals a survivor's 2019 testimony claiming Jeffrey Epstein bragged about lending money to Donald Trump to escape bankruptcy.", "tags": ["Trump", "Epstein", "Investigations"], "latestTs": "2026-12-30T22:56:11Z", "postCount": 1, "sources": [{"handle": "@MeidasTouch", "ts": "2026-12-30T22:56:11.000Z", "likes": 2727, "reposts": 990, "replies": 53, "snippet": "A footnote in New Mexico's new Epstein report reveals that a survivor told state investigators in 2019 that Epstein regularly bragged about lending Trump money to help him emerge from bankruptcy. A similar claim appeared in a 2020 book by victims' attorney Brad Edwards. No loan", "url": "https://x.com/MeidasTouch/status/2138408837824872644", "repostedBy": "Adam Cochran (adamscochran.eth)"}]}, {"id": "trump-moon-base-authorization", "category": "Politics", "title": "Trump Signs Law Authorizing Permanent U.S. Moon Base", "summary": "President Trump signed a NASA authorization bill officially mandating a permanent U.S. installation on the Moon. Prediction markets place low odds on a human landing occurring before 2028.", "tags": ["Trump", "NASA", "Space"], "latestTs": "2026-12-31T15:34:26Z", "postCount": 2, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T15:34:26.000Z", "likes": 2, "reposts": 0, "replies": 3, "snippet": "6% chance of a human moon landing in 2027.", "url": "https://x.com/Polymarket/status/2138660057437073703"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:30:10.000Z", "likes": 1280, "reposts": 163, "replies": 60, "snippet": "BREAKING: President Trump signs NASA bill officially authorizing a permanent U.S. base on the Moon.", "url": "https://x.com/Polymarket/status/2138658983195906100"}]}, {"id": "us-yields-soar-rate-hikes-loom", "category": "Markets", "title": "Treasury Yields Surge as Fed Signals 2027 Tightening", "summary": "The U.S. 2-year Treasury yield surged to 4.96%, reaching multi-year highs as officials signaled further rate hikes in 2027 to combat sticky core PCE inflation. Benchmark 10-year yields also broke out, weighing heavily on equity markets.", "tags": ["Fed", "Treasuries", "Inflation", "Macro"], "latestTs": "2026-12-31T16:00:57Z", "postCount": 7, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-31T16:00:57.000Z", "likes": 1, "reposts": 0, "replies": 1, "snippet": "US TREASURY 2-YEAR YIELD RISES TO 4.96%, HIGHEST SINCE MAY 2024", "url": "https://x.com/FirstSquawk/status/2138666729534570981"}, {"handle": "@BigCheds", "ts": "2026-12-31T15:51:42.000Z", "likes": 4, "reposts": 0, "replies": 2, "snippet": "10 Year yield breaking out", "url": "https://x.com/BigCheds/status/2138664399879667903"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:49:41.000Z", "likes": 5, "reposts": 1, "replies": 5, "snippet": "TREASURY 2-YEAR YIELD RISES 10 BASIS POINTS ON DAY TO 4.95%", "url": "https://x.com/FirstSquawk/status/2138663895476924838"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:37:15.000Z", "likes": 6, "reposts": 4, "replies": 4, "snippet": "US TREASURY 2- TO 5-YEAR YIELDS EXTEND CLIMB, REACH DAY'S HIGHS", "url": "https://x.com/FirstSquawk/status/2138660766706495809"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:03:19.000Z", "likes": 12, "reposts": 7, "replies": 6, "snippet": "US 4-Week Bill Auction High rate 4.180% Bid-to-cover 2.99 (prev. 2.89) US sells $95 bln Awarded at high 99.23% Primary dealers 30.9% Direct 2.8%", "url": "https://x.com/financialjuice/status/2138652226440634848"}, {"handle": "@financialjuice", "ts": "2026-12-31T14:45:47.000Z", "likes": 9, "reposts": 2, "replies": 4, "snippet": "Fed bids for 4-Week bills total $7.8 bln", "url": "https://x.com/financialjuice/status/2138647812149764270"}, {"handle": "@DeItaone", "ts": "2026-12-31T14:39:53.000Z", "likes": 247, "reposts": 38, "replies": 42, "snippet": "FED SIGNALS MORE RATE HIKES IN 2027 AS INFLATION REMAINS STICKY Nearly all Fed officials expect further monetary tightening in 2027, with core PCE inflation still elevated at 3.4%. Prediction market odds for the number of hikes in 2027: Exactly 1 hike — 26% Exactly 2", "url": "https://x.com/DeItaone/status/2138646330532643209"}]}, {"id": "wall-street-tumbles-year-end", "category": "Markets", "title": "Tech and Equities Slide to Close Out 2026", "summary": "The S&P 500 and Nasdaq slid sharply into year-end, with the benchmark index tracking its first consecutive quarterly losses for late-year since 1941. Russell 1000 Value significantly outpaced Growth in 2026, marking a historic divergence.", "tags": ["Stocks", "S&P 500", "Nasdaq", "Wall Street"], "latestTs": "2026-12-31T15:41:38Z", "postCount": 9, "sources": [{"handle": "@ShardiB2", "ts": "2026-12-31T15:41:38.000Z", "likes": 11, "reposts": 0, "replies": 0, "snippet": "Right on the put wall again today at 723", "url": "https://x.com/ShardiB2/status/2138661868227137721"}, {"handle": "@data168", "ts": "2026-12-31T15:40:40.000Z", "likes": 15, "reposts": 1, "replies": 0, "snippet": "Negative gamma at work", "url": "https://x.com/data168/status/2138661624139722861"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:38:06.000Z", "likes": 11, "reposts": 7, "replies": 3, "snippet": "NASDAQ 100 FALLS 1.1% TO SESSION LOW; S&P 500 DOWN 0.9%", "url": "https://x.com/FirstSquawk/status/2138660980892782902"}, {"handle": "@DeItaone", "ts": "2026-12-31T15:35:16.000Z", "likes": 179, "reposts": 26, "replies": 27, "snippet": "U.S. STOCKS EXTEND FALL, NASDAQ DOWN 1.00%", "url": "https://x.com/DeItaone/status/2138660268238377022"}, {"handle": "@alphatrends", "ts": "2026-12-31T15:32:40.000Z", "likes": 66, "reposts": 1, "replies": 8, "snippet": "Now Rudolph is piling on... $SPY $QQQ $SMH [Quoted: live look at the Santa Rally x.com/alphatrends/st…]", "url": "https://x.com/alphatrends/status/2138659612887036092"}, {"handle": "@KobeissiLetter", "ts": "2026-12-31T15:29:00.000Z", "likes": 189, "reposts": 21, "replies": 54, "snippet": "BREAKING: The Russell 1000 Value Index is up +20.8% so far in 2026, on track for its strongest annual performance since 2021. At the same time, the Russell 1000 Growth Index is down -5.3%, on track for its worst annual performance since 2022. This brings the performance gap", "url": "https://x.com/KobeissiLetter/status/2138658689372332475"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:51:50.000Z", "likes": 5, "reposts": 2, "replies": 2, "snippet": "41% chance the S&P 500 enters a bear market in the first half of 2027.", "url": "https://x.com/Polymarket/status/2138649336565190824"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:48:16.000Z", "likes": 210, "reposts": 27, "replies": 19, "snippet": "BREAKING: S&P 500 on track to fall in October, November, & December for the first time since 1941.", "url": "https://x.com/Polymarket/status/2138648437138538556"}, {"handle": "@Tradermayne", "ts": "2026-12-30T23:30:01.000Z", "likes": 76, "reposts": 3, "replies": 5, "snippet": "The funding on this short is insane [Quoted: $NQ and $US500 Would want to see H12 structure breaks for confirmation.]", "url": "https://x.com/Tradermayne/status/2138417352400322779", "repostedBy": "Mayne"}]}, {"id": "nvidia-smci-smuggling-allegations", "category": "Markets", "title": "Lawsuit Alleges $2.5B Scheme Smuggling Nvidia Chips", "summary": "An ex-Super Micro director alleged in an investor lawsuit that an Nvidia inspector took bribes to overlook chip smuggling into China. The reported scheme centers on $2.5 billion in illicit hardware transfers.", "tags": ["Nvidia", "SMCI", "Tech", "Lawsuit"], "latestTs": "2026-12-31T15:37:00Z", "postCount": 1, "sources": [{"handle": "@unusual_whales", "ts": "2026-12-31T15:37:00.000Z", "likes": 79, "reposts": 23, "replies": 41, "snippet": "An Nvidia, $NVDA , inspector was \"paid off\" to pass data center checks in Asia while chips were smuggled into China, an anonymous ex-Super Micro, $SMCI , director alleges in an investor lawsuit. The suit centers on an alleged $2.5 billion scheme, per CBS.", "url": "https://x.com/unusual_whales/status/2138660701417918913"}]}, {"id": "global-cyberattacks-surge", "category": "Markets", "title": "Wave of Cyberattacks Hits Infrastructure and Banks", "summary": "France suspended its national identity documents website following a breach, while a major Dutch bank halted new account openings due to AI cyberattacks. White House Senior Adviser Kevin Hassett advised corporations to begin adopting post-quantum encryption standards.", "tags": ["Cybersecurity", "Tech", "AI", "Infrastructure"], "latestTs": "2026-12-31T15:41:25Z", "postCount": 12, "sources": [{"handle": "@DeItaone", "ts": "2026-12-31T15:41:25.000Z", "likes": 119, "reposts": 46, "replies": 10, "snippet": "FRANCE SHUTS DOWN NATIONAL ID DOCUMENT WEBSITE AFTER CYBERATTACK France has suspended its France Titres–ANTS website following a cyberattack that may have compromised personal data The agency manages systems for passports, national ID cards and driving licenses. All online", "url": "https://x.com/DeItaone/status/2138661815919767784"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:23:13.000Z", "likes": 83, "reposts": 18, "replies": 22, "snippet": "BREAKING: U.S. jobless claims come in at 188,000, still near historic lows as cyberattacks continue to prevent some Americans from filing.", "url": "https://x.com/Polymarket/status/2138657235043807605"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:16:22.000Z", "likes": 11, "reposts": 5, "replies": 3, "snippet": "HASSETT: CEOS' MAIN CYBERSECURITY CONCERNS SEEM TO BE COSTS", "url": "https://x.com/FirstSquawk/status/2138655511507820718"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:16:17.000Z", "likes": 18, "reposts": 3, "replies": 3, "snippet": "HASSETT: RISKS NOW SEEM LOWER THAN WHEN MYTHOS FIRST POSED RISK", "url": "https://x.com/FirstSquawk/status/2138655487549948116"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:16:04.000Z", "likes": 8, "reposts": 3, "replies": 0, "snippet": "WH Sr. Adviser Hassett: CEOs' main cybersecurity concerns seem to be costs. [Quoted: WH Sr. Adviser Hassett: Risks now seem lower than when Mythos first posed risk - CNBC Interview]", "url": "https://x.com/financialjuice/status/2138655435347660865"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:16:00.000Z", "likes": 9, "reposts": 2, "replies": 3, "snippet": "HASSETT: WE'RE ADVISING A MOVE TO POST-QUANTUM ENCRYPTION", "url": "https://x.com/FirstSquawk/status/2138655416880152585"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:15:53.000Z", "likes": 4, "reposts": 2, "replies": 3, "snippet": "HASSETT, ON CYBERSECURITY: WE'RE FOLLOWING AS CLOSELY AS WE CAN", "url": "https://x.com/FirstSquawk/status/2138655387624808491"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:15:09.000Z", "likes": 11, "reposts": 3, "replies": 3, "snippet": "WH Sr. Adviser Hassett: Risks now seem lower than when Mythos first posed risk - CNBC Interview", "url": "https://x.com/financialjuice/status/2138655203067105584"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:13:36.000Z", "likes": 12, "reposts": 3, "replies": 3, "snippet": "WH Sr. Adviser Hassett on cybersecurity: We're following as closely as we can.", "url": "https://x.com/financialjuice/status/2138654815068500167"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:11:08.000Z", "likes": 132, "reposts": 28, "replies": 19, "snippet": "JUST IN: Researchers warn hundreds of millions of iPhones could be at risk as hackers race to weaponize newly discovered iOS flaws. — Reuters", "url": "https://x.com/Polymarket/status/2138654192806121845"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:42:58.000Z", "likes": 15, "reposts": 2, "replies": 1, "snippet": "49% chance CISA issues an emergency cyber directive before April.", "url": "https://x.com/Polymarket/status/2138647103752528361"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:42:07.000Z", "likes": 215, "reposts": 45, "replies": 25, "snippet": "BREAKING: Netherlands' 4th-largest bank halts all new account openings amid surge in AI cyberattacks.", "url": "https://x.com/Polymarket/status/2138646891621687588"}]}, {"id": "housing-costs-regulations", "category": "Markets", "title": "Regulations Add $131,000 to New U.S. Home Prices", "summary": "Government regulations now account for over $131,000 of the cost of an average new American home, according to NAHB data. The supply of new starter homes has fallen from a third of construction to roughly 7%.", "tags": ["Housing", "Real Estate", "Economy"], "latestTs": "2026-12-31T15:00:33Z", "postCount": 2, "sources": [{"handle": "@excessreturnpod", "ts": "2026-12-31T15:00:33.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "Builders have two ways to lower the price of a new home. Build a smaller house or take less for the one already sitting empty. Lawrence Yun on why builders have more reason to cut than homeowners.", "url": "https://x.com/excessreturnpod/status/2138651528659361847"}, {"handle": "@unusual_whales", "ts": "2026-12-31T14:57:00.000Z", "likes": 362, "reposts": 69, "replies": 62, "snippet": "Government regulation adds $131,734 to the price of an average new US home, per the National Association of Home Builders. That's up from $93,870 five years ago. Small starter homes fell from a third of new construction to about 7%.", "url": "https://x.com/unusual_whales/status/2138650637030051954"}]}, {"id": "commodities-platinum-natural-gas", "category": "Markets", "title": "Platinum Rallies 7% as Natural Gas Drops", "summary": "Spot platinum prices surged almost 7% to $1,471 per ounce, while natural gas fell on warmer January weather forecasts and a 79 Bcf inventory draw.", "tags": ["Commodities", "Platinum", "Natural Gas"], "latestTs": "2026-12-31T15:31:42Z", "postCount": 5, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-31T15:31:42.000Z", "likes": 13, "reposts": 2, "replies": 5, "snippet": "EIA SAYS US NATURAL-GAS STOCKPILES FELL 79 BCF LAST WEEK", "url": "https://x.com/FirstSquawk/status/2138659369562890241"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:30:13.000Z", "likes": 8, "reposts": 2, "replies": 3, "snippet": "EIA Natural Gas Change BCF Actual -79B (Forecast -94B, Previous -101B)", "url": "https://x.com/financialjuice/status/2138658995011199439"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T15:08:27.000Z", "likes": 19, "reposts": 3, "replies": 4, "snippet": "US NATURAL GAS EXTENDS LOSSES AS JANUARY FORECASTS SHIFT WARMER", "url": "https://x.com/FirstSquawk/status/2138653517753799121"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T14:51:02.000Z", "likes": 18, "reposts": 3, "replies": 7, "snippet": "SPOT PLATINUM EXTENDS GAINS, UP NEARLY 7% AT $1,471.89/OZ", "url": "https://x.com/FirstSquawk/status/2138649133754040745"}, {"handle": "@DeItaone", "ts": "2026-12-31T14:50:42.000Z", "likes": 132, "reposts": 18, "replies": 18, "snippet": "SPOT PLATINUM EXTENDS GAINS, UP NEARLY 7% AT $1,471.89/OZ", "url": "https://x.com/DeItaone/status/2138649051205861741"}]}, {"id": "bitcoin-falls-sub-50k-fear", "category": "Crypto", "title": "Bitcoin Dips Below $50,000 as Sentiment Enters Fear", "summary": "Bitcoin traded below $50,000 to close 2026, dragging the Crypto Fear and Greed Index down to Extreme Fear at 19. Traders noted technical breakdowns across multiple timeframes alongside broader equity market weakness.", "tags": ["Bitcoin", "Crypto", "Trading"], "latestTs": "2026-12-31T16:00:59Z", "postCount": 7, "sources": [{"handle": "@ShardiB2", "ts": "2026-12-31T16:00:59.000Z", "likes": 3, "reposts": 0, "replies": 0, "snippet": "Couple of $BTC flags threw up on $BTC this morn Daily candle not done yet ofc", "url": "https://x.com/ShardiB2/status/2138666739147985063"}, {"handle": "@Polymarket", "ts": "2026-12-31T16:00:00.000Z", "likes": 2, "reposts": 0, "replies": 3, "snippet": "BREAKING: Bitcoin falls back below $50,000 on the final day of 2026.", "url": "https://x.com/Polymarket/status/2138666492103426253"}, {"handle": "@ShardiB2", "ts": "2026-12-31T15:47:46.000Z", "likes": 21, "reposts": 1, "replies": 1, "snippet": "$BTC Got a good test of the track line before it broke back down with markets", "url": "https://x.com/ShardiB2/status/2138663410997088409"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:21:22.000Z", "likes": 6, "reposts": 3, "replies": 4, "snippet": "Crypto Fear and Greed Index: 19/100 = Extreme Fear", "url": "https://x.com/financialjuice/status/2138656767588630721"}, {"handle": "@eliz883", "ts": "2026-12-31T15:18:30.000Z", "likes": 121, "reposts": 5, "replies": 15, "snippet": "This called absolutely perfection scalp $BTC", "url": "https://x.com/eliz883/status/2138656047950696483"}, {"handle": "@BigCheds", "ts": "2026-12-31T14:45:52.000Z", "likes": 3, "reposts": 0, "replies": 1, "snippet": "its 51k now when you were worried about 48k way too much emotion brother. Are you using a trading journal? Thats the first step to working on this emotion", "url": "https://x.com/BigCheds/status/2138647832286642217"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:39:45.000Z", "likes": 17, "reposts": 1, "replies": 1, "snippet": "9% chance Bitcoin hits $150k by end of 2027.", "url": "https://x.com/Polymarket/status/2138646296290607183"}]}, {"id": "solana-quantum-resistance-upgrades", "category": "Crypto", "title": "Solana Ecosystem Tests Post-Quantum Cryptography Upgrades", "summary": "Solana developer hub Blueshift released 'Afterglow' to enable validators to sign experimental quantum-resistant checkpoints ahead of the upcoming QuantumGlow upgrade. The ecosystem closed 2026 with ongoing tokenization efforts and developer expansion.", "tags": ["Solana", "Cryptography", "Layer 1"], "latestTs": "2026-12-31T15:52:11Z", "postCount": 6, "sources": [{"handle": "@0xMeow0130", "ts": "2026-12-31T15:52:11.000Z", "likes": 18, "reposts": 1, "replies": 4, "snippet": "I saved the last shot of 2026 for Solana. This is a story about speed, boundaries, and the future. @Solana 2026 Through My Eyes Hello, 2027. Hello, Solana.", "url": "https://x.com/0xMeow0130/status/2138664523448131647", "repostedBy": "Solana"}, {"handle": "@superteam", "ts": "2026-12-31T15:51:35.000Z", "likes": 33, "reposts": 6, "replies": 5, "snippet": "2026 was magical, thank you! see you in 2027", "url": "https://x.com/superteam/status/2138664371660231065", "repostedBy": "Solana"}, {"handle": "@Polymarket", "ts": "2026-12-31T15:11:53.000Z", "likes": 7, "reposts": 0, "replies": 0, "snippet": "22% chance Bitcoin’s cryptography is cracked before 2029.", "url": "https://x.com/Polymarket/status/2138654379679035878"}, {"handle": "@DegenerateNews", "ts": "2026-12-31T14:58:29.000Z", "likes": 33, "reposts": 5, "replies": 8, "snippet": "NEW: SOLANA DEV HUB BLUESHIFT RELEASES AFTERGLOW, LETTING VALIDATORS SIGN EXPERIMENTAL QUANTUM-RESISTANT FINALITY CHECKPOINTS BEFORE THE QUANTUMGLOW UPGRADE IT SAYS IS DUE BY END-Q1 2027 SOLANA'S OPT-IN POST-QUANTUM VOTE PLAN SIMD-0772 WAS MERGED AS DRAFT DEC 23", "url": "https://x.com/DegenerateNews/status/2138651011187126546"}, {"handle": "@PumpfunEco", "ts": "2026-12-31T14:52:40.000Z", "likes": 418, "reposts": 86, "replies": 138, "snippet": "HAPPY NEW YEAR TO CRYPTO’S GREATEST ECOSYSTEM", "url": "https://x.com/PumpfunEco/status/2138649545659806051", "repostedBy": "alon"}, {"handle": "@tokens", "ts": "2026-12-31T14:39:27.000Z", "likes": 1, "reposts": 0, "replies": 2, "snippet": "In 2019, Circle was weeks from bankruptcy. No one would give it money. CEO @jerallaire went from about 450 people to 59 and put everything into USDC. Circle is now worth more than $10 billion. $CRCL is live on Solana, tradable 24/7.", "url": "https://x.com/tokens/status/2138646218624713159"}]}, {"id": "china-pboc-digital-yuan-legal-status", "category": "Crypto", "title": "China Formalizes Digital Yuan Legal Status in Law", "summary": "A revised People's Bank of China law officially established legal status for the digital yuan, embedding the central bank digital currency into a dual monetary and macro-prudential framework.", "tags": ["China", "CBDC", "Digital Yuan", "Regulation"], "latestTs": "2026-12-31T15:29:32Z", "postCount": 2, "sources": [{"handle": "@financialjuice", "ts": "2026-12-31T15:29:32.000Z", "likes": 11, "reposts": 1, "replies": 1, "snippet": "Revised PBoC law gives digital yuan legal status. [Quoted: Revised PBoC law sets dual monetary and macro-prudential framework]", "url": "https://x.com/financialjuice/status/2138658824869249193"}, {"handle": "@financialjuice", "ts": "2026-12-31T15:29:04.000Z", "likes": 7, "reposts": 2, "replies": 3, "snippet": "Revised PBoC law sets dual monetary and macro-prudential framework", "url": "https://x.com/financialjuice/status/2138658703905808550"}]}, {"id": "cupid-condom-stock-crashes", "category": "Markets", "title": "Condom Maker Cupid Plunges 50% on Options Launch", "summary": "Shares of Indian manufacturer Cupid, which traded at a lofty multiple of 347 times earnings, crashed nearly 50% over two trading sessions following the launch of options trading.", "tags": ["Stocks", "India", "Markets"], "latestTs": "2026-12-31T14:55:25Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T14:55:25.000Z", "likes": 84, "reposts": 5, "replies": 32, "snippet": "JUST IN: Indian condom maker Cupid, which was trading at 347x earnings, crashes nearly 50% in 2 days as options trading begins.", "url": "https://x.com/Polymarket/status/2138650237367451750"}]}, {"id": "bills-offense-khalil-shakir", "category": "Sports", "title": "Buffalo Bills Elevate Khalil Shakir in Passing Attack", "summary": "Film analysis reveals wide receiver Khalil Shakir has developed into the focal point of the Buffalo Bills' offense, ranking third in the NFL in yards per route run since the team's bye week.", "tags": ["NFL", "Bills", "Football"], "latestTs": "2026-12-31T15:20:22Z", "postCount": 2, "sources": [{"handle": "@Cover1", "ts": "2026-12-31T15:20:22.000Z", "likes": 11, "reposts": 1, "replies": 1, "snippet": "When I studied the Bills early in the season I noticed that they were not going to him almost at all on Third downs. Glad they turned that around. [Quoted: “Since the Bills’ bye week, Khalil Shakir is 3rd in the league in yards per route run…” On the pod @benjaminsolak and I discussed his Shakir has become the focal point of Buffalo’s passing attack.]", "url": "https://x.com/Cover1/status/2138656515015745783", "repostedBy": "Mina Kimes"}, {"handle": "@StickToTheModel", "ts": "2026-12-30T23:08:28.000Z", "likes": 34, "reposts": 8, "replies": 2, "snippet": "This is high quality analysis on the Bills, Brady’s offense and Khalil Shakir: [Quoted: “Since the Bills’ bye week, Khalil Shakir is 3rd in the league in yards per route run…” On the pod @benjaminsolak and I discussed his Shakir has become the focal point of Buffalo’s passing attack.]", "url": "https://x.com/StickToTheModel/status/2138411930130034884", "repostedBy": "Mina Kimes"}]}, {"id": "new-year-celebrations-japan-2027", "category": "Memes", "title": "World Welcomes 2027 as Japan Rings in Midnight", "summary": "Users and prediction markets marked the transition into 2027 as Japan crossed midnight, with a national poll showing a majority of Americans optimistic about the upcoming year.", "tags": ["New Year", "Culture", "Japan"], "latestTs": "2026-12-31T15:00:41Z", "postCount": 3, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T15:00:41.000Z", "likes": 3131, "reposts": 422, "replies": 94, "snippet": "BREAKING: It is now 2027 in Japan.", "url": "https://x.com/Polymarket/status/2138651563631505765"}, {"handle": "@BobLoukas", "ts": "2026-12-31T14:39:32.000Z", "likes": 446, "reposts": 3, "replies": 32, "snippet": "Happy New Year my friends. Wishing you a prosperous 2027.", "url": "https://x.com/BobLoukas/status/2138646239541694785"}, {"handle": "@Polymarket", "ts": "2026-12-31T14:25:03.000Z", "likes": 129, "reposts": 16, "replies": 39, "snippet": "JUST IN: 56% of Americans believe 2027 will be a “better year for them” than 2026, according to new poll. — Axios", "url": "https://x.com/Polymarket/status/2138642595446415506"}]}]};
+
+    const CATEGORY_META = {
+      All:      { label: "All",             color: "var(--btn)" },
+      Crypto:   { label: "Crypto",          color: "var(--c-crypto)" },
+      Politics: { label: "Politics",        color: "var(--c-politics)" },
+      Memes:    { label: "Memes & Culture", color: "var(--c-memes)" },
+      Sports:   { label: "Sports",          color: "var(--c-sports)" },
+      Markets:  { label: "Markets & Tech",  color: "var(--c-markets)" }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === "function") {
+        try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      }
+    }
+
+    // Open external X links natively outside Telegram's internal webview on Android.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-external]");
+      if (!a) return;
+      const url = a.getAttribute("href");
+      if (!url || !url.startsWith("https://")) return;
+      if (tg && typeof tg.openLink === "function") {
+        e.preventDefault();
+        try {
+          tg.openLink(url);
+        } catch (_) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
+    const STORIES = Array.isArray(DIGEST.stories) ? DIGEST.stories : [];
+    const COUNTS = DIGEST.category_counts || {};
+
+    let activeTab = "All";
+    let sortMode = "engaging";
+    let query = "";
+
+    function storyEngagement(s) {
+      return (s.sources || []).reduce(
+        (sum, x) => sum + (x.likes || 0) + (x.reposts || 0) * 2 + (x.replies || 0),
+        0
+      );
+    }
+
+    function storyPeakLikes(s) {
+      return Math.max(...(s.sources || []).map(x => x.likes || 0), 0);
+    }
+
+    function formatPST(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PST";
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(v);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initHeaderAndBreakdown() {
+      document.getElementById("date-label").textContent = DIGEST.date_label || "";
+      document.getElementById("window-label").textContent = DIGEST.window_label || "";
+      document.getElementById("scanned-count").textContent = DIGEST.scanned_count || 0;
+      document.getElementById("story-total").textContent = STORIES.length;
+      document.getElementById("digest-note").textContent = DIGEST.note || "";
+
+      const clustered = DIGEST.clustered_count || Object.values(COUNTS).reduce((a, b) => a + b, 0);
+      const scanned = DIGEST.scanned_count || clustered;
+      document.getElementById("breakdown-title").textContent = `Feed Breakdown (${clustered} clustered · ${scanned} scanned)`;
+      document.getElementById("breakdown-total").textContent = `${clustered} posts`;
+
+      const bar = document.getElementById("dist-bar");
+      const legend = document.getElementById("dist-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+
+      Object.entries(COUNTS).forEach(([cat, count]) => {
+        if (!CATEGORY_META[cat] || !count) return;
+        const pct = clustered > 0 ? ((count / clustered) * 100).toFixed(1) : "0";
+
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "dist-seg";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = CATEGORY_META[cat].color;
+        seg.title = `${CATEGORY_META[cat].label}: ${count} posts (${pct}%)`;
+        seg.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        bar.appendChild(seg);
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${CATEGORY_META[cat].color}"></span><span>${esc(CATEGORY_META[cat].label)}</span><span class="cnt">${count}</span>`;
+        item.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      const keys = ["All", "Crypto", "Politics", "Memes", "Sports", "Markets"];
+      keys.forEach((k) => {
+        const count = k === "All" ? STORIES.length : STORIES.filter(s => s.category === k).length;
+        if (k !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = activeTab === k ? "tab active" : "tab";
+        btn.innerHTML = `${esc(CATEGORY_META[k].label)}<span class="tab-cnt">${count}</span>`;
+        btn.addEventListener("click", () => {
+          haptic();
+          activeTab = k;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSort() {
+      document.getElementById("sort-engaging").classList.toggle("active", sortMode === "engaging");
+      document.getElementById("sort-newest").classList.toggle("active", sortMode === "newest");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const q = query.trim().toLowerCase();
+
+      const list = STORIES.filter((s) => {
+        if (activeTab !== "All" && s.category !== activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          s.title,
+          s.summary,
+          s.category,
+          ...(s.tags || []),
+          ...(s.sources || []).map(src => `${src.handle} ${src.snippet} ${src.repostedBy || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") {
+          return new Date(b.latestTs) - new Date(a.latestTs);
+        }
+        return storyEngagement(b) - storyEngagement(a);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+      empty.classList.remove("show");
+
+      grid.innerHTML = list.map((s) => {
+        const meta = CATEGORY_META[s.category] || { label: s.category, color: "var(--btn)" };
+        const peakLikes = storyPeakLikes(s);
+        const postLabel = s.postCount === 1 ? "1 post" : `${s.postCount} posts`;
+        const primaryUrl = (s.sources && s.sources[0] && s.sources[0].url) ? s.sources[0].url : "#";
+
+        const sourcesHtml = (s.sources || []).map((src) => `
+          <div class="src">
+            <div class="src-head">
+              <div class="src-who">
+                <a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(src.handle)}</a>
+                ${src.repostedBy ? `<span class="muted">via ${esc(src.repostedBy)}</span>` : ""}
+                <span class="muted">•</span>
+                <span class="muted num">${esc(formatPST(src.ts))}</span>
+              </div>
+              <div class="src-stats">
+                <span title="Likes">♥ ${fmtNum(src.likes)}</span>
+                <span title="Reposts">↻ ${fmtNum(src.reposts)}</span>
+                <span title="Replies">💬 ${fmtNum(src.replies)}</span>
+              </div>
+            </div>
+            <p class="src-snippet">${esc(src.snippet)}</p>
+          </div>
+        `).join("");
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span class="dot" style="background:${meta.color}"></span>
+                  ${esc(meta.label)}
+                </span>
+                <span class="ts">${esc(formatPST(s.latestTs))}</span>
+              </div>
+              <h2>
+                <a href="${esc(primaryUrl)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+              </h2>
+              <p class="summary">${esc(s.summary)}</p>
+              <div class="tags">
+                ${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <details>
+                <summary>
+                  <span class="num">${esc(postLabel)} · top ♥ ${fmtNum(peakLikes)}</span>
+                  <span class="toggle-label when-closed">Show sources ▾</span>
+                  <span class="toggle-label when-open">Hide sources ▴</span>
+                </summary>
+                <div class="sources">${sourcesHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      renderSort();
+      renderCards();
+    }
+
+    document.getElementById("sort-engaging").addEventListener("click", () => {
+      haptic();
+      sortMode = "engaging";
+      render();
+    });
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      haptic();
+      sortMode = "newest";
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    initHeaderAndBreakdown();
+    render();
+  </script>
+</body>
+</html>
