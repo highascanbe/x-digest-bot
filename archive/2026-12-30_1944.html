@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>X Following Digest — Dec 30, 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f7f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface: rgba(127, 134, 150, 0.09);
+      --text: var(--tg-theme-text-color, #111827);
+      --muted: var(--tg-theme-hint-color, #5b6472);
+      --link: var(--tg-theme-link-color, #0b6bcb);
+      --btn: var(--tg-theme-button-color, #1d4ed8);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(127, 134, 150, 0.24);
+      --border-strong: rgba(127, 134, 150, 0.42);
+      --c-crypto: #f59e0b;
+      --c-politics: #ef4444;
+      --c-memes: #a855f7;
+      --c-sports: #10b981;
+      --c-markets: #3b82f6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f1115);
+        --card: var(--tg-theme-secondary-bg-color, #181c24);
+        --surface: rgba(255, 255, 255, 0.06);
+        --text: var(--tg-theme-text-color, #eef1f5);
+        --muted: var(--tg-theme-hint-color, #9aa4b2);
+        --link: var(--tg-theme-link-color, #60a5fa);
+        --btn: var(--tg-theme-button-color, #3b82f6);
+        --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --shadow: none;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 22px 20px 36px; gap: 16px; }
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow strong { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    .sort-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    /* Breakdown card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .panel-head strong { font-weight: 600; }
+    .panel-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .dist-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dist-seg {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-seg:hover { opacity: 0.82; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item:hover { color: var(--text); }
+    .legend-item .cnt { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab .tab-cnt {
+      margin-left: 4px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .search-box {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .search-box { width: 250px; }
+    }
+
+    .search-box input {
+      width: 100%;
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input:focus { border-color: var(--btn); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ts {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.32;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover, .card h2 a:active { color: var(--link); }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details > summary::-webkit-details-marker { display: none; }
+    .toggle-label { color: var(--link); font-weight: 600; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .sources { margin-top: 4px; }
+
+    .src {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .src-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12px;
+    }
+
+    .src-who {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .src-who a { font-weight: 600; }
+    .src-who .muted { color: var(--muted); }
+
+    .src-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-snippet {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty.show { display: block; }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty span { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">
+          <strong>Following Feed Digest</strong>
+          <span>•</span>
+          <span id="date-label"></span>
+          <span>•</span>
+          <span class="num" id="window-label"></span>
+        </div>
+        <h1>X Timeline Summary</h1>
+        <p class="subtitle">
+          <span id="scanned-count" class="num"></span> unique posts clustered into
+          <strong id="story-total" class="num"></strong> stories.
+          <span id="digest-note"></span>
+        </p>
+      </div>
+      <div class="sort-group">
+        <button id="sort-engaging" type="button" class="sort-btn active">Top Engaged</button>
+        <button id="sort-newest" type="button" class="sort-btn">Newest</button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Feed breakdown">
+      <div class="panel-head">
+        <strong id="breakdown-title">Feed Breakdown</strong>
+        <span id="breakdown-total"></span>
+      </div>
+      <div id="dist-bar" class="dist-bar"></div>
+      <div id="dist-legend" class="legend"></div>
+    </section>
+
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="Categories"></nav>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search stories, @handles, tickers..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+
+    <div id="empty-state" class="empty">
+      <strong>No matching stories</strong>
+      <span>Try clearing your search or switching category tabs.</span>
+    </div>
+
+    <footer>
+      <span>Promoted ads and reposts originally older than 6 hours were skipped.</span>
+      <span>Tap any headline or @handle to open the post directly on X.</span>
+    </footer>
+  </div>
+
+  <script>
+    const DIGEST = {"date_label": "Dec 30, 2026", "window_label": "12:30 AM – 7:44 PM PST", "scanned_count": 103, "clustered_count": 52, "note": "Auto-collected 100 posts (103 scanned; stop=max_posts).", "category_counts": {"Crypto": 6, "Politics": 17, "Markets": 25, "Memes": 1, "Sports": 3}, "stories": [{"id": "trump-tariffs-copper-prices-surge", "category": "Markets", "title": "Copper Surges as Trump Imposes Import Tariffs", "summary": "The Trump administration announced a 15% tariff on refined copper imports effective January 2027, rising to 30% in 2028. COMEX and LME copper futures jumped sharply following the White House announcement.", "tags": ["Copper", "Tariffs", "Commodities"], "latestTs": "2026-12-31T03:23:47Z", "postCount": 8, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-31T03:23:47.000Z", "likes": 43, "reposts": 12, "replies": 7, "snippet": "COPPER FUTURES ON COMEX JUMP AS MUCH AS 18% ON US IMPORT TARIFFS", "url": "https://x.com/FirstSquawk/status/2138476181687247235"}, {"handle": "@Polymarket", "ts": "2026-12-31T03:22:00.000Z", "likes": 214, "reposts": 38, "replies": 23, "snippet": "BREAKING: U.S. copper prices surge +12% after President Trump announces 15% tariff on refined copper imports.", "url": "https://x.com/Polymarket/status/2138475732514804023"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:18:03.000Z", "likes": 31, "reposts": 15, "replies": 4, "snippet": "Copper Prices Surge After US Announces New Import Tariffs Copper prices jumped sharply after the US announced a 15% tariff on refined copper imports effective January 1, 2027. The metal surged as much as 8.1% to $12,974.50 per tonne on the London Metal Exchange before trimming", "url": "https://x.com/FirstSquawk/status/2138474741468180981"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:17:28.000Z", "likes": 34, "reposts": 17, "replies": 5, "snippet": "US to Impose 15% Tariff on Refined Copper Imports From January 1, 2027 The Trump administration will introduce a 15% tariff on refined copper imports starting January 1, 2027, with the rate scheduled to increase to 30% in January 2028. The announcement triggered a sharp market", "url": "https://x.com/FirstSquawk/status/2138474594294222924"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T02:48:06.000Z", "likes": 34, "reposts": 7, "replies": 6, "snippet": "LME COPPER RISES 5% AFTER US ANNOUNCES IMPORT TARIFF", "url": "https://x.com/FirstSquawk/status/2138467202043154773"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T02:42:09.000Z", "likes": 163, "reposts": 24, "replies": 9, "snippet": "TRUMP PLANS TO LIFT REFINED COPPER TARIFF TO 30% STARTING JAN. 1, 2028", "url": "https://x.com/FirstSquawk/status/2138465703296704778"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T02:42:03.000Z", "likes": 136, "reposts": 44, "replies": 12, "snippet": "US TO LEVY 15% TARIFF ON REFINED COPPER STARTING JAN. 1, 2027", "url": "https://x.com/FirstSquawk/status/2138465677971456214"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T02:41:58.000Z", "likes": 42, "reposts": 5, "replies": 3, "snippet": "WHITE HOUSE SAYS IT HAS TAKEN ACTIONS TO ADJUST COPPER IMPORTS", "url": "https://x.com/FirstSquawk/status/2138465659231367210"}]}, {"id": "trump-bans-chinese-cars-until-2042", "category": "Politics", "title": "Trump Signs Law Banning Chinese Cars Through 2042", "summary": "President Trump signed legislation prohibiting Chinese automobiles in the United States until at least 2042. The measure also grants the US Commerce Department authority to extend the ban indefinitely.", "tags": ["Trade", "China", "Automotive"], "latestTs": "2026-12-31T03:21:59Z", "postCount": 3, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T03:21:59.000Z", "likes": 504, "reposts": 76, "replies": 46, "snippet": "BREAKING: President Trump signs bill banning Chinese cars in America until at least 2042.", "url": "https://x.com/Polymarket/status/2138475730363183295"}, {"handle": "@KobeissiLetter", "ts": "2026-12-31T03:18:26.000Z", "likes": 684, "reposts": 78, "replies": 84, "snippet": "BREAKING: President Trump has signed legislation banning Chinese cars from the US through at least 2042, per Reuters. The legislation also authorizes the US Commerce Department to extend the ban indefinitely, potentially keeping Chinese automakers out of the US market for an", "url": "https://x.com/KobeissiLetter/status/2138474834686324784"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:07:05.000Z", "likes": 80, "reposts": 19, "replies": 9, "snippet": "WHITE HOUSE OFFICIAL SAYS TRUMP SIGNED INTO LAW A BAN ON CHINESE CARS RUNNING THROUGH AT LEAST 2042", "url": "https://x.com/FirstSquawk/status/2138471981544804625"}]}, {"id": "us-iran-strike-deliberations-escalate", "category": "Politics", "title": "Trump Weighed Major Joint Military Strikes on Iran", "summary": "Reports indicate President Trump convened top national security officials to evaluate a new round of major strikes targeting Iran, potentially coordinated with Israel. An Israeli security source claimed prior operations in Cuba aimed to thwart an Iranian plot against Trump.", "tags": ["Iran", "Geopolitics", "Military"], "latestTs": "2026-12-31T02:13:00Z", "postCount": 4, "sources": [{"handle": "@unusual_whales", "ts": "2026-12-31T02:13:00.000Z", "likes": 16, "reposts": 4, "replies": 9, "snippet": "An unnamed Israeli security source told Channel 14 that the US strike on Cuba was meant to disrupt an Iranian plot to assassinate President Trump at Mar-a-Lago using drones built on the island. Read more:", "url": "https://x.com/unusual_whales/status/2138458368130097534"}, {"handle": "@data168", "ts": "2026-12-31T02:02:26.000Z", "likes": 28, "reposts": 2, "replies": 3, "snippet": "[Quoted: BREAKING: President Trump is considering a resumption of strikes on Iran, according to NY Times report.]", "url": "https://x.com/data168/status/2138455709763400072"}, {"handle": "@unusual_whales", "ts": "2026-12-31T01:34:42.000Z", "likes": 988, "reposts": 95, "replies": 106, "snippet": "JUST IN: Trump is seriously weighing a new round of major military strikes in Iran, officials in the U.S. and Israel said, per NYT", "url": "https://x.com/unusual_whales/status/2138448729770447006"}, {"handle": "@HormuzLetter", "ts": "2026-12-30T21:13:31.000Z", "likes": 2291, "reposts": 432, "replies": 131, "snippet": "BREAKING: Trump urgently calls high-level cabinet meeting on Iran today with National Security Council members to weigh major strike on Iran, per CBS. A US official says Trump is leaning toward large-scale joint strikes with Israel on Iran.", "url": "https://x.com/HormuzLetter/status/2138383002136625273", "repostedBy": "DYOptions"}]}, {"id": "cuba-drone-threat-assessments-disputed", "category": "Politics", "title": "CIA Assessment Downplays Cuban Drone Capabilities", "summary": "A leaked CIA assessment concluded that homemade Cuban drones lack the range to reach the US mainland, sparking sharp reactions from commentators. Meanwhile, rescue operations positioned assets to evacuate Americans from the island.", "tags": ["Cuba", "National Security", "Intelligence"], "latestTs": "2026-12-31T03:39:21Z", "postCount": 5, "sources": [{"handle": "@adamscochran", "ts": "2026-12-31T03:39:21.000Z", "likes": 33, "reposts": 6, "replies": 2, "snippet": "*gasp* oh who ever would have thought?! Anyone with half a brain and a pair of eyes that could see the garden shed science project level “drones” The only people who thought otherwise were bootlicking simps. [Quoted: A recent CIA assessment found Cuba's homemade drones could not reach the US mainland, sources say - CNN]", "url": "https://x.com/adamscochran/status/2138480101058568337"}, {"handle": "@Polymarket", "ts": "2026-12-31T03:04:28.000Z", "likes": 6, "reposts": 1, "replies": 0, "snippet": "41% chance a U.S. diplomat is expelled from Cuba by year’s end.", "url": "https://x.com/Polymarket/status/2138471320241553532"}, {"handle": "@Polymarket", "ts": "2026-12-31T03:00:56.000Z", "likes": 1193, "reposts": 171, "replies": 26, "snippet": "JUST IN: Rescue groups position aircraft & boats near Cuba to evacuate Americans.", "url": "https://x.com/Polymarket/status/2138470433209111014"}, {"handle": "@Polymarket", "ts": "2026-12-31T02:54:10.000Z", "likes": 6, "reposts": 1, "replies": 1, "snippet": "40% chance a U.S. diplomat is expelled from Cuba by year-end.", "url": "https://x.com/Polymarket/status/2138468729239609404"}, {"handle": "@FaytuksNetwork", "ts": "2026-12-30T23:45:57.000Z", "likes": 415, "reposts": 80, "replies": 53, "snippet": "A recent CIA assessment found Cuba's homemade drones could not reach the US mainland, sources say - CNN", "url": "https://x.com/FaytuksNetwork/status/2138421363094548587", "repostedBy": "Adam Cochran (adamscochran.eth)"}]}, {"id": "china-canada-tariff-adjustments", "category": "Markets", "title": "China Adjusts Tariffs and Trade Ties With Canada", "summary": "China's Commerce and Finance ministries announced tariff suspensions on select Canadian seafood and agricultural imports through 2028. The move signals a bilateral push to stabilize economic relations between Beijing and Ottawa.", "tags": ["China", "Canada", "Trade"], "latestTs": "2026-12-31T03:02:56Z", "postCount": 8, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:56.000Z", "likes": 16, "reposts": 6, "replies": 3, "snippet": "CHINA'S COMMERCE MINISTRY SAYS IT IS WILLING TO WORK WITH CANADA TO CARRY OUT KEY CONSENSUS REACHED BY THE TWO LEADERS AND TO FOSTER HEALTHY, STABLE AND SUSTAINABLE CHINA-CANADA ECONOMIC AND TRADE TIES", "url": "https://x.com/FirstSquawk/status/2138470934197731587"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:52.000Z", "likes": 4, "reposts": 3, "replies": 3, "snippet": "CHINA FINANCE MINISTRY SAYS IT WON'T LEVY 25% TARIFFS ON CANADIAN SEA CUCUMBER, GEODUCK, OTHER MOLLUSCS, SOME SHRIMP, PRAWNS, PORK AND FISH", "url": "https://x.com/FirstSquawk/status/2138470919358308571"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:50.000Z", "likes": 18, "reposts": 4, "replies": 3, "snippet": "CHINA'S FINANCE MINISTRY SAYS IT WILL KEEP SUSPENDING 25% TARIFFS ON CANADIAN LOBSTER AND CRAB", "url": "https://x.com/FirstSquawk/status/2138470908486656202"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:47.000Z", "likes": 10, "reposts": 3, "replies": 3, "snippet": "CHINA'S FINANCE MINISTRY SAYS IT WILL KEEP SUSPENDING 100% TARIFFS ON CANADIAN RAPESEED MEAL AND PEAS FROM JAN. 1, 2027 THROUGH DEC. 31, 2028", "url": "https://x.com/FirstSquawk/status/2138470898596516278"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:41.000Z", "likes": 6, "reposts": 2, "replies": 3, "snippet": "CHINA'S FINANCE MINISTRY ADJUSTS TARIFF MEASURES ON CERTAIN GOODS IMPORTED FROM CANADA", "url": "https://x.com/FirstSquawk/status/2138470873011249517"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:38.000Z", "likes": 2, "reposts": 1, "replies": 3, "snippet": "CHINA'S COMMERCE MINISTRY SAYS EXEMPTIONS TAKE EFFECT JANUARY 1, 2027, AND RUN THROUGH DECEMBER 31, 2028", "url": "https://x.com/FirstSquawk/status/2138470861678264545"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:36.000Z", "likes": 1, "reposts": 1, "replies": 3, "snippet": "CHINA'S COMMERCE MINISTRY SAYS IT WILL KEEP EXEMPTING CERTAIN CANADIAN IMPORTS FROM ADDITIONAL TARIFFS UNDER ITS ANTI-DISCRIMINATION MEASURES", "url": "https://x.com/FirstSquawk/status/2138470850303283409"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:02:33.000Z", "likes": 0, "reposts": 1, "replies": 3, "snippet": "CHINA'S COMMERCE MINISTRY ANNOUNCES ADJUSTMENTS TO ANTI-DISCRIMINATORY MEASURES TARGETING CANADA", "url": "https://x.com/FirstSquawk/status/2138470837884002801"}]}, {"id": "trump-spacex-shares-children-accounts", "category": "Markets", "title": "Elon Musk Donates SpaceX Shares to Child Accounts", "summary": "SEC filings reveal Elon Musk transferred 4.11 million personal SpaceX shares to help fund Trump Accounts for American children. Organizers state millions of children have already received shares under the program.", "tags": ["Elon Musk", "SpaceX", "Finance"], "latestTs": "2026-12-31T03:00:09Z", "postCount": 2, "sources": [{"handle": "@SawyerMerritt", "ts": "2026-12-31T03:00:09.000Z", "likes": 1095, "reposts": 138, "replies": 72, "snippet": "Elon Musk personally donated an additional 4.11 million of his own @SpaceX shares on December 29th to fund Trump Accounts for American children, according to a new SEC filing. So far, 15 million children have received two shares each, one from SpaceX and one from Elon, currently", "url": "https://x.com/SawyerMerritt/status/2138470236395331782", "repostedBy": "Elon Musk"}, {"handle": "@TrumpAccounts", "ts": "2026-12-30T18:13:50.000Z", "likes": 7122, "reposts": 756, "replies": 272, "snippet": "Two shares of SpaceX stock from @elonmusk and @SpaceX have been deposited into an additional nearly 5 million Trump Accounts! Thank you, @elonmusk for delivering on your promise to continue to give SpaceX shares to Trump Accounts as accounts get claimed. If you haven’t [Quoted: .@elonmusk has an amazing gift for accelerating technological innovation for good. He also has demonstrated the same ability with his philanthropy to American children. Since Elon and SpaceX pledged two shares of SpaceX stock to every claimed Trump Account, the first round of]", "url": "https://x.com/TrumpAccounts/status/2138337782846136759", "repostedBy": "Elon Musk"}]}, {"id": "grokbot-autonomous-commerce-adoption", "category": "Markets", "title": "GrokBot Gains Traction for Automated Web Commerce", "summary": "Users and developers are integrating GrokBot across consumer and enterprise workflows, from managing retail subscriptions to automating website transactions. Elon Musk highlighted the AI assistant's practical utility for saving and generating revenue.", "tags": ["AI", "Grok", "Tech"], "latestTs": "2026-12-31T03:28:57Z", "postCount": 4, "sources": [{"handle": "@Scobleizer", "ts": "2026-12-31T03:28:57.000Z", "likes": 204, "reposts": 37, "replies": 16, "snippet": "Asher works for me. He automated my business with Hermes and has made us all a nice living this year. And he made https:// alignednews.com with GrokBot. He knows how to make money with AI. [Quoted: Most people still don’t realize that Grok @Bot can both save and earn you money. A friend of mine had Bot call him to cancel a gym membership to see what it was like and Bot was relentless x.com/asherweisberge…]", "url": "https://x.com/Scobleizer/status/2138477483511140844", "repostedBy": "Elon Musk"}, {"handle": "@elonmusk", "ts": "2026-12-31T03:22:43.000Z", "likes": 3497, "reposts": 389, "replies": 701, "snippet": "Most people still don’t realize that Grok @Bot can both save and earn you money. A friend of mine had Bot call him to cancel a gym membership to see what it was like and Bot was relentless [Quoted: Everyone shares what they use @GrokBot for. Here's mine. My mom paid $64.99/mo for Frontier Fiber 500. I pay $19.99 for the same plan 5 min away. Grok Bot found a $25 add-on she didn't need, got her OK, and called Frontier retention. 28 minutes later: $19.99/mo. $540/yr saved.]", "url": "https://x.com/elonmusk/status/2138475914967330927"}, {"handle": "@0xgaut", "ts": "2026-12-31T01:35:54.000Z", "likes": 263, "reposts": 27, "replies": 45, "snippet": "grokbot over iMessage is goated", "url": "https://x.com/0xgaut/status/2138449034431848906", "repostedBy": "Elon Musk"}, {"handle": "@mntruell", "ts": "2026-12-30T22:42:51.000Z", "likes": 2233, "reposts": 207, "replies": 113, "snippet": "Allow @Bot to become a customer of your website with a few lines of code. Bots are legitimate, productive, profitable users of the internet. They already spend the equivalent of billions a year on online stores and SaaS, and it will soon be normal to design products to work well [Quoted: Want your store, products, or dev tool to work with Bot? Allow Grok Bot to browse your site and add your catalog so Bot can bring customers to you: https:// grok.com/bot-shopping-p artner …]", "url": "https://x.com/mntruell/status/2138405482419339597", "repostedBy": "Elon Musk"}]}, {"id": "claude-desktop-telemetry-privacy-backlash", "category": "Markets", "title": "Claude Subscriptions Cancelled Over App Device-Checking Tool", "summary": "Developers and enterprise users reportedly canceled Anthropic subscriptions after finding an undisclosed device-checking tool inside the Claude desktop client. Critics and security specialists raised concerns over potential telemetry and software vulnerabilities.", "tags": ["Anthropic", "Claude", "AI"], "latestTs": "2026-12-31T03:08:00Z", "postCount": 3, "sources": [{"handle": "@unusual_whales", "ts": "2026-12-31T03:08:00.000Z", "likes": 27, "reposts": 3, "replies": 8, "snippet": "Axios reported that security leaders, developers and heavy Claude users are canceling their subscriptions after an undisclosed device-checking tool was found inside the Claude desktop app. Read more:", "url": "https://x.com/unusual_whales/status/2138472209341648984"}, {"handle": "@nikitabier", "ts": "2026-12-31T02:28:19.000Z", "likes": 797, "reposts": 70, "replies": 89, "snippet": "When there is software vulnerability in a foundational piece of a particular asset and it’s out in the wild, the rotation out of it to the secure equivalent will likely be fiercer than anything we’ve ever seen.", "url": "https://x.com/nikitabier/status/2138462224306085965"}, {"handle": "@TheFlowHorse", "ts": "2026-12-31T02:21:18.000Z", "likes": 139, "reposts": 4, "replies": 20, "snippet": "No longer using Claude. Deleted all applications. Something has always been completely off with Dario. [Quoted: Very informative clip on how bad the $ANT Anthropic malware actually was...]", "url": "https://x.com/TheFlowHorse/status/2138460458432786848"}]}, {"id": "trump-african-trade-somalia-remittance-bans", "category": "Politics", "title": "Trump Bans Somalia Transfers, Cuts African Trade Beneficiaries", "summary": "President Trump signed executive orders ending trade benefits for Rwanda and South Africa under Section 506A while extending Haiti's CBERA terms. Concurrently, an order was signed prohibiting US money transfers to Somalia.", "tags": ["Africa", "Sanctions", "Trade"], "latestTs": "2026-12-31T03:44:24Z", "postCount": 5, "sources": [{"handle": "@FirstSquawk", "ts": "2026-12-31T03:44:24.000Z", "likes": 1, "reposts": 1, "replies": 4, "snippet": "WHITE HOUSE SAYS TARIFF TREATMENT AND APPLICABLE PERCENTAGE LIMITS FOR HAITI UNDER CBERA SECTION 213A ARE EFFECTIVE THROUGH DEC. 31, 2028", "url": "https://x.com/FirstSquawk/status/2138481369332494437"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:39:19.000Z", "likes": 12, "reposts": 3, "replies": 4, "snippet": "TRUMP DECIDES TO END RWANDA, SOUTH AFRICA'S BENEFICIARY DESIGNATIONS UNDER TRADE ACT SECTION 506A, EFFECTIVE JAN. 1, WHITE HOUSE SAYS", "url": "https://x.com/FirstSquawk/status/2138480091852328986"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T03:38:42.000Z", "likes": 2, "reposts": 1, "replies": 4, "snippet": "TRUMP SIGNS PROCLAMATION FINDING RWANDA AND SOUTH AFRICA DO NOT MEET REQUIREMENTS IN SECTION 506A(A)(1) OF TRADE ACT", "url": "https://x.com/FirstSquawk/status/2138479937053130899"}, {"handle": "@Polymarket", "ts": "2026-12-31T02:20:24.000Z", "likes": 9157, "reposts": 565, "replies": 204, "snippet": "BREAKING: President Trump officially signs executive order banning money transfers from the U.S. to Somalia.", "url": "https://x.com/Polymarket/status/2138460229977153808"}, {"handle": "@FirstSquawk", "ts": "2026-12-31T02:17:51.000Z", "likes": 298, "reposts": 19, "replies": 5, "snippet": "WHITE HOUSE SAYS TRUMP HAS SIGNED EXECUTIVE ORDER BARRING MONEY TRANSFERS TO SOMALIA FROM OR THROUGH THE U.S.", "url": "https://x.com/FirstSquawk/status/2138459587846242740"}]}, {"id": "nfl-pro-bowl-roster-controversy", "category": "Sports", "title": "Debate Erupts Over NFL All-Pro and Pro Bowl Snubs", "summary": "Sports commentators sparked debate over interior defensive linemen voting for the 2027 Pro Bowl and All-Pro ballots. Separately, reports circulated regarding Aaron Rodgers potentially signing with the Giants to replace injured starter J.J. McCarthy.", "tags": ["NFL", "Pro Bowl", "Football"], "latestTs": "2026-12-31T03:43:31Z", "postCount": 3, "sources": [{"handle": "@minakimes", "ts": "2026-12-31T03:43:31.000Z", "likes": 99, "reposts": 4, "replies": 20, "snippet": "He’s on my All Pro ballot. [Quoted: Wrong Carter made it. Abdul Carter not making it is a travesty.]", "url": "https://x.com/minakimes/status/2138481149064405290"}, {"handle": "@minakimes", "ts": "2026-12-31T03:25:30.000Z", "likes": 379, "reposts": 21, "replies": 41, "snippet": "Carter over McNeil or Murphy II? Come on now [Quoted: 2027 #ProBowl Interior Defensive Linemen!]", "url": "https://x.com/minakimes/status/2138476616347173324"}, {"handle": "@billbarnwell", "ts": "2026-12-31T01:22:57.000Z", "likes": 1524, "reposts": 55, "replies": 9, "snippet": "Would like to go back to July and tell myself that the Giants might be signing free agent Aaron Rodgers to replace injured starting quarterback J.J. McCarthy and help preserve their playoff spot", "url": "https://x.com/billbarnwell/status/2138445774459392034", "repostedBy": "Mina Kimes"}]}, {"id": "crypto-market-technical-outlook-zec-pengu", "category": "Crypto", "title": "Traders Gauge Crypto Rallies Across Bitcoin and Altcoins", "summary": "Technical analysts mapped out critical price levels for Bitcoin and Ethereum amid a potential corrective rally, while highlighting accumulation plays in $PENGU and outsized runs in $ZEC. Discussion also surfaced around elliptic curve cryptography standards impacting long-term thesis.", "tags": ["Bitcoin", "Zcash", "Crypto Trading"], "latestTs": "2026-12-31T03:37:12Z", "postCount": 6, "sources": [{"handle": "@CJ900X", "ts": "2026-12-31T03:37:12.000Z", "likes": 21, "reposts": 0, "replies": 1, "snippet": "This is what I was eyeing on $PENGU a few months ago. And this is where we are now. It's early, but we could be in the process of bottoming out inside the manipulation phase. If so, this will remain high on my watchlist to trade as", "url": "https://x.com/CJ900X/status/2138479559020298343"}, {"handle": "@CJ900X", "ts": "2026-12-31T03:32:16.000Z", "likes": 30, "reposts": 1, "replies": 3, "snippet": "This is how I'm seeing the market right now: - We're getting the pop into that 50 zone that I have been anticipating. Ideally we tag 53-55. I am then expecting a move down towards 40s again. I do think this move up on BTC and ETH is corrective. - HTF (as in 3M candles). $DXY", "url": "https://x.com/CJ900X/status/2138478316436783133"}, {"handle": "@CryptoSays", "ts": "2026-12-31T02:33:06.000Z", "likes": 9, "reposts": 0, "replies": 5, "snippet": "My baby $ZEC The gift that keeps on giving! $40 - $200 - $600 The trader’s Paradise! [Quoted: WP Pivots rarely miss, just saying... Not completely bullish yet, but steady. All to do now is to protect the profits with a trailing SL, and let things move. Hopefully this reaches the top of the WP Range for a nice 100% trade. The plan goes on! $ZEC x.com/i/status/21326…]", "url": "https://x.com/CryptoSays/status/2138463426242314648"}, {"handle": "@Tradermayne", "ts": "2026-12-31T02:11:42.000Z", "likes": 239, "reposts": 4, "replies": 96, "snippet": "$BTC Real or fake? [Quoted: $BTC Bit of a coin flip IMO. Resolution soon though.]", "url": "https://x.com/Tradermayne/status/2138458043545423933"}, {"handle": "@Trader_XO", "ts": "2026-12-31T02:05:18.000Z", "likes": 142, "reposts": 4, "replies": 23, "snippet": "Boris Becker... [Quoted: $BTC Avoid anchoring your bias too closely to textbook Wyckoff schematics. Variations are inevitable. Focus on the underlying characteristics of accumulation base formation, corresponding volume, seller exhaustion at the lows, and local supply at the highs. To be continued... x.com/i/status/21336…]", "url": "https://x.com/Trader_XO/status/2138456431477006532"}, {"handle": "@Nostre_damus", "ts": "2026-12-30T22:46:12.000Z", "likes": 390, "reposts": 35, "replies": 34, "snippet": "NSA says elliptic curve cryptography is not safe anymore Bitcoin bugs are in disbelief", "url": "https://x.com/Nostre_damus/status/2138406325751325114", "repostedBy": "DYOptions"}]}, {"id": "chinese-customs-live-snakes-pants", "category": "Memes", "title": "Smuggler Caught With 12 Live Pythons in Pants", "summary": "Chinese customs officials apprehended an individual attempting to smuggle 12 live pythons concealed inside his pants.", "tags": ["Viral", "Odd News", "Customs"], "latestTs": "2026-12-31T01:20:35Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T01:20:35.000Z", "likes": 1858, "reposts": 324, "replies": 202, "snippet": "BREAKING: Man caught at Chinese customs with 12 live pythons hidden in his pants.", "url": "https://x.com/Polymarket/status/2138445179941961981"}]}]};
+
+    const CATEGORY_META = {
+      All:      { label: "All",             color: "var(--btn)" },
+      Crypto:   { label: "Crypto",          color: "var(--c-crypto)" },
+      Politics: { label: "Politics",        color: "var(--c-politics)" },
+      Memes:    { label: "Memes & Culture", color: "var(--c-memes)" },
+      Sports:   { label: "Sports",          color: "var(--c-sports)" },
+      Markets:  { label: "Markets & Tech",  color: "var(--c-markets)" }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === "function") {
+        try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      }
+    }
+
+    // Open external X links natively outside Telegram's internal webview on Android.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-external]");
+      if (!a) return;
+      const url = a.getAttribute("href");
+      if (!url || !url.startsWith("https://")) return;
+      if (tg && typeof tg.openLink === "function") {
+        e.preventDefault();
+        try {
+          tg.openLink(url);
+        } catch (_) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
+    const STORIES = Array.isArray(DIGEST.stories) ? DIGEST.stories : [];
+    const COUNTS = DIGEST.category_counts || {};
+
+    let activeTab = "All";
+    let sortMode = "engaging";
+    let query = "";
+
+    function storyEngagement(s) {
+      return (s.sources || []).reduce(
+        (sum, x) => sum + (x.likes || 0) + (x.reposts || 0) * 2 + (x.replies || 0),
+        0
+      );
+    }
+
+    function storyPeakLikes(s) {
+      return Math.max(...(s.sources || []).map(x => x.likes || 0), 0);
+    }
+
+    function formatPST(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PST";
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(v);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initHeaderAndBreakdown() {
+      document.getElementById("date-label").textContent = DIGEST.date_label || "";
+      document.getElementById("window-label").textContent = DIGEST.window_label || "";
+      document.getElementById("scanned-count").textContent = DIGEST.scanned_count || 0;
+      document.getElementById("story-total").textContent = STORIES.length;
+      document.getElementById("digest-note").textContent = DIGEST.note || "";
+
+      const clustered = DIGEST.clustered_count || Object.values(COUNTS).reduce((a, b) => a + b, 0);
+      const scanned = DIGEST.scanned_count || clustered;
+      document.getElementById("breakdown-title").textContent = `Feed Breakdown (${clustered} clustered · ${scanned} scanned)`;
+      document.getElementById("breakdown-total").textContent = `${clustered} posts`;
+
+      const bar = document.getElementById("dist-bar");
+      const legend = document.getElementById("dist-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+
+      Object.entries(COUNTS).forEach(([cat, count]) => {
+        if (!CATEGORY_META[cat] || !count) return;
+        const pct = clustered > 0 ? ((count / clustered) * 100).toFixed(1) : "0";
+
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "dist-seg";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = CATEGORY_META[cat].color;
+        seg.title = `${CATEGORY_META[cat].label}: ${count} posts (${pct}%)`;
+        seg.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        bar.appendChild(seg);
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${CATEGORY_META[cat].color}"></span><span>${esc(CATEGORY_META[cat].label)}</span><span class="cnt">${count}</span>`;
+        item.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      const keys = ["All", "Crypto", "Politics", "Memes", "Sports", "Markets"];
+      keys.forEach((k) => {
+        const count = k === "All" ? STORIES.length : STORIES.filter(s => s.category === k).length;
+        if (k !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = activeTab === k ? "tab active" : "tab";
+        btn.innerHTML = `${esc(CATEGORY_META[k].label)}<span class="tab-cnt">${count}</span>`;
+        btn.addEventListener("click", () => {
+          haptic();
+          activeTab = k;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSort() {
+      document.getElementById("sort-engaging").classList.toggle("active", sortMode === "engaging");
+      document.getElementById("sort-newest").classList.toggle("active", sortMode === "newest");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const q = query.trim().toLowerCase();
+
+      const list = STORIES.filter((s) => {
+        if (activeTab !== "All" && s.category !== activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          s.title,
+          s.summary,
+          s.category,
+          ...(s.tags || []),
+          ...(s.sources || []).map(src => `${src.handle} ${src.snippet} ${src.repostedBy || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") {
+          return new Date(b.latestTs) - new Date(a.latestTs);
+        }
+        return storyEngagement(b) - storyEngagement(a);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+      empty.classList.remove("show");
+
+      grid.innerHTML = list.map((s) => {
+        const meta = CATEGORY_META[s.category] || { label: s.category, color: "var(--btn)" };
+        const peakLikes = storyPeakLikes(s);
+        const postLabel = s.postCount === 1 ? "1 post" : `${s.postCount} posts`;
+        const primaryUrl = (s.sources && s.sources[0] && s.sources[0].url) ? s.sources[0].url : "#";
+
+        const sourcesHtml = (s.sources || []).map((src) => `
+          <div class="src">
+            <div class="src-head">
+              <div class="src-who">
+                <a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(src.handle)}</a>
+                ${src.repostedBy ? `<span class="muted">via ${esc(src.repostedBy)}</span>` : ""}
+                <span class="muted">•</span>
+                <span class="muted num">${esc(formatPST(src.ts))}</span>
+              </div>
+              <div class="src-stats">
+                <span title="Likes">♥ ${fmtNum(src.likes)}</span>
+                <span title="Reposts">↻ ${fmtNum(src.reposts)}</span>
+                <span title="Replies">💬 ${fmtNum(src.replies)}</span>
+              </div>
+            </div>
+            <p class="src-snippet">${esc(src.snippet)}</p>
+          </div>
+        `).join("");
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span class="dot" style="background:${meta.color}"></span>
+                  ${esc(meta.label)}
+                </span>
+                <span class="ts">${esc(formatPST(s.latestTs))}</span>
+              </div>
+              <h2>
+                <a href="${esc(primaryUrl)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+              </h2>
+              <p class="summary">${esc(s.summary)}</p>
+              <div class="tags">
+                ${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <details>
+                <summary>
+                  <span class="num">${esc(postLabel)} · top ♥ ${fmtNum(peakLikes)}</span>
+                  <span class="toggle-label when-closed">Show sources ▾</span>
+                  <span class="toggle-label when-open">Hide sources ▴</span>
+                </summary>
+                <div class="sources">${sourcesHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      renderSort();
+      renderCards();
+    }
+
+    document.getElementById("sort-engaging").addEventListener("click", () => {
+      haptic();
+      sortMode = "engaging";
+      render();
+    });
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      haptic();
+      sortMode = "newest";
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    initHeaderAndBreakdown();
+    render();
+  </script>
+</body>
+</html>
