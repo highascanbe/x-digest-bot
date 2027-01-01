@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>X Following Digest — Dec 31, 2026</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f7f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface: rgba(127, 134, 150, 0.09);
+      --text: var(--tg-theme-text-color, #111827);
+      --muted: var(--tg-theme-hint-color, #5b6472);
+      --link: var(--tg-theme-link-color, #0b6bcb);
+      --btn: var(--tg-theme-button-color, #1d4ed8);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(127, 134, 150, 0.24);
+      --border-strong: rgba(127, 134, 150, 0.42);
+      --c-trenches: #ec4899;
+      --c-security: #f97316;
+      --c-crypto: #f59e0b;
+      --c-macro: #3b82f6;
+      --c-tech: #06b6d4;
+      --c-politics: #ef4444;
+      --c-memes: #a855f7;
+      --c-sports: #10b981;
+      --c-markets: #3b82f6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f1115);
+        --card: var(--tg-theme-secondary-bg-color, #181c24);
+        --surface: rgba(255, 255, 255, 0.06);
+        --text: var(--tg-theme-text-color, #eef1f5);
+        --muted: var(--tg-theme-hint-color, #9aa4b2);
+        --link: var(--tg-theme-link-color, #60a5fa);
+        --btn: var(--tg-theme-button-color, #3b82f6);
+        --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --shadow: none;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 22px 20px 36px; gap: 16px; }
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow strong { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    .sort-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    /* Breakdown card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .panel-head strong { font-weight: 600; }
+    .panel-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .dist-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dist-seg {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-seg:hover { opacity: 0.82; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item:hover { color: var(--text); }
+    .legend-item .cnt { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab .tab-cnt {
+      margin-left: 4px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .search-box {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .search-box { width: 250px; }
+    }
+
+    .search-box input {
+      width: 100%;
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input:focus { border-color: var(--btn); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ts {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.32;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover, .card h2 a:active { color: var(--link); }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      opacity: 0.88;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .metric-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .takeaways {
+      margin: 2px 0 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.75px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+
+    .why-box {
+      margin-top: 2px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border-left: 3px solid var(--btn);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .why-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details > summary::-webkit-details-marker { display: none; }
+    .toggle-label { color: var(--link); font-weight: 600; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .sources { margin-top: 4px; }
+
+    .src {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .src-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12px;
+    }
+
+    .src-who {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .src-who a { font-weight: 600; }
+    .src-who .muted { color: var(--muted); }
+
+    .src-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-snippet {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .src-card {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .src-visual {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .src-visual-label {
+      font-weight: 650;
+      color: var(--muted);
+      margin-right: 4px;
+      text-transform: capitalize;
+    }
+
+    .src-thumb {
+      display: block;
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 8px;
+      margin-top: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty.show { display: block; }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty span { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">
+          <strong>Following Feed Digest</strong>
+          <span>•</span>
+          <span id="date-label"></span>
+          <span>•</span>
+          <span class="num" id="window-label"></span>
+        </div>
+        <h1>X Timeline Summary</h1>
+        <p class="subtitle">
+          <span id="scanned-count" class="num"></span> unique posts clustered into
+          <strong id="story-total" class="num"></strong> stories.
+          <span id="digest-note"></span>
+        </p>
+      </div>
+      <div class="sort-group">
+        <button id="sort-engaging" type="button" class="sort-btn active">Top Engaged</button>
+        <button id="sort-newest" type="button" class="sort-btn">Newest</button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Feed breakdown">
+      <div class="panel-head">
+        <strong id="breakdown-title">Feed Breakdown</strong>
+        <span id="breakdown-total"></span>
+      </div>
+      <div id="dist-bar" class="dist-bar"></div>
+      <div id="dist-legend" class="legend"></div>
+    </section>
+
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="Categories"></nav>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search stories, @handles, tickers..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+
+    <div id="empty-state" class="empty">
+      <strong>No matching stories</strong>
+      <span>Try clearing your search or switching category tabs.</span>
+    </div>
+
+    <footer>
+      <span>Promoted ads and old non-repost tweets were skipped. Charts, screenshots &amp; memes decoded via Gemini Vision.</span>
+      <span>Tap any headline or @handle to open the post directly on X.</span>
+    </footer>
+  </div>
+
+  <script>
+    const DIGEST = {"date_label": "Dec 31, 2026", "window_label": "2:00 PM – 7:44 PM PST", "scanned_count": 155, "clustered_count": 95, "note": "Auto-collected 150 posts (155 scanned, 14 images analyzed with Gemini Vision; stop=max_posts).", "category_counts": {"Trenches": 6, "Security & Flows": 17, "Crypto": 10, "Macro": 8, "Tech & AI": 28, "Politics": 26, "Memes": 0, "Sports": 0}, "stories": [{"id": "grok-5-spacex-launch-benchmarks", "category": "Tech & AI", "title": "SpaceX Releases Grok 5 Demonstrating Major Code and Simulation Feats", "summary": "SpaceX and xAI deployed Grok 5 in beta, a 1.8-trillion parameter model trained on 100 trillion tokens that began training on December 12. Elon Musk and developers showcased demos where Grok 5 reconstructed Manhattan across 45,000 buildings using 29,000 autonomous agents, rebuilt an entire Diablo-style ARPG strictly from video feeds, and authored custom 3D engines. Benchmark data indicates Grok 5 scored 60 on the Artificial Analysis Index at $6.97/task—undercutting Gemini 4 Neon and Sonnet 5.6 Max on cost while scoring 94.8% on rocket guidance benchmarks. Musk also pushed back on claims that Grok 5 was distilled from Anthropic, emphasizing divergent failure modes and independent architectures.", "tags": ["Grok5", "xAI", "SpaceX", "AI Benchmarks"], "latestTs": "2027-01-01T03:23:28Z", "postCount": 15, "sources": [{"handle": "@yunta_tsai", "ts": "2027-01-01T03:23:28.000Z", "likes": 493, "reposts": 84, "replies": 48, "snippet": "Play the game made by Grok 5 here: https:// sanctuary-fan-arpg.vercel.app [Quoted: I had Grok 5 rebuild an entire Diablo-like game simply by watching publicly available gameplay videos—while simultaneously shipping FSD v15 and handling many other tasks. One of the most labor-intensive parts of game development is character animation. Grok 5 self-improved by]", "url": "https://x.com/yunta_tsai/status/2138838489387110871", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5g3jcXYAA3HjD?format=jpg&name=medium"]}, {"handle": "@DannyLimanseta", "ts": "2027-01-01T01:36:45.000Z", "likes": 1632, "reposts": 175, "replies": 146, "snippet": "Grok is back in the game. I got to play around with Grok 5 for the past 2 days and it's probably the best all-round model I have used so far and it's still improving rapidly. Made this Max Payne inspired shooter in Grok 5 in ThreeJS. My early thoughts on Grok 5: - Grok 5 has", "url": "https://x.com/DannyLimanseta/status/2138811636408529049", "repostedBy": "Elon Musk"}, {"handle": "@elonmusk", "ts": "2027-01-01T00:56:35.000Z", "likes": 3902, "reposts": 402, "replies": 485, "snippet": "Exactly [Quoted: People keep saying Grok 5 is distilled from Anthropic It very clearly isn't It scores very different in different domains on GDPx Vibes are also different using it The failure mode analysis we did, shows different intelligences failing in very different ways]", "url": "https://x.com/elonmusk/status/2138801526424707371", "images": ["https://pbs.twimg.com/media/Ha6I-9DXEAAcx7J?format=jpg&name=medium"]}, {"handle": "@tokens", "ts": "2027-01-01T00:46:26.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "NEW: @SpaceXSI launches Grok 5 in beta, a 1.8 trillion-parameter AI model trained on 100 trillion tokens. Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI's top models.", "url": "https://x.com/tokens/status/2138798970868781471"}, {"handle": "@elonmusk", "ts": "2027-01-01T00:16:56.000Z", "likes": 14109, "reposts": 1329, "replies": 1335, "snippet": "This has banger game potential. We will keep working on it, make it multiplayer and all the NPCs will be like talking to real people! There will also be a lot of humor in the style of Mike Judge’s Silicon Valley. Community feedback and additions are most welcome. [Quoted: Grok 5 swarm shotted racing through all of SF. go check out your SF home @SpaceXSI]", "url": "https://x.com/elonmusk/status/2138791546082505005"}, {"handle": "@elonmusk", "ts": "2027-01-01T00:13:22.000Z", "likes": 3849, "reposts": 390, "replies": 366, "snippet": "An important benchmark [Quoted: Grok 5 scores high on Transparency and Informativeness in AA-PersonalityBench Grok 5's strongest personality and communication traits are Flags Nuances, Literate (structure and precise word choice), Admits Uncertainty, Evidence-Based, and Truthful (factually accurate) Further]", "url": "https://x.com/elonmusk/status/2138790650787061889", "images": ["https://pbs.twimg.com/media/Ha5-bIbbkAAmNb-?format=jpg&name=medium"]}, {"handle": "@AdamHoltererer", "ts": "2026-12-31T23:42:23.000Z", "likes": 2666, "reposts": 167, "replies": 95, "snippet": "The crazy thing is that Grok 5 is actually *smaller* than 4.7", "url": "https://x.com/AdamHoltererer/status/2138782853051609222", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha57qx7WUAAaWnC?format=jpg&name=medium"]}, {"handle": "@elonmusk", "ts": "2026-12-31T23:07:14.000Z", "likes": 30756, "reposts": 1770, "replies": 1824, "snippet": "Grok 5 only started training on Dec 12", "url": "https://x.com/elonmusk/status/2138774005779755413"}, {"handle": "@ChrisGPT", "ts": "2026-12-31T22:25:47.000Z", "likes": 2148, "reposts": 162, "replies": 115, "snippet": "How did SpaceX achieve the lowest hallucination rate on AA-Omniscience.", "url": "https://x.com/ChrisGPT/status/2138763577154502682", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5qI6HWQAA7Zh1?format=jpg&name=medium"]}, {"handle": "@yunta_tsai", "ts": "2026-12-31T22:00:02.000Z", "likes": 3018, "reposts": 299, "replies": 215, "snippet": "I had Grok 5 rebuild an entire Diablo-like game simply by watching publicly available gameplay videos—while simultaneously shipping FSD v15 and handling many other tasks. One of the most labor-intensive parts of game development is character animation. Grok 5 self-improved by", "url": "https://x.com/yunta_tsai/status/2138757094245318975", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5g3jcXYAA3HjD?format=jpg&name=medium"]}, {"handle": "@chetaslua", "ts": "2026-12-31T21:26:35.000Z", "likes": 1542, "reposts": 189, "replies": 114, "snippet": "Grok 5 beta rebuilt Manhattan and you can ride the subway in it. 45,000 buildings from photos, lidar and city data, traffic that stops at lights, one session: 29,000 agents, 4.5M lines of code. it also wrote its own 3D engine for a glass conservatory, no libraries. [Quoted: Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis. This brings SpaceX into the top three Super Intelligence companies.]", "url": "https://x.com/chetaslua/status/2138748676705259546", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&name=medium"]}, {"handle": "@kmurakmi", "ts": "2026-12-31T21:22:06.000Z", "likes": 983, "reposts": 117, "replies": 59, "snippet": "EVERYBODY is missing the actual headline on Grok 5. it just scored 60 on Artificial Analysis for $6.97/task. beating Gemini 4 Neon ($10.79) and Sonnet 5.6 max ($7.96) while costing LESS than BOTH. Opus 5.6 is still #1 (65), but xAI just took the frontier price-to-intelligence", "url": "https://x.com/kmurakmi/status/2138747550505284073", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5bLR1XwAAMQ8D?format=jpg&name=medium"]}, {"handle": "@marklhspace", "ts": "2026-12-31T21:09:46.000Z", "likes": 801, "reposts": 79, "replies": 31, "snippet": "It’s been amazing working with this team, and now we’re back on the podium! [Quoted: Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis. This brings SpaceX into the top three Super Intelligence companies.]", "url": "https://x.com/marklhspace/status/2138744446816752050", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&name=medium"]}, {"handle": "@JasonBud", "ts": "2026-12-31T20:56:04.000Z", "likes": 6880, "reposts": 828, "replies": 432, "snippet": "Just a single Grok 5 session of mine was able to launch over 29k+ agents on its own to fully reconstruct Manhattan down to every building (inside and out), subway stop, and even scaffolding placed from real city permit data (a detail Grok came up with itself). This is a truly", "url": "https://x.com/JasonBud/status/2138740997534212226", "repostedBy": "Elon Musk"}, {"handle": "@SawyerMerritt", "ts": "2026-12-31T20:52:00.000Z", "likes": 3108, "reposts": 315, "replies": 145, "snippet": "SpaceX has just officially introduced Grok 5, its most powerful AI model to date. Highlights: • Scored 94.8% on SpaceX’s rocket guidance, navigation and control benchmark, up from 33.1% for Grok 4.7 • Set a new record of 85.3% on TeslaBench, which tests Tesla vehicle and", "url": "https://x.com/SawyerMerritt/status/2138739974723813555", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5TEa7WcAEBRLB?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha5TKNiWcAA2txu?format=jpg&name=medium"]}], "takeaways": ["Grok 5 features 1.8T parameters on 100T tokens, achieving an Artificial Analysis score of 60 at $6.97 per task.", "Demonstrated agentic capabilities include multi-agent procedural world generation and autonomous game replication from raw gameplay footage.", "Scored 94.8% on SpaceX rocket guidance and 85.3% on TeslaBench navigation tests."], "keyMetrics": ["AA Score: 60", "Task Cost: $6.97", "Parameters: 1.8T", "Tokens: 100T"], "whyItMatters": "xAI and SpaceX are pushing frontier model pricing lower while closing the gap on autonomous multi-agent engineering, threatening closed-lab cost leadership."}, {"id": "anthropic-privacy-audit-superintelligence-accord", "category": "Tech & AI", "title": "Anthropic Audits Vendors and Safety After Dual Privacy Breaches", "summary": "Anthropic Head of Engineering Rahul Patil announced that the AI lab will thoroughly audit vendor relationships and data ingestion pipelines following two Claude privacy incidents within a single week. The company plans to publish revised user privacy principles while aggressively ramping up infrastructure and engineering headcount. Concurrently, major AI labs including Google, SpaceX, and Nvidia onboarded external safety auditors ahead of the December 31 deadline established by the White House Accord on Super Intelligence.", "tags": ["Anthropic", "Claude", "AI Safety", "Data Privacy"], "latestTs": "2027-01-01T03:29:10Z", "postCount": 9, "sources": [{"handle": "@Polymarket", "ts": "2027-01-01T03:29:10.000Z", "likes": 120, "reposts": 13, "replies": 18, "snippet": "JUST IN: Anthropic to audit its data collection & vendors after disclosing two Claude privacy incidents in a week", "url": "https://x.com/Polymarket/status/2138839925755641917"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T02:31:56.000Z", "likes": 19, "reposts": 1, "replies": 3, "snippet": "ANTHROPIC'S PATIL SAYS COMPANY IS INCREASING STAFFING AND INFRASTRUCTURE INVESTMENTS", "url": "https://x.com/FirstSquawk/status/2138825522306261016"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T02:30:22.000Z", "likes": 18, "reposts": 3, "replies": 0, "snippet": "ANTHROPIC'S PATIL SAYS VENDOR RELATIONSHIPS AND DATA COLLECTION SHOULD BE AUDITED", "url": "https://x.com/FirstSquawk/status/2138825129492914504"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T02:29:52.000Z", "likes": 2, "reposts": 0, "replies": 1, "snippet": "PLAN TO PUBLISH USER PRIVACY PRINCIPLES, ANTHROPIC'S PATIL SAYS", "url": "https://x.com/FirstSquawk/status/2138824999888982232"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T02:29:07.000Z", "likes": 18, "reposts": 4, "replies": 2, "snippet": "ANTHROPIC'S HEAD OF ENGINEERING, RAHUL PATIL, SAYS SOME MISTAKES WERE FOUND DURING A REVIEW PROCESS", "url": "https://x.com/FirstSquawk/status/2138824812890132702"}, {"handle": "@financialjuice", "ts": "2026-12-31T23:49:37.000Z", "likes": 14, "reposts": 3, "replies": 1, "snippet": "Director of NI Clayton said the signatories also set up internal assurance teams and independent board-level committees to monitor internal controls. Firms met the Dec. 31 deadline set under the non-binding White House Accord on Super Intelligence. Google, SpaceX and Nvidia [Quoted: AI labs hire outside safety auditors under White House accord - Semafor]", "url": "https://x.com/financialjuice/status/2138784671353745687"}, {"handle": "@financialjuice", "ts": "2026-12-31T23:48:08.000Z", "likes": 9, "reposts": 4, "replies": 1, "snippet": "AI labs hire outside safety auditors under White House accord - Semafor", "url": "https://x.com/financialjuice/status/2138784300443320440"}, {"handle": "@danieltvela", "ts": "2026-12-31T23:10:04.000Z", "likes": 11, "reposts": 3, "replies": 0, "snippet": "I’ve been warning everyone that we’ve lost our way when it comes to businesses. A business is a human organization that provides a service to society. But it seems we’ve forgotten that: now, businesses exist solely to make money. And look where that’s gotten us. [Quoted: Dario's pitch for Claude to Anthropic's first VCs]", "url": "https://x.com/danieltvela/status/2138774718597734873", "repostedBy": "Markets & Mayhem", "images": ["https://pbs.twimg.com/media/Ha5yp8dXAAAnJN5?format=png&name=medium"]}, {"handle": "@Mayhem4Markets", "ts": "2026-12-31T23:03:07.000Z", "likes": 60, "reposts": 22, "replies": 1, "snippet": "Dario's pitch for Claude to Anthropic's first VCs", "url": "https://x.com/Mayhem4Markets/status/2138772971019714606", "images": ["https://pbs.twimg.com/media/Ha5yp8dXAAAnJN5?format=png&name=medium"]}], "takeaways": ["Anthropic initiated internal audits over data collection and third-party vendors after consecutive privacy disclosures.", "Head of Engineering Rahul Patil confirmed engineering expansion and forthcoming formal privacy guidelines.", "Frontier labs met the Dec. 31 White House Accord deadline by establishing independent safety oversight boards."], "keyMetrics": ["Incidents: 2 in 1 week", "Accord Deadline: Dec 31"], "whyItMatters": "Mounting regulatory scrutiny and enterprise privacy concerns are forcing top AI labs to formalize third-party governance and transparent data auditing."}, {"id": "trump-carney-canada-tariffs-escalation", "category": "Macro", "title": "Trump Imposes 35% Auto Tariffs on Canada Straining CUSMA", "summary": "President Trump announced a tariff hike to 35% on Canadian vehicles and auto parts, set to take effect January 4th, alleging that Canada has taken advantage of the U.S. for years. Canadian Prime Minister Mark Carney condemned the tariffs as unjustified breaches of the USMCA/CUSMA pact and stated Ottawa will take retaliatory trade actions to shield domestic industry. The escalation coincides with the United States recording its widest trade deficit in history.", "tags": ["Tariffs", "USMCA", "Trade War", "Canada"], "latestTs": "2027-01-01T02:36:50Z", "postCount": 5, "sources": [{"handle": "@Mayhem4Markets", "ts": "2027-01-01T02:36:50.000Z", "likes": 49, "reposts": 7, "replies": 6, "snippet": "The US just recorded its largest trade deficit in history. That means the tariffs are working, right?", "url": "https://x.com/Mayhem4Markets/status/2138826755876241723", "images": ["https://pbs.twimg.com/media/Ha6jjPjW4AAGvID?format=jpg&name=medium"]}, {"handle": "@FirstSquawk", "ts": "2027-01-01T01:56:39.000Z", "likes": 74, "reposts": 11, "replies": 23, "snippet": "TRUMP SAYS CANADA HAS BEEN TAKING ADVANTAGE OF THE U.S. FOR MANY YEARS", "url": "https://x.com/FirstSquawk/status/2138816642448847304"}, {"handle": "@KobeissiLetter", "ts": "2026-12-31T23:15:04.000Z", "likes": 1550, "reposts": 149, "replies": 120, "snippet": "BREAKING: President Trump is raising tariffs on Canadian vehicles and auto parts to 35%, effective January 4th. Trump and Canadian Prime Minister Mark Carney spoke this week, but negotiations on a broader trade truce remain \"stuck,\" per WSJ. The US-Canada trade war is ramping", "url": "https://x.com/KobeissiLetter/status/2138775979669467498"}, {"handle": "@DeItaone", "ts": "2026-12-31T23:03:29.000Z", "likes": 600, "reposts": 56, "replies": 75, "snippet": "CARNEY: CANADA IS CAREFULLY REVIEWING THESE NEW U.S. TARIFFS AND, IF THEY ARE IMPLEMENTED, WE WILL NOT HESITATE TO TAKE APPROPRIATE ACTIONS TO PROTECT CANADIAN WORKERS AND BUSINESSES", "url": "https://x.com/DeItaone/status/2138773064150311311"}, {"handle": "@DeItaone", "ts": "2026-12-31T23:03:04.000Z", "likes": 431, "reposts": 45, "replies": 31, "snippet": "CARNEY: TARIFF ACTIONS ARE ENTIRELY UNJUSTIFIED AND DIRECTLY VIOLATE U.S. OBLIGATIONS UNDER THE CANADA–UNITED STATES–MEXICO AGREEMENT", "url": "https://x.com/DeItaone/status/2138772959720608119"}], "takeaways": ["Trump raised import duties on Canadian automotive goods to 35%, effective Jan. 4.", "PM Mark Carney warned of direct retaliatory countermeasures against U.S. exports.", "Macro data showed the U.S. closed 2026 with a record trade deficit despite tariff regimes."], "keyMetrics": ["Auto Tariff: 35%", "Effective Date: Jan 4"], "whyItMatters": "The re-opening of cross-border trade friction across North American automotive supply chains poses immediate inflation and margin risks for auto manufacturers."}, {"id": "whales-accumulate-eth-uni-hype", "category": "Security & Flows", "title": "Whales Accumulate Spot ETH and UNI as Institutional Outflows Hit HYPE", "summary": "On-chain trackers spotted substantial institutional spot accumulation alongside significant institutional prime brokerage withdrawals. Wallets scooped up over 53,000 ETH ($84M+ value) from Coinbase, Kraken, Binance, and Bitfinex, while a fresh address accumulated 1.236M UNI ($6M) over two weeks. Conversely, institutional entities pulled 547,479 HYPE ($38.67M) off Flowdesk, BitGo, and FalconX across five fresh addresses. Meanwhile, crypto ETF flows showed muted year-end activity, marked by Grayscale Mini ETH experiencing a $15.1M redemption and HYPG shedding $1.3M.", "tags": ["Whale Tracking", "Ethereum", "Uniswap", "Hyperliquid"], "latestTs": "2027-01-01T03:16:40Z", "postCount": 16, "sources": [{"handle": "@lookonchain", "ts": "2027-01-01T03:16:40.000Z", "likes": 50, "reposts": 1, "replies": 10, "snippet": "A fresh wallet, 0x4dE4, has accumulated 1.236M $UNI ($6M) over the past 2 weeks. https:// arkm.com/explorer/addre ss/0x4dE4d353a0206D8FAA2fEf3697875d92C2636078 …", "url": "https://x.com/lookonchain/status/2138836779163918776", "images": ["https://pbs.twimg.com/media/Ha6sqbNaQAASjcU?format=jpg&name=medium"]}, {"handle": "@lookonchain", "ts": "2027-01-01T02:58:51.000Z", "likes": 35, "reposts": 3, "replies": 21, "snippet": "5 newly created wallets have withdrawn a total of 547,479 $HYPE ($38.67M) from #Flowdesk, #BitGo, and #FalconX over the past 14 hours. https:// arkm.com/explorer/addre ss/0xDe634c0553953cB3e598e360A0B4fB23fA82Ee8F … https:// arkm.com/explorer/addre ss/0x06601c0D415dEB3455E4C098449c44403838bB95 … https:// arkm.com/explorer/addre ss/0xe109fF57B7b1fBB20D8B621617ba75264AA546A4 … https:// arkm.com/explorer/addre ss/0x8E415d3b988169154E743D3cF8b0640B4b53E650 … https:// arkm.com/explorer/addre ss/0x812664db63117Cf96A930c2Bf18AA29683995d2E …", "url": "https://x.com/lookonchain/status/2138832295394246689", "images": ["https://pbs.twimg.com/media/Ha6ooMVbgAAwC-u?format=jpg&name=medium"]}, {"handle": "@lookonchain", "ts": "2027-01-01T02:09:29.000Z", "likes": 147, "reposts": 18, "replies": 30, "snippet": "Whales are accumulating $ETH ! 0x363A accumulated 27,563 $ETH ($44.03M) 4 hours ago. 0x676A withdrew 13,132 $ETH ($20.8M) from #Coinbase and #Kraken 8 hours ago. 0x4785 withdrew 6,252 $ETH ($9.94M) from #Binance 8 hours ago. 0x5236 withdrew 6,097 $ETH ($9.76M) from #Bitfinex.", "url": "https://x.com/lookonchain/status/2138819873006657959", "images": ["https://pbs.twimg.com/media/Ha6dQtabEAIYLIq?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha6dRjNakAEoPtF?format=jpg&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T01:30:33.000Z", "likes": 1, "reposts": 1, "replies": 1, "snippet": "Bitcoin ETF Daily Flow - US$ 21 Shares ( $TBIT ): 0 million", "url": "https://x.com/FarsideUK/status/2138810072134197576", "images": ["https://pbs.twimg.com/media/Ha6UbT8XgAA6yeA?format=png&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T01:30:17.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "Ethereum ETF Daily Flow - US$ 21 Shares ( $TETH ): 0 million", "url": "https://x.com/FarsideUK/status/2138810008586555739"}, {"handle": "@FarsideUK", "ts": "2027-01-01T01:30:17.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "Solana ETF Daily Flow - US$ 21 Shares ( $TSOL ): 0 million", "url": "https://x.com/FarsideUK/status/2138810004937253125"}, {"handle": "@FarsideUK", "ts": "2027-01-01T01:30:16.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "Hyperliquid ETF Daily Flow - US$ 21 Shares ( $THYP ): 0 million", "url": "https://x.com/FarsideUK/status/2138810004387856384"}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:10:04.000Z", "likes": 2, "reposts": 0, "replies": 0, "snippet": "Bitcoin ETF Daily Flow - US$ Grayscale Mini (BTC): 0 million", "url": "https://x.com/FarsideUK/status/2138789820566843812", "images": ["https://pbs.twimg.com/media/Ha6CAfVbgAANcCT?format=png&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:10:04.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "Bitcoin ETF Daily Flow - US$ Grayscale ( $GBTC ): 0 million", "url": "https://x.com/FarsideUK/status/2138789818439959029", "images": ["https://pbs.twimg.com/media/Ha6CAYzWIAA47h-?format=png&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:09:48.000Z", "likes": 2, "reposts": 0, "replies": 0, "snippet": "Ethereum ETF Daily Flow - US$ Grayscale ( $ETHE ): 0 million", "url": "https://x.com/FarsideUK/status/2138789752501416153"}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:09:48.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "Solana ETF Daily Flow - US$ Grayscale ( $GSOL ): 0 million", "url": "https://x.com/FarsideUK/status/2138789751255933303"}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:09:48.000Z", "likes": 3, "reposts": 0, "replies": 0, "snippet": "Ethereum ETF Daily Flow - US$ Grayscale Mini (ETH): -15.1 million", "url": "https://x.com/FarsideUK/status/2138789751234707662"}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:09:47.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "Hyperliquid ETF Daily Flow - US$ Grayscale ( $HYPG ): -1.3 million", "url": "https://x.com/FarsideUK/status/2138789749972201832"}, {"handle": "@FarsideUK", "ts": "2026-12-31T23:14:07.000Z", "likes": 3, "reposts": 0, "replies": 0, "snippet": "Bitcoin ETF Daily Flow - US$ Morgan Stanley ( $MSBT ): 0 million", "url": "https://x.com/FarsideUK/status/2138775738191102376", "images": ["https://pbs.twimg.com/media/Ha51MyWaEAAgHPE?format=png&name=medium"]}, {"handle": "@FarsideUK", "ts": "2026-12-31T23:13:51.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "Ethereum ETF Daily Flow - US$ Morgan Stanley ( $MSSE ): 0 million", "url": "https://x.com/FarsideUK/status/2138775670528385513"}, {"handle": "@FarsideUK", "ts": "2026-12-31T23:13:50.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "Solana ETF Daily Flow - US$ Morgan Stanley (MSOL): 0 million", "url": "https://x.com/FarsideUK/status/2138775667906904363"}], "takeaways": ["Major entities withdrew 53,044 ETH ($84M+) from centralized exchanges into cold storage.", "Whale wallet 0x4dE4 accumulated 1.236M UNI ($6M) over a 14-day window.", "5 institutional addresses pulled 547,479 HYPE ($38.67M) from major market makers and custodians."], "keyMetrics": ["ETH Whale Buy: >$84M", "UNI Accumulation: $6M", "HYPE Outflows: $38.67M", "ETH Mini ETF Flow: -$15.1M"], "whyItMatters": "Heavy off-exchange accumulation signals balance sheet positioning by high-net-worth players despite muted year-end spot ETF momentum."}, {"id": "zec-zcash-short-squeeze-breakout", "category": "Crypto", "title": "Zcash Closes 8-Year High Versus Bitcoin as Giant Short Liquidated", "summary": "Zcash recorded its highest daily relative close against Bitcoin since November 2018, finishing the year at 0.02048 BTC. The parabolic privacy coin move triggered severe liquidations against the token's largest bear trader, who lost $2.57M on a $14.5M position. Unfazed by the squeeze, the trader re-leveraged into a 10x short totaling 19,310 ZEC ($19.08M) with an updated liquidation threshold of $1,163.35, despite sustained market momentum.", "tags": ["ZEC", "Zcash", "Short Squeeze", "Derivatives"], "latestTs": "2027-01-01T01:34:43Z", "postCount": 3, "sources": [{"handle": "@lookonchain", "ts": "2027-01-01T01:34:43.000Z", "likes": 110, "reposts": 10, "replies": 31, "snippet": "The largest $ZEC shorter keeps adding to his $ZEC short after a $14.5M liquidation. He now holds a short position of 19,310 $ZEC ($19.08M). Liq. price: $1,163.35. [Quoted: The largest $ZEC shorter just got fully liquidated on his 14,116 $ZEC ($14.5M) short, losing $2.57M! He then opened another 10x short on 4,677 $ZEC ($4.85M). Liq. price: $1,086.12 https:// x.com/lookonchain/st atus/2138471685066310133 …]", "url": "https://x.com/lookonchain/status/2138811124799897618", "images": ["https://pbs.twimg.com/media/Ha6VWuAbEAAsbKu?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha2HpjDaAAA-aqI?format=jpg&name=medium"]}, {"handle": "@DegenerateNews", "ts": "2027-01-01T00:34:21.000Z", "likes": 129, "reposts": 11, "replies": 12, "snippet": "NEW: $ZEC POSTS ITS HIGHEST DAILY CLOSE AGAINST $BTC IN OVER 8 YEARS - ENDING 2026 AT 0.02048 $BTC THE LAST HIGHER CLOSE WAS ON NOV 29, 2018", "url": "https://x.com/DegenerateNews/status/2138795931634192548", "images": ["https://pbs.twimg.com/media/Ha6Hj4EWEAAIu5J?format=jpg&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T00:10:02.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "Zcash ETF Daily Flow - US$ Grayscale ( $ZCSH ): -0.5 million", "url": "https://x.com/FarsideUK/status/2138789813222305825", "images": ["https://pbs.twimg.com/media/Ha6CAEUWoAAzZI4?format=png&name=medium"]}], "takeaways": ["ZEC/BTC recorded an 8-year high daily close at 0.02048 BTC.", "The primary ZEC whale short was liquidated for $2.57M before opening a renewed 19,310 ZEC short.", "Grayscale Zcash ETF (ZCSH) logged modest daily outflows of $0.5M."], "keyMetrics": ["ZEC/BTC: 0.02048", "Short Position: 19,310 ZEC", "Liquidation Level: $1,163.35"], "whyItMatters": "Extreme short interest in high-performing legacy privacy assets creates continuous gamma-squeeze conditions across crypto derivatives venues."}, {"id": "december-crypto-hack-losses-peckshield", "category": "Security & Flows", "title": "PeckShield Reports $206M in December Crypto Exploits", "summary": "Security auditor PeckShield released its monthly industry overview, tallying 86 major exploits across December totaling $206.1M in lost capital. This marks a 25% decrease month-over-month compared to November's $274.9M figure. Highlighting the December tally was an $80M corporate security incident involving Coinbase, which concluded the year as the ninth largest overall crypto hack of 2026.", "tags": ["Security", "Exploits", "PeckShield", "Coinbase"], "latestTs": "2027-01-01T02:16:37Z", "postCount": 1, "sources": [{"handle": "@PeckShieldAlert", "ts": "2027-01-01T02:16:37.000Z", "likes": 15, "reposts": 2, "replies": 3, "snippet": "#PeckShieldAlert In December 2026, the crypto industry experienced 86 major hacks, resulting in total losses of $206.1M, a ~25% month-over-month decrease from November’s $274.9M. The #Coinbase corporate incident (~$80M) now ranks #9 among the largest crypto hacks of 2026,", "url": "https://x.com/PeckShieldAlert/status/2138821668584005720", "images": ["https://pbs.twimg.com/media/Ha6ez3rb0AAH8nD?format=jpg&name=medium"]}], "takeaways": ["86 exploits cost the Web3 ecosystem $206.1M in December 2026.", "Total monthly hack damages dropped 25% from November's $274.9M.", "The $80M Coinbase corporate incident ended 2026 as the ninth largest exploit."], "keyMetrics": ["Dec Losses: $206.1M", "MoM Decline: -25%", "Coinbase Incident: $80M"], "whyItMatters": "While gross exploit losses trended downward at year-end, high-profile corporate security compromises continue to pose systemic contagion risks."}, {"id": "nvda-pe-multiple-compression-revenue", "category": "Tech & AI", "title": "Nvidia Net Income Surges 3.6x as Trailing P/E Compresses Sub-15x", "summary": "Data highlighted by Unusual Whales reveals that Nvidia is trading flat relative to its share price from two years prior, despite delivering unprecedented fundamental growth. Over this period, trailing revenue tripled to $361.8B while net income expanded 3.6x to $226.3B. Consequently, NVDA's price-to-earnings multiple experienced historic compression, plummeting from 54x down to under 15x as underlying earnings outpaced market price appreciation.", "tags": ["NVDA", "Hardware", "Earnings", "Semiconductors"], "latestTs": "2027-01-01T01:11:00Z", "postCount": 1, "sources": [{"handle": "@unusual_whales", "ts": "2027-01-01T01:11:00.000Z", "likes": 782, "reposts": 45, "replies": 111, "snippet": "Nvidia, $NVDA , is trading at about the same price as two years ago. But in that time, its trailing revenue has more than tripled to $361.8 billion, net income is up 3.6x to $226.3 billion and its P/E has fallen from 54x to under 15x.", "url": "https://x.com/unusual_whales/status/2138805153000198521"}], "takeaways": ["Nvidia trailing annual revenue reached $361.8B, more than tripling over 24 months.", "Net income grew 3.6x to $226.3B.", "P/E multiple contracted from 54x to below 15x over the same trading window."], "keyMetrics": ["NVDA Revenue: $361.8B", "NVDA Net Income: $226.3B", "Trailing P/E: <15x"], "whyItMatters": "Sub-15x multiples on massive compute infrastructure growth suggest severe public market valuation skepticism regarding the terminal duration of the AI capex cycle."}, {"id": "trump-cuba-venezuela-foreign-policy-pressure", "category": "Politics", "title": "Trump Enforces 1954 Communist Act Targeting Cuba and Venezuela Deals", "summary": "President Trump signed an executive order invoking the 1954 Communist Control Act, directing the Department of Justice to clamp down on extremist entities allegedly conspiring with Havana. Investigative reports from USA Today showed the administration previously demanded Cuba hand over state assets and ports in exchange for relief, which Havana rejected as complete submission. Meanwhile, a Reuters review revealed at least 14 former Trump allies and donors secured business ventures in Venezuela following the capture of Nicolás Maduro.", "tags": ["Geopolitics", "Cuba", "Trump", "Venezuela"], "latestTs": "2027-01-01T03:13:00Z", "postCount": 11, "sources": [{"handle": "@unusual_whales", "ts": "2027-01-01T03:13:00.000Z", "likes": 10, "reposts": 6, "replies": 1, "snippet": "Reuters identified at least 14 former Trump administration officials, donors or allies who have sought or won business in Venezuela since US forces seized Nicolas Maduro in January, with oil deals handed out largely without public tenders. Read more:", "url": "https://x.com/unusual_whales/status/2138835855389155458", "cardText": "Inside the Trump Circle's Scramble for Venezuela Business: Reuters Counts 14 Allies Seeking or...", "images": ["https://pbs.twimg.com/card_img/2138835856773246977/Hnk9g_zq?format=jpg&name=small"]}, {"handle": "@FirstSquawk", "ts": "2027-01-01T01:55:41.000Z", "likes": 54, "reposts": 2, "replies": 1, "snippet": "TRUMP SAYS HE WOULD THINK THE CASTROS WOULD LEAVE CUBA", "url": "https://x.com/FirstSquawk/status/2138816399388917853"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T01:55:36.000Z", "likes": 213, "reposts": 11, "replies": 5, "snippet": "TRUMP SAYS THERE IS NOTHING IMMINENT REGARDING IRAN", "url": "https://x.com/FirstSquawk/status/2138816379738546334"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T01:55:34.000Z", "likes": 125, "reposts": 15, "replies": 6, "snippet": "TRUMP SAYS IRAN IS MISBEHAVING", "url": "https://x.com/FirstSquawk/status/2138816369382887900"}, {"handle": "@Polymarket", "ts": "2027-01-01T00:53:37.000Z", "likes": 15, "reposts": 0, "replies": 3, "snippet": "53% chance U.S. & Cuba reach an economic deal by end of 2027.", "url": "https://x.com/Polymarket/status/2138800779712659619", "cardText": "US x Cuba economic deal by...?", "images": ["https://pbs.twimg.com/card_img/2138800768417189889/vnBZDVuH?format=png&name=small"], "visualKind": "screenshot", "visualNote": "Polymarket prediction market titled 'US x Cuba economic deal by...?' showing a 53% chance by December 31, 2027, and 37% by June 30, 2027."}, {"handle": "@Polymarket", "ts": "2027-01-01T00:09:58.000Z", "likes": 32, "reposts": 2, "replies": 5, "snippet": "53% chance the U.S. & Cuba reach an economic deal by end of 2027.", "url": "https://x.com/Polymarket/status/2138789795488739484", "cardText": "US x Cuba economic deal by...?", "images": ["https://pbs.twimg.com/card_img/2138789790405349376/PmG5k7XP?format=png&name=small"], "visualKind": "screenshot", "visualNote": "Polymarket prediction market titled 'US x Cuba economic deal by...?' showing a 53% probability for December 31, 2027, alongside intertwined US and Cuban flags."}, {"handle": "@Polymarket", "ts": "2027-01-01T00:03:38.000Z", "likes": 3914, "reposts": 409, "replies": 122, "snippet": "BREAKING: Peruvian shamans, who predicted Nicolás Maduro's downfall last year, now predict the U.S. will invade Cuba in 2027.", "url": "https://x.com/Polymarket/status/2138788202433429866"}, {"handle": "@KobeissiLetter", "ts": "2026-12-31T23:52:12.000Z", "likes": 3813, "reposts": 452, "replies": 198, "snippet": "BREAKING: President Trump announces he has signed an order implementing the Communist Control Act of 1954. Trump says the order aims to prevent “extremist organizations” operating within the US from “illegally conspiring” with Cuba or seeking to “overthrow” the US government.", "url": "https://x.com/KobeissiLetter/status/2138785323576611166", "images": ["https://pbs.twimg.com/media/Ha596opWMAAoJXT?format=jpg&name=medium"]}, {"handle": "@adamscochran", "ts": "2026-12-31T23:26:22.000Z", "likes": 755, "reposts": 108, "replies": 346, "snippet": "Look, I’m no Socialist, and folks like @hasanthehun and I have spats here on Twitter all the time. But three things are true here: 1) This law is unconstitutional, and an attack on all Americans. 2) I would take a DSA member in the Senate over MAGA authoritarians any day. 3) [Quoted: Trump invokes 1954 Communist Control Act, directing DOJ to investigate individuals and groups tied to Cuba's regime.]", "url": "https://x.com/adamscochran/status/2138778822925332660"}, {"handle": "@unusual_whales", "ts": "2026-12-31T23:11:00.000Z", "likes": 12, "reposts": 3, "replies": 0, "snippet": "A year-long USA Today investigation found that the Trump administration demanded Cuba hand over control of ports, land and state-run industries in exchange for sanctions relief, and a senior Cuban official called the terms submission. Read more:", "url": "https://x.com/unusual_whales/status/2138774954187321348", "cardText": "Cuba strike followed collapse of secret talks over billions in assets, USA Today reports", "images": ["https://pbs.twimg.com/card_img/2138443060401102848/VOreHvu9?format=jpg&name=small"]}, {"handle": "@adamscochran", "ts": "2026-12-31T22:58:28.000Z", "likes": 329, "reposts": 55, "replies": 36, "snippet": "The White House’s Cuck-in-Residence wants to criminalize dissent. Luckily we have the first amendment. It’s just one more criminal conspiracy to add to the long list that will eventually end in Miller in jail. [Quoted: NSPM-7 will be a priority 2027.]", "url": "https://x.com/adamscochran/status/2138771800343368126"}], "takeaways": ["Trump activated the Communist Control Act of 1954 via executive action.", "Collapsed negotiations with Cuba centered on demands for control over ports and state infrastructure.", "Fourteen administration allies reportedly gained commercial footholds in post-Maduro Venezuela."], "keyMetrics": ["Polymarket US-Cuba Deal: 53%", "Venezuela Allies: 14"], "whyItMatters": "Aggressive economic and legal measures aimed at Latin American regimes signal heightened geopolitical friction and sovereign asset realignments in 2027."}, {"id": "taiwan-lai-china-cross-strait-sovereignty", "category": "Politics", "title": "Taiwan President Lai Asserts Sovereignty and Rejects Subordination to Beijing", "summary": "Taiwan President Lai Ching-te delivered strong New Year remarks declaring that the Republic of China and the People's Republic of China are not subordinate to one another. Lai insisted that peace in the Indo-Pacific must be grounded in collective strength, adding that the international community will not tolerate alterations to the status quo by force. Lai also addressed remarks from Donald Trump, asserting that external mischaracterizations of Taiwan are inaccurate and that 'Taiwan is Taiwan and China is China.'", "tags": ["Taiwan", "China", "Geopolitics", "Cross-Strait"], "latestTs": "2027-01-01T01:55:39Z", "postCount": 10, "sources": [{"handle": "@FirstSquawk", "ts": "2027-01-01T01:55:39.000Z", "likes": 44, "reposts": 4, "replies": 1, "snippet": "TRUMP SAYS U.S. HAS A VERY GOOD RELATIONSHIP WITH CHINA", "url": "https://x.com/FirstSquawk/status/2138816389976863157"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:57:44.000Z", "likes": 3, "reposts": 2, "replies": 0, "snippet": "TAIWAN'S LAI SAYS CABINET RESHUFFLE IS NOT AN URGENT PRIORITY AND IS NOT CURRENTLY UNDER CONSIDERATION", "url": "https://x.com/FirstSquawk/status/2138801817312252174"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:52:34.000Z", "likes": 29, "reposts": 3, "replies": 2, "snippet": "TAIWAN'S LAI SAYS TRUMP'S DESCRIPTIONS OF TAIWAN ARE UNTRUE, STRESSING TAIWAN IS TAIWAN AND CHINA IS CHINA", "url": "https://x.com/FirstSquawk/status/2138800516864037340"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:25.000Z", "likes": 13, "reposts": 1, "replies": 0, "snippet": "TAIWAN'S LAI SAYS HE HOPES DIALOGUE WILL NARROW DIFFERENCES AND EXCHANGES WILL DEEPEN UNDERSTANDING", "url": "https://x.com/FirstSquawk/status/2138797207633707392"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:23.000Z", "likes": 9, "reposts": 0, "replies": 0, "snippet": "TAIWAN'S LAI SAYS BOTH SIDES SHARE RESPONSIBILITY TO PUT PEOPLE'S WELFARE FIRST AND JOINTLY PRESERVE PEACEFUL STATUS QUO", "url": "https://x.com/FirstSquawk/status/2138797197210816974"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:20.000Z", "likes": 35, "reposts": 2, "replies": 1, "snippet": "PEACE IS A SHARED EXPECTATION OF PEOPLE ON BOTH SIDES OF THE TAIWAN STRAIT, TAIWAN PRESIDENT LAI SAYS", "url": "https://x.com/FirstSquawk/status/2138797182966956277"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:16.000Z", "likes": 75, "reposts": 8, "replies": 3, "snippet": "TAIWAN'S LAI SAYS REPUBLIC OF CHINA AND PEOPLE'S REPUBLIC OF CHINA ARE NOT SUBORDINATE TO EACH OTHER", "url": "https://x.com/FirstSquawk/status/2138797167863365882"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:12.000Z", "likes": 38, "reposts": 9, "replies": 2, "snippet": "TAIWAN'S LAI SAYS ISLAND WILLING TO HOLD HEALTHY, ORDERLY EXCHANGES WITH CHINA BASED ON RECIPROCITY, DIGNITY AND RESPECT FOR TAIWANESE PEOPLE'S WILL", "url": "https://x.com/FirstSquawk/status/2138797152688341161"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:10.000Z", "likes": 6, "reposts": 0, "replies": 0, "snippet": "TAIWAN'S PRESIDENT LAI SAYS PEACE MUST BE GROUNDED IN STRENGTH AND MAINTAINED COLLECTIVELY", "url": "https://x.com/FirstSquawk/status/2138797141091119368"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:39:07.000Z", "likes": 7, "reposts": 0, "replies": 0, "snippet": "TAIWAN'S LAI SAYS INTERNATIONAL COMMUNITY CLOSELY WATCHING PEACE AND STABILITY IN TAIWAN STRAIT AND INDO-PACIFIC, WILL NOT ALLOW STATUS QUO TO BE ALTERED BY FORCE OR COERCION", "url": "https://x.com/FirstSquawk/status/2138797129883914425"}], "takeaways": ["President Lai explicitly affirmed that ROC and PRC are separate, non-subordinate entities.", "Emphasized that cross-strait peace must be anchored in military defense and diplomatic dignity.", "Refuted statements from Trump while calling for respectful, reciprocal dialogue."], "keyMetrics": ["Cabinet Reshuffle: Not under consideration"], "whyItMatters": "Firm rhetoric from Taipei amid shifting U.S. executive posture sets a tense geopolitical backdrop for semiconductor supply chain stability."}, {"id": "california-supreme-court-newsom-death-row", "category": "Politics", "title": "California Supreme Court Blocks Newsom Death Row Clemency Plan", "summary": "The California Supreme Court intervened to halt Governor Gavin Newsom's administrative plan to grant blanket clemency to 382 death row inmates. The legal roadblock emerged alongside mounting criticism from Democratic lawmakers expressing concern over releasing or commuting hundreds of capital cases. Concurrently, Newsom made a last-minute concession by opting California into Trump's federal school choice program ahead of midnight.", "tags": ["California", "Newsom", "Judiciary", "Policy"], "latestTs": "2027-01-01T03:02:10Z", "postCount": 5, "sources": [{"handle": "@Polymarket", "ts": "2027-01-01T03:02:10.000Z", "likes": 32, "reposts": 2, "replies": 1, "snippet": "61% chance Gavin Newsom runs for president & loses the Dem nomination.", "url": "https://x.com/Polymarket/status/2138833131977203857", "cardText": "Gavin Newsom 2028 election exact outcome?", "images": ["https://pbs.twimg.com/card_img/2138833132782567424/N_aCEjZy?format=png&name=small"], "visualKind": "screenshot", "visualNote": "Polymarket market for 'Gavin Newsom 2028 election exact outcome?' alongside a portrait of Newsom, showing a 61% chance he 'Runs and loses Dem nomination' and only an 8% chance he 'Wins presidency'."}, {"handle": "@Polymarket", "ts": "2027-01-01T02:40:53.000Z", "likes": 3488, "reposts": 374, "replies": 70, "snippet": "BREAKING: California Supreme Court blocks Gavin Newsom from sparing 382 death row inmates.", "url": "https://x.com/Polymarket/status/2138827775146332539"}, {"handle": "@Polymarket", "ts": "2027-01-01T01:14:23.000Z", "likes": 1783, "reposts": 174, "replies": 44, "snippet": "BREAKING: Gavin Newsom opts California into Trump's federal school choice program just hours before the deadline.", "url": "https://x.com/Polymarket/status/2138806005085733089"}, {"handle": "@Polymarket", "ts": "2026-12-31T23:48:15.000Z", "likes": 98, "reposts": 7, "replies": 9, "snippet": "JUST IN: Democratic lawmaker says she has \"serious concerns\" about Gov. Newsom's plan to spare all 548 California death row inmates.", "url": "https://x.com/Polymarket/status/2138784329644089824"}, {"handle": "@Polymarket", "ts": "2026-12-31T16:56:37.000Z", "likes": 5063, "reposts": 2151, "replies": 919, "snippet": "JUST IN: California to allow human bodies to be composted into soil starting tomorrow, under a law signed by Gavin Newsom.", "url": "https://x.com/Polymarket/status/2138680738887196818", "repostedBy": "Polymarket"}], "takeaways": ["California Supreme Court halted Newsom's order to spare 382 death row inmates.", "Newsom enrolled California into the federal school choice initiative hours before the deadline.", "Polymarket markets place a 61% likelihood on Newsom running and losing the 2028 Democratic primary."], "keyMetrics": ["Blocked Commutations: 382 inmates", "Polymarket 2028 Loss: 61%"], "whyItMatters": "Judicial checks on executive authority in California underscore internal political fractures confronting Newsom ahead of 2028 presidential positioning."}, {"id": "macro-mortgage-rates-housing-pressures", "category": "Macro", "title": "US 30-Year Mortgage Rates Finish 2026 Above 7 Percent", "summary": "Freddie Mac reported that the average 30-year fixed U.S. mortgage rate closed 2026 at 7.25%, rising from 6.15% the previous year and marking the first year-end print above 7% since 2001. Persistent housing market pressures are prompting state and local intervention, exemplified by a New York City bill proposing a ban on combining three or more adjacent apartments into 'megamansions' to protect multifamily housing density.", "tags": ["Mortgage Rates", "Real Estate", "Housing", "Macro"], "latestTs": "2027-01-01T02:11:00Z", "postCount": 3, "sources": [{"handle": "@unusual_whales", "ts": "2027-01-01T02:11:00.000Z", "likes": 10, "reposts": 4, "replies": 3, "snippet": "The average 30-year mortgage rate ended 2026 at 7.25 percent, up from 6.15 percent a year ago and the first time a year has closed above 7 percent since 2001. Read more:", "url": "https://x.com/unusual_whales/status/2138820252565987539", "cardText": "30-Year Mortgage Rate Ends 2026 at 7.25%, First Year-End Above 7% Since 2001, Freddie Mac Says", "images": ["https://pbs.twimg.com/card_img/2138765981749235713/S6YF1Vld?format=jpg&name=small"]}, {"handle": "@Polymarket", "ts": "2027-01-01T02:01:00.000Z", "likes": 118, "reposts": 11, "replies": 18, "snippet": "JUST IN: New York City bill would ban combining three or more apartments into one, as lawmakers target \"megamansions\" amid the housing crisis.", "url": "https://x.com/Polymarket/status/2138817736839200932"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T00:01:25.000Z", "likes": 14, "reposts": 3, "replies": 1, "snippet": "KOREA'S DECEMBER TRADE SURPLUS RISES TO PROVISIONAL $61.58 BILLION FROM $48.65 BILLION IN NOVEMBER.", "url": "https://x.com/FirstSquawk/status/2138787642301092017"}], "takeaways": ["30-year mortgage rates printed at 7.25% to end 2026, the highest year-end mark since 2001.", "NYC proposed municipal curbs against luxury apartment combinations.", "South Korea posted a December trade surplus expansion to $61.58B from $48.65B."], "keyMetrics": ["30Y Mortgage: 7.25%", "2001 Comparison: First year-end >7%", "Korea Surplus: $61.58B"], "whyItMatters": "Persistent high capital costs in real estate continue to weigh on consumer affordability and aggregate domestic liquidity."}, {"id": "spacex-launches-falcon-cadence-milestones", "category": "Tech & AI", "title": "SpaceX Completes 141 Rocket Launches in 2026 Without Failure", "summary": "SpaceX established a major aerospace milestone by completing 141 orbital rocket missions throughout 2026 with a flawless 100% success rate, averaging one launch every 2.6 days. On Polymarket, bettors price a 50% likelihood that SpaceX maintains this velocity by delivering 50 or more successful launches in Q1 2027 alone.", "tags": ["SpaceX", "Aerospace", "Falcon9", "Starship"], "latestTs": "2026-12-31T23:48:00Z", "postCount": 3, "sources": [{"handle": "@Polymarket", "ts": "2026-12-31T23:48:00.000Z", "likes": 25, "reposts": 1, "replies": 1, "snippet": "50% chance SpaceX completes 50+ launches in Q1 2027.", "url": "https://x.com/Polymarket/status/2138784265407996067", "cardText": "SpaceX Q1 2027 rocket launches?", "images": ["https://pbs.twimg.com/card_img/2138784265085059072/SzO48_kL?format=png&name=small"], "visualKind": "screenshot", "visualNote": "Polymarket market tracking 'SpaceX Q1 2027 rocket launches?' showing odds tiered from 83% for 24+ launches down to 28% for 32+ launches."}, {"handle": "@Polymarket", "ts": "2026-12-31T23:34:44.000Z", "likes": 4327, "reposts": 308, "replies": 36, "snippet": "JUST IN: SpaceX completed 141 rocket launches in 2026 with zero launch failures, averaging one every 2.6 days.", "url": "https://x.com/Polymarket/status/2138780929967698167"}, {"handle": "@ashleevance", "ts": "2026-12-31T17:28:30.000Z", "likes": 703, "reposts": 105, "replies": 40, "snippet": "Happy New Year! Here's rocket god @lrocket on the Core Memory podcast. Tom Mueller helped build @SpaceX and now he's making engines and spacecraft to move things around in space at @GoToImpulse . AND he's helping the US build a Moon Base. In this episode, we get into SpaceX", "url": "https://x.com/ashleevance/status/2138688763480133783", "repostedBy": "Elon Musk"}], "takeaways": ["SpaceX logged 141 orbital missions in 2026 with zero launch failures.", "Launch cadence sustained an average of one flight every 2.6 calendar days.", "Markets price a 50% chance of achieving 50+ launches during Q1 2027."], "keyMetrics": ["2026 Launches: 141", "Launch Frequency: 1 every 2.6 days", "Q1 2027 50+ Odds: 50%"], "whyItMatters": "Unmatched launch reliability provides SpaceX with an absolute moat in satellite infrastructure deployments and defense contracts."}, {"id": "crypto-cycle-positioning-bitcoin-gold", "category": "Crypto", "title": "Bitcoin Struggles Against Gold as Traders Eye Multi-Year Pivot Support", "summary": "Bitcoin underperformed Gold across 2026, marking the first time in over a decade that BTC lost to physical bullion in consecutive calendar years. Technical analysts note that Bitcoin is resting directly on multi-year pivot support bands as market participants reassess macroeconomic cycles and long-term tops. Parallel institutional offerings, like Binance's extended 5% APR campaign for USD1 stablecoins, reflect a market seeking defensive yield amidst crypto rotation.", "tags": ["Bitcoin", "Gold", "Technical Analysis", "Stablecoins"], "latestTs": "2027-01-01T03:00:00Z", "postCount": 7, "sources": [{"handle": "@binance", "ts": "2027-01-01T03:00:00.000Z", "likes": 105, "reposts": 9, "replies": 26, "snippet": "USD1 rewards are extended for another month! Est. APR 5% Hold at least 0.01 USD1 in any eligible Binance account to share 5M USD1 in weekly airdrops. Jan 1 – 29, 2027 Hold USD1 and earn https:// binance.com/en/support/ann ouncement/detail/633feeaf2f9e4df490be2b70e581bd3c …", "url": "https://x.com/binance/status/2138832586688340004", "images": ["https://pbs.twimg.com/media/Ha4MjuAWQAAPzV3?format=jpg&name=medium"]}, {"handle": "@Polymarket", "ts": "2027-01-01T02:09:00.000Z", "likes": 161, "reposts": 26, "replies": 23, "snippet": "JUST IN: Bitcoin loses to gold in back-to-back years for the first time in over a decade.", "url": "https://x.com/Polymarket/status/2138819749232378258", "images": ["https://pbs.twimg.com/media/Ha6cZ1kWcAELkQ9?format=jpg&name=medium"], "visualKind": "chart", "visualNote": "Polymarket betting odds chart for 'Will Bitcoin outperform Gold in 2026?', dropping sharply from roughly 60% early in the year to below 1% by December."}, {"handle": "@CryptoSays", "ts": "2027-01-01T01:36:20.000Z", "likes": 58, "reposts": 4, "replies": 8, "snippet": "My first chart of 2027 goes to Bitcoin ofc. $BTC Sitting at a major WP Support, on a 1Y WP Pivot. Looking forward to the next era/cycle. LFG Bookmark it, and let's see the closing level in 365 days.", "url": "https://x.com/CryptoSays/status/2138811527771656513", "images": ["https://pbs.twimg.com/media/Ha6VVo7XQAAqxD_?format=jpg&name=medium"]}, {"handle": "@CryptoSays", "ts": "2027-01-01T01:36:20.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "More about the WP System, and IKAGI", "url": "https://x.com/CryptoSays/status/2138811531143905723", "cardText": "IKAGI Quantum Systems · The decision layer for markets", "images": ["https://pbs.twimg.com/card_img/2138073164399972352/hOHoICpc?format=jpg&name=small"]}, {"handle": "@DoctorCatX", "ts": "2027-01-01T00:45:30.000Z", "likes": 21, "reposts": 1, "replies": 1, "snippet": "$BTC Bitcoin - Update October 2026 closed below $94,181 December 2026 closed below $107,164 The plan from the major top at 83K continues. [Quoted: $BTC Bitcoin To be more precise, the current expectations are: October 2026 to close below $94,181 December 2026 to close below $107,164 February 2027 to close below $108,268 April 2027 to close below $109,554 June 2027 to close below $87,496 by Bitstamp prices. This is step x.com/DoctorCatX/sta…]", "url": "https://x.com/DoctorCatX/status/2138798735698141673", "images": ["https://pbs.twimg.com/media/HUh0ja2XoAAmsU4?format=png&name=medium"]}, {"handle": "@DoctorCatX", "ts": "2027-01-01T00:42:28.000Z", "likes": 39, "reposts": 0, "replies": 10, "snippet": "Happy New Year I don't expect 2027 to be a bull run for Crypto and Gold. But I will not give up trying to quit my job in McDonald's.", "url": "https://x.com/DoctorCatX/status/2138797975648522368"}, {"handle": "@solana", "ts": "2027-01-01T00:00:04.000Z", "likes": 2362, "reposts": 350, "replies": 410, "snippet": "2027 looks good on Solana", "url": "https://x.com/solana/status/2138787304621949319"}], "takeaways": ["Bitcoin registered back-to-back annual underperformance against Gold for the first time in over 10 years.", "Chartists observe key tests of annual pivot support as traders debate whether 2027 will remain a cyclical bear market.", "Binance extended 5M USD1 incentive pools at 5% APR across January."], "keyMetrics": ["USD1 APR: ~5%", "BTC Support: 1Y WP Pivot"], "whyItMatters": "Sustained weakness against Gold highlights lingering liquidity constraints for high-beta digital assets relative to traditional hard money hedges."}, {"id": "trench-rotations-microcap-runners", "category": "Trenches", "title": "Pump.fun Degens and Microcap Penny Runners Post Quick Multiples", "summary": "Solana trench traders celebrated year-end windfalls as microcap plays surfaced outsized intraday returns. A Pump.fun degen turned a $1,000 position into $11,080 on meme coin HUSS, capturing an immediate 10x return. In microcap equity trenches, penny stocks BAOS and ZBAO rallied over 40% in sympathy with low-float momentum runners.", "tags": ["PumpFun", "Memecoins", "SolanaDegens", "Pennystocks"], "latestTs": "2027-01-01T02:42:49Z", "postCount": 6, "sources": [{"handle": "@ashtoshii", "ts": "2027-01-01T02:42:49.000Z", "likes": 24, "reposts": 0, "replies": 9, "snippet": "Guy with 2 dollars and 80 cents invested in the coin has a complaint for the dev", "url": "https://x.com/ashtoshii/status/2138828259118948709", "images": ["https://pbs.twimg.com/media/Ha6k92HW0AAA7Ux?format=jpg&name=medium"]}, {"handle": "@karlkauffman", "ts": "2027-01-01T00:13:18.000Z", "likes": 4, "reposts": 2, "replies": 0, "snippet": "Grabbed some $BAOS with TT. [Quoted: $BAOS they’ll come for this one next with $WNW $ZBAO running]", "url": "https://x.com/karlkauffman/status/2138790634010128526", "repostedBy": "The Titan Traders"}, {"handle": "@TT_stocks_", "ts": "2027-01-01T00:11:13.000Z", "likes": 3, "reposts": 2, "replies": 4, "snippet": "$BAOS they’ll come for this one next with $WNW $ZBAO running", "url": "https://x.com/TT_stocks_/status/2138790107167822098"}, {"handle": "@TT_stocks_", "ts": "2026-12-31T23:39:56.000Z", "likes": 5, "reposts": 0, "replies": 1, "snippet": "$ZBAO nice 40% move here happy New Year", "url": "https://x.com/TT_stocks_/status/2138782235453177952", "images": ["https://pbs.twimg.com/media/Ha57G3XXEAA1Gtt?format=jpg&name=medium"]}, {"handle": "@PumpfunEco", "ts": "2026-12-31T23:38:29.000Z", "likes": 60, "reposts": 4, "replies": 9, "snippet": "$1,000 → $11,080 Trader soldegen6 is up 10x on $HUSS", "url": "https://x.com/PumpfunEco/status/2138781872826331215", "images": ["https://pbs.twimg.com/media/Ha56O_gXAAAiObQ?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha56etEWsAEx7S4?format=png&name=medium"]}, {"handle": "@untaxxable", "ts": "2026-12-31T22:36:48.000Z", "likes": 65, "reposts": 7, "replies": 26, "snippet": "Little New Years Eve stimmy!", "url": "https://x.com/untaxxable/status/2138766347471577399", "repostedBy": "Pump.fun Ecosystem", "images": ["https://pbs.twimg.com/media/Ha5sqHyWMAAorcw?format=jpg&name=medium"]}], "takeaways": ["Trader soldegen6 netted an 11x gain ($1,000 to $11,080) trading HUSS on Pump.fun.", "Low-float tickers ZBAO and BAOS recorded swift 40% momentum expansions on thin volume."], "keyMetrics": ["HUSS Gain: 10x ($11,080)", "ZBAO Move: +40%"], "whyItMatters": "Speculative micro-liquidity rotations persist in niche memecoins and sub-penny equities even during broader market consolidations."}], "signals": {"macro_regime": {"risk_tone": "mixed", "drivers": ["US-Canada trade hostilities triggered by 35% auto tariffs", "US mortgage rates sustained above 7% through year-end", "Record US annual trade deficit dampening growth expectations", "Geopolitical flashpoints centered on Taiwan sovereignty and Caribbean posturing"]}, "risk_alerts": [{"severity": "high", "type": "macro_shock", "assets": ["CAD", "USD"], "headline": "Trump imposes 35% auto tariffs on Canadian goods prompting retaliatory threats", "url": "https://x.com/KobeissiLetter/status/2138775979669467498", "handle": "@KobeissiLetter"}, {"severity": "medium", "type": "exploit", "assets": ["ETH", "BTC"], "headline": "PeckShield reports $206.1M in December crypto exploit losses across 86 incidents", "url": "https://x.com/PeckShieldAlert/status/2138821668584005720", "handle": "@PeckShieldAlert"}], "asset_sentiment": {"BTC": {"bias": "bearish", "catalyst": "Back-to-back annual underperformance against Gold and testing critical pivot support bands."}, "ETH": {"bias": "bullish", "catalyst": "Whale accumulation exceeding 53,000 ETH ($84M+) from top centralized exchanges."}, "ZEC": {"bias": "bullish", "catalyst": "8-year high daily close vs BTC triggering massive liquidations on whale short sellers."}, "UNI": {"bias": "bullish", "catalyst": "Fresh wallet accumulated 1.236M UNI ($6M) over two weeks."}, "HYPE": {"bias": "mixed", "catalyst": "Institutional wallets withdraw $38.67M while Grayscale ETF records minor net redemptions."}, "NVDA": {"bias": "bullish", "catalyst": "Net income up 3.6x to $226.3B with trailing P/E multiple compressing under 15x."}}, "meme_narratives": [{"theme": "Grok 5 Generative Simulation", "keywords": ["Grok 5", "Manhattan", "Diablo", "ThreeJS", "xAI"], "momentum": "hot", "origin_handle": "@DannyLimanseta", "url": "https://x.com/DannyLimanseta/status/2138811636408529049"}, {"theme": "Pump.fun Degens", "keywords": ["HUSS", "10x", "Pumpfun", "Solana"], "momentum": "emerging", "origin_handle": "@PumpfunEco", "url": "https://x.com/PumpfunEco/status/2138781872826331215"}]}};
+
+    const CATEGORY_META = {
+      All:                { label: "All",             color: "var(--btn)" },
+      Trenches:           { label: "Trenches",        color: "var(--c-trenches)" },
+      "Security & Flows": { label: "Security & Flows",color: "var(--c-security)" },
+      Crypto:             { label: "Crypto",          color: "var(--c-crypto)" },
+      Macro:              { label: "Macro",           color: "var(--c-macro)" },
+      "Tech & AI":        { label: "Tech & AI",       color: "var(--c-tech)" },
+      Politics:           { label: "Politics",        color: "var(--c-politics)" },
+      Memes:              { label: "Memes & Culture", color: "var(--c-memes)" },
+      Sports:             { label: "Sports",          color: "var(--c-sports)" },
+      Markets:            { label: "Markets & Tech",  color: "var(--c-markets)" }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === "function") {
+        try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      }
+    }
+
+    // Open external X links natively outside Telegram's internal webview on Android.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-external]");
+      if (!a) return;
+      const url = a.getAttribute("href");
+      if (!url || !url.startsWith("https://")) return;
+      if (tg && typeof tg.openLink === "function") {
+        e.preventDefault();
+        try {
+          tg.openLink(url);
+        } catch (_) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
+    const STORIES = Array.isArray(DIGEST.stories) ? DIGEST.stories : [];
+    const COUNTS = DIGEST.category_counts || {};
+
+    let activeTab = "All";
+    let sortMode = "engaging";
+    let query = "";
+
+    function storyEngagement(s) {
+      return (s.sources || []).reduce(
+        (sum, x) => sum + (x.likes || 0) + (x.reposts || 0) * 2 + (x.replies || 0),
+        0
+      );
+    }
+
+    function storyPeakLikes(s) {
+      return Math.max(...(s.sources || []).map(x => x.likes || 0), 0);
+    }
+
+    function formatPST(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PST";
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(v);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initHeaderAndBreakdown() {
+      document.getElementById("date-label").textContent = DIGEST.date_label || "";
+      document.getElementById("window-label").textContent = DIGEST.window_label || "";
+      document.getElementById("scanned-count").textContent = DIGEST.scanned_count || 0;
+      document.getElementById("story-total").textContent = STORIES.length;
+      document.getElementById("digest-note").textContent = DIGEST.note || "";
+
+      const clustered = DIGEST.clustered_count || Object.values(COUNTS).reduce((a, b) => a + b, 0);
+      const scanned = DIGEST.scanned_count || clustered;
+      document.getElementById("breakdown-title").textContent = `Feed Breakdown (${clustered} clustered · ${scanned} scanned)`;
+      document.getElementById("breakdown-total").textContent = `${clustered} posts`;
+
+      const bar = document.getElementById("dist-bar");
+      const legend = document.getElementById("dist-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+
+      Object.entries(COUNTS).forEach(([cat, count]) => {
+        if (!CATEGORY_META[cat] || !count) return;
+        const pct = clustered > 0 ? ((count / clustered) * 100).toFixed(1) : "0";
+
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "dist-seg";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = CATEGORY_META[cat].color;
+        seg.title = `${CATEGORY_META[cat].label}: ${count} posts (${pct}%)`;
+        seg.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        bar.appendChild(seg);
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${CATEGORY_META[cat].color}"></span><span>${esc(CATEGORY_META[cat].label)}</span><span class="cnt">${count}</span>`;
+        item.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      const keys = ["All", "Trenches", "Security & Flows", "Crypto", "Macro", "Tech & AI", "Politics", "Memes", "Sports", "Markets"];
+      keys.forEach((k) => {
+        const count = k === "All" ? STORIES.length : STORIES.filter(s => s.category === k).length;
+        if (k !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = activeTab === k ? "tab active" : "tab";
+        btn.innerHTML = `${esc(CATEGORY_META[k].label)}<span class="tab-cnt">${count}</span>`;
+        btn.addEventListener("click", () => {
+          haptic();
+          activeTab = k;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSort() {
+      document.getElementById("sort-engaging").classList.toggle("active", sortMode === "engaging");
+      document.getElementById("sort-newest").classList.toggle("active", sortMode === "newest");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const q = query.trim().toLowerCase();
+
+      const list = STORIES.filter((s) => {
+        if (activeTab !== "All" && s.category !== activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          s.title,
+          s.summary,
+          s.category,
+          s.whyItMatters || "",
+          ...(s.takeaways || []),
+          ...(s.keyMetrics || []),
+          ...(s.tags || []),
+          ...(s.sources || []).map(src => `${src.handle} ${src.snippet} ${src.repostedBy || ""} ${src.cardText || ""} ${src.visualNote || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") {
+          return new Date(b.latestTs) - new Date(a.latestTs);
+        }
+        return storyEngagement(b) - storyEngagement(a);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+      empty.classList.remove("show");
+
+      grid.innerHTML = list.map((s) => {
+        const meta = CATEGORY_META[s.category] || { label: s.category, color: "var(--btn)" };
+        const peakLikes = storyPeakLikes(s);
+        const postLabel = s.postCount === 1 ? "1 post" : `${s.postCount} posts`;
+        const primaryUrl = (s.sources && s.sources[0] && s.sources[0].url) ? s.sources[0].url : "#";
+
+        const sourcesHtml = (s.sources || []).map((src) => {
+          const thumbUrl = Array.isArray(src.images) && src.images[0] && String(src.images[0]).startsWith("https://")
+            ? src.images[0]
+            : "";
+          const visualLabel = src.visualKind ? String(src.visualKind) : "image";
+          return `
+          <div class="src">
+            <div class="src-head">
+              <div class="src-who">
+                <a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(src.handle)}</a>
+                ${src.repostedBy ? `<span class="muted">via ${esc(src.repostedBy)}</span>` : ""}
+                <span class="muted">•</span>
+                <span class="muted num">${esc(formatPST(src.ts))}</span>
+              </div>
+              <div class="src-stats">
+                <span title="Likes">♥ ${fmtNum(src.likes)}</span>
+                <span title="Reposts">↻ ${fmtNum(src.reposts)}</span>
+                <span title="Replies">💬 ${fmtNum(src.replies)}</span>
+              </div>
+            </div>
+            <p class="src-snippet">${esc(src.snippet)}</p>
+            ${src.cardText ? `<p class="src-card">🔗 ${esc(src.cardText)}</p>` : ""}
+            ${src.visualNote ? `
+              <div class="src-visual">
+                <span class="src-visual-label">📷 ${esc(visualLabel)}:</span>${esc(src.visualNote)}
+                ${thumbUrl ? `<a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer"><img class="src-thumb" src="${esc(thumbUrl)}" alt="${esc(visualLabel)}" loading="lazy" /></a>` : ""}
+              </div>
+            ` : (thumbUrl ? `<a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer"><img class="src-thumb" src="${esc(thumbUrl)}" alt="Post image" loading="lazy" /></a>` : "")}
+          </div>
+        `;
+        }).join("");
+
+        const metricsHtml = Array.isArray(s.keyMetrics) && s.keyMetrics.length
+          ? `<div class="metrics">${s.keyMetrics.map(m => `<span class="metric-pill">${esc(m)}</span>`).join("")}</div>`
+          : "";
+
+        const takeawaysHtml = Array.isArray(s.takeaways) && s.takeaways.length
+          ? `<ul class="takeaways">${s.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`
+          : "";
+
+        const whyHtml = s.whyItMatters
+          ? `<div class="why-box" style="border-left-color:${meta.color}"><span class="why-label">Why it matters</span>${esc(s.whyItMatters)}</div>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span class="dot" style="background:${meta.color}"></span>
+                  ${esc(meta.label)}
+                </span>
+                <span class="ts">${esc(formatPST(s.latestTs))}</span>
+              </div>
+              <h2>
+                <a href="${esc(primaryUrl)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+              </h2>
+              ${metricsHtml}
+              <p class="summary">${esc(s.summary)}</p>
+              ${takeawaysHtml}
+              ${whyHtml}
+              <div class="tags">
+                ${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <details>
+                <summary>
+                  <span class="num">${esc(postLabel)} · top ♥ ${fmtNum(peakLikes)}</span>
+                  <span class="toggle-label when-closed">Show sources ▾</span>
+                  <span class="toggle-label when-open">Hide sources ▴</span>
+                </summary>
+                <div class="sources">${sourcesHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      renderSort();
+      renderCards();
+    }
+
+    document.getElementById("sort-engaging").addEventListener("click", () => {
+      haptic();
+      sortMode = "engaging";
+      render();
+    });
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      haptic();
+      sortMode = "newest";
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    initHeaderAndBreakdown();
+    render();
+  </script>
+</body>
+</html>
