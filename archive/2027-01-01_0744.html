@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>X Following Digest — Jan 1, 2027</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f7f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface: rgba(127, 134, 150, 0.09);
+      --text: var(--tg-theme-text-color, #111827);
+      --muted: var(--tg-theme-hint-color, #5b6472);
+      --link: var(--tg-theme-link-color, #0b6bcb);
+      --btn: var(--tg-theme-button-color, #1d4ed8);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(127, 134, 150, 0.24);
+      --border-strong: rgba(127, 134, 150, 0.42);
+      --c-trenches: #ec4899;
+      --c-security: #f97316;
+      --c-crypto: #f59e0b;
+      --c-macro: #3b82f6;
+      --c-tech: #06b6d4;
+      --c-politics: #ef4444;
+      --c-memes: #a855f7;
+      --c-sports: #10b981;
+      --c-markets: #3b82f6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f1115);
+        --card: var(--tg-theme-secondary-bg-color, #181c24);
+        --surface: rgba(255, 255, 255, 0.06);
+        --text: var(--tg-theme-text-color, #eef1f5);
+        --muted: var(--tg-theme-hint-color, #9aa4b2);
+        --link: var(--tg-theme-link-color, #60a5fa);
+        --btn: var(--tg-theme-button-color, #3b82f6);
+        --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --shadow: none;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 22px 20px 36px; gap: 16px; }
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow strong { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    .sort-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    /* Breakdown card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .panel-head strong { font-weight: 600; }
+    .panel-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .dist-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dist-seg {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-seg:hover { opacity: 0.82; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item:hover { color: var(--text); }
+    .legend-item .cnt { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab .tab-cnt {
+      margin-left: 4px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .search-box {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .search-box { width: 250px; }
+    }
+
+    .search-box input {
+      width: 100%;
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input:focus { border-color: var(--btn); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ts {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.32;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover, .card h2 a:active { color: var(--link); }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      opacity: 0.88;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .metric-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .takeaways {
+      margin: 2px 0 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.75px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+
+    .why-box {
+      margin-top: 2px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border-left: 3px solid var(--btn);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .why-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details > summary::-webkit-details-marker { display: none; }
+    .toggle-label { color: var(--link); font-weight: 600; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .sources { margin-top: 4px; }
+
+    .src {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .src-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12px;
+    }
+
+    .src-who {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .src-who a { font-weight: 600; }
+    .src-who .muted { color: var(--muted); }
+
+    .src-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-snippet {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .src-card {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .src-visual {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .src-visual-label {
+      font-weight: 650;
+      color: var(--muted);
+      margin-right: 4px;
+      text-transform: capitalize;
+    }
+
+    .src-thumb {
+      display: block;
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 8px;
+      margin-top: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty.show { display: block; }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty span { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">
+          <strong>Following Feed Digest</strong>
+          <span>•</span>
+          <span id="date-label"></span>
+          <span>•</span>
+          <span class="num" id="window-label"></span>
+        </div>
+        <h1>X Timeline Summary</h1>
+        <p class="subtitle">
+          <span id="scanned-count" class="num"></span> unique posts clustered into
+          <strong id="story-total" class="num"></strong> stories.
+          <span id="digest-note"></span>
+        </p>
+      </div>
+      <div class="sort-group">
+        <button id="sort-engaging" type="button" class="sort-btn active">Top Engaged</button>
+        <button id="sort-newest" type="button" class="sort-btn">Newest</button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Feed breakdown">
+      <div class="panel-head">
+        <strong id="breakdown-title">Feed Breakdown</strong>
+        <span id="breakdown-total"></span>
+      </div>
+      <div id="dist-bar" class="dist-bar"></div>
+      <div id="dist-legend" class="legend"></div>
+    </section>
+
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="Categories"></nav>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search stories, @handles, tickers..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+
+    <div id="empty-state" class="empty">
+      <strong>No matching stories</strong>
+      <span>Try clearing your search or switching category tabs.</span>
+    </div>
+
+    <footer>
+      <span>Promoted ads and old non-repost tweets were skipped. Charts, screenshots &amp; memes decoded via Gemini Vision.</span>
+      <span>Tap any headline or @handle to open the post directly on X.</span>
+    </footer>
+  </div>
+
+  <script>
+    const DIGEST = {"date_label": "Jan 1, 2027", "window_label": "3:03 AM – 7:57 AM PST", "scanned_count": 155, "clustered_count": 85, "note": "Auto-collected 150 posts (155 scanned, 14 images analyzed with Gemini Vision; stop=max_posts).", "category_counts": {"Trenches": 10, "Security & Flows": 16, "Crypto": 11, "Macro": 11, "Tech & AI": 26, "Politics": 11, "Memes": 0, "Sports": 0}, "stories": [{"id": "trump-cuba-drone-military-tensions", "category": "Politics", "title": "Trump Leaves Ground Troops Option Open Following Cuba Drone Strikes", "summary": "President Donald Trump announced that 'all options are open' regarding the potential deployment of US ground troops to Cuba after recent military strikes hit drone facilities. AP reported that US intelligence briefed Congress on Cuba's drone program but found no imminent threat prior to Trump ordering strikes, prompting Cuba to sever remaining diplomatic ties. Reuters declassified assessments reveal Cuba and Nicaragua have developed unmanned systems using Chinese components and Russian training, which Cuban officials confirmed while claiming the drones were defensive. On Polymarket, traders price just a 3% chance that Trump speaks with Cuban President Miguel Diaz-Canel this month.", "tags": ["Geopolitics", "Cuba", "Trump", "Defense"], "latestTs": "2027-01-01T15:44:23Z", "postCount": 11, "sources": [{"handle": "@DeItaone", "ts": "2027-01-01T15:44:23.000Z", "likes": 101, "reposts": 14, "replies": 22, "snippet": "US INTELLIGENCE DID NOT ASSESS IMMINENT THREAT FROM CUBA BEFORE STRIKES US intelligence agencies briefed Congress on Cuba’s drone program but did not assess an imminent threat before Trump ordered military strikes, AP reports. Cuba has since severed remaining diplomatic ties", "url": "https://x.com/DeItaone/status/2139024949423546632"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T15:38:48.000Z", "likes": 16, "reposts": 4, "replies": 2, "snippet": "CUBA RELIED ON CHINA, POSSIBLY RUSSIA FOR DRONES: NBC", "url": "https://x.com/FirstSquawk/status/2139023542721396737"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T15:33:42.000Z", "likes": 20, "reposts": 3, "replies": 6, "snippet": "US INTELLIGENCE CHIEFS WARN OF CUBA'S DRONE CAPABILITIES: AXIOS", "url": "https://x.com/FirstSquawk/status/2139022261852221820"}, {"handle": "@DeItaone", "ts": "2027-01-01T15:30:57.000Z", "likes": 84, "reposts": 12, "replies": 10, "snippet": "US INTELLIGENCE DETAILS FOREIGN DRONE DEVELOPMENT A declassified US intelligence assessment provided to Reuters says: Cuba and Nicaragua are developing unmanned systems, relying heavily on China and possibly Russia for components and training. Cuba has likely been", "url": "https://x.com/DeItaone/status/2139021569229725894"}, {"handle": "@DeItaone", "ts": "2027-01-01T15:26:35.000Z", "likes": 122, "reposts": 21, "replies": 13, "snippet": "CUBAN OFFICIAL CONFIRMS THE AUTHENTICITY OF PHOTOS OF DRONES CIRCULATED BY US GOVT, WHEN ASKED BY REUTERS REPORTER CUBAN OFFICIAL CONFIRMED THAT AT LEAST ONE OF THE BUILDINGS DESTROYED BY US BOMBS WAS DEDICATED TO CONSTRUCTION OF DRONES CUBAN OFFICIAL SAID DRONES WERE STRICTLY", "url": "https://x.com/DeItaone/status/2139020468547985516"}, {"handle": "@Polymarket", "ts": "2027-01-01T15:22:25.000Z", "likes": 15, "reposts": 0, "replies": 2, "snippet": "3% chance Trump talks with Cuba’s president this month.", "url": "https://x.com/Polymarket/status/2139019419833475229", "cardText": "Trump talks to Cuba leader Diaz-Canel by...?", "images": ["https://pbs.twimg.com/card_img/2139019430960955392/Mf4bmv4y?format=png&name=small"], "visualKind": "screenshot", "visualNote": "Polymarket odds interface displaying dates by which Trump might talk to Cuba leader Diaz-Canel, led by March 31, 2027 at 15% and January 31, 2027 at 3%."}, {"handle": "@Polymarket", "ts": "2027-01-01T15:14:18.000Z", "likes": 489, "reposts": 61, "replies": 30, "snippet": "BREAKING: Trump refuses to rule out sending ground troops into Cuba, warning \"all options are open.\"", "url": "https://x.com/Polymarket/status/2139017379585601909"}, {"handle": "@DeItaone", "ts": "2027-01-01T15:06:26.000Z", "likes": 181, "reposts": 28, "replies": 19, "snippet": "TRUMP DOES NOT RULE OUT SENDING GROUND TROOPS INTO CUBA Trump said “all options are open” when asked about deploying US ground troops to Cuba, following recent US military strikes targeting the island's alleged drone and missile capabilities. Trump reiterated his goal of ending", "url": "https://x.com/DeItaone/status/2139015398750044386"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T14:51:22.000Z", "likes": 60, "reposts": 8, "replies": 9, "snippet": "IRAN DENIES SENDING WEAPONS TO CUBA FOLLOWING U.S. CLAIM: \"ABSOLUTELY A LIE.\"", "url": "https://x.com/FirstSquawk/status/2139011606784942460"}, {"handle": "@Polymarket", "ts": "2027-01-01T14:32:00.000Z", "likes": 369, "reposts": 46, "replies": 21, "snippet": "JUST IN: A consultant for Cuba's government pitched a luxury resort called \"Trump Island\" on the Cuban coast in 2026. — Bloomberg", "url": "https://x.com/Polymarket/status/2139006731686654050"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T13:35:03.000Z", "likes": 79, "reposts": 9, "replies": 2, "snippet": "TRUMP SAYS 'ALL OPTIONS ARE OPEN' ON CUBA: CNN'S TREENE ON X", "url": "https://x.com/FirstSquawk/status/2138992400844665097"}], "takeaways": ["Trump refused to rule out sending ground troops into Cuba, stating 'all options are open.'", "US strikes destroyed Cuban drone construction facilities, with intelligence linking drone parts and training to China and Russia.", "Polymarket assigns only a 3% probability to Trump speaking with Cuba's Diaz-Canel in January 2027."], "keyMetrics": ["Polymarket Trump-Cuba talk odds: 3%"], "whyItMatters": "The escalation marks the steepest deterioration of US-Cuba relations in decades, heightening geopolitical tail risks in the Caribbean and involving major powers China and Russia."}, {"id": "grok-5-launch-engineering-breakthroughs", "category": "Tech & AI", "title": "Grok 5 Release Triggers Wave of Complex Coding Demos", "summary": "Elon Musk highlighted community evaluations of Grok 5, showcasing benchmarks where the model leads in intelligence per dollar and complex engineering. Builders showcased Grok 5 writing a 3D WebGPU game engine from scratch, generating 3D-printable CAD models, and rewriting a 200,000-line Rust codebase into Blood overnight. Benchmark reviews from Mercor, Databricks, and threejseval showed Grok 5 topping leaderboards while operating at roughly $0.69 to $2.29 per unit workload. However, users raised concerns over SpaceX's license terms, which grant the company broad IP rights to user prompt inputs.", "tags": ["Grok5", "xAI", "ElonMusk", "FrontierAI"], "latestTs": "2027-01-01T15:34:22Z", "postCount": 26, "sources": [{"handle": "@elonmusk", "ts": "2027-01-01T15:34:22.000Z", "likes": 3071, "reposts": 317, "replies": 532, "snippet": "Grok 5 [Quoted: I asked Grok 5 to build me a 3D engine from scratch. A few hours later I was flying a bush plane through the Canadian Rockies. It wrote its own WebGPU engine in plain JavaScript with zero dependencies, shaped the valley from real lidar of Jasper, and built the floatplane, the]", "url": "https://x.com/elonmusk/status/2139022429091426707"}, {"handle": "@JonasBadalic", "ts": "2027-01-01T15:18:44.000Z", "likes": 362, "reposts": 45, "replies": 21, "snippet": "It is such a joy to use Grok 5, like it genuinely feels like the first model built for actual hard engineering problems. Hard to put into words, but it's such a work horse. Just so good", "url": "https://x.com/JonasBadalic/status/2139018493567582641", "repostedBy": "Elon Musk"}, {"handle": "@elonmusk", "ts": "2027-01-01T15:09:06.000Z", "likes": 3571, "reposts": 348, "replies": 697, "snippet": "Value for money [Quoted: Grok 5 Beta Medium ranks #1 in Intelligence per dollar]", "url": "https://x.com/elonmusk/status/2139016067909571067", "images": ["https://pbs.twimg.com/media/Ha803tDWgAA4bFy?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "Leaderboard table titled 'The cost of intelligence' showing Grok 5 Beta Medium ranked #1 with a 64.3% score at an average cost of $2.29, followed by Gemini Neon High at $6.54."}, {"handle": "@mweinbach", "ts": "2027-01-01T14:50:40.000Z", "likes": 469, "reposts": 51, "replies": 45, "snippet": "I think all things considered, Grok 5 is my favorite model right now", "url": "https://x.com/mweinbach/status/2139011428128641040", "repostedBy": "Elon Musk"}, {"handle": "@Mayhem4Markets", "ts": "2027-01-01T14:40:59.000Z", "likes": 50, "reposts": 12, "replies": 6, "snippet": "This is quite concerning. Apparently Grok 5's license transfers IP rights for all of your inputted data to SpaceX. [Quoted: On one hand, Grok 5 encourages you to build your own competing AI. On the other hand, you grant SpaceXSI an irrevocable, perpetual, transferable, sublicensable, royalty-free license to use your inputs for ANY PURPOSE. Somehow their consumer terms are even more concerning than]", "url": "https://x.com/Mayhem4Markets/status/2139008994974794099", "images": ["https://pbs.twimg.com/media/Ha8fzGFaUAAWQY4?format=png&name=medium"]}, {"handle": "@XFreeze", "ts": "2027-01-01T14:04:58.000Z", "likes": 553, "reposts": 87, "replies": 55, "snippet": "Grok 5 is now #1 on threejseval for creating 3D scenes with code, outperforming Claude Opus 5.6 and GPT-6.3 Astra It ranks #1 in 9 of the 16 scenes and in the top 3 in EVERY SINGLE ONE At just $0.69 per scene on average, Grok 5 costs 64% less than Opus and 30% less than Astra", "url": "https://x.com/XFreeze/status/2138999928743678454", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha9BFp2bMAEbUW2?format=jpg&name=medium"]}, {"handle": "@GavinSBaker", "ts": "2027-01-01T14:04:39.000Z", "likes": 974, "reposts": 100, "replies": 85, "snippet": "Grok 5 looks really strong, especially in the external evaluations from Databricks, Semianalysis, Mercor, Harvey and FrontierRSI thus far. We now have the most competitive frontier ever and Grok 5 should improve rapidly given it has likely only had a fraction of the RL that went", "url": "https://x.com/GavinSBaker/status/2138999850565767522", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha9BBuvW0AAefB8?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha9BBuxWsAA__8j?format=jpg&name=medium"]}, {"handle": "@wesbos", "ts": "2027-01-01T13:51:18.000Z", "likes": 1213, "reposts": 103, "replies": 105, "snippet": "I regret to inform you that Grok 5 is really good 25 3D printable toys - each one run through hundreds to simulations and tests for strength, printability and ease of assembly Then it made this crazy video overnight Solidcraft CAD and 3mf files are up on github. Which one [Quoted: Got access to grok 5 3D modeling is the benchmark for me right now. Stand by..]", "url": "https://x.com/wesbos/status/2138996490949242986", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5i-bYWcAEDOjS?format=jpg&name=medium"]}, {"handle": "@XFreeze", "ts": "2027-01-01T13:47:18.000Z", "likes": 302, "reposts": 36, "replies": 53, "snippet": "I needed a power bank, so I went to a local store, took a photo of the options and asked Grok Bot which one to buy It picked the best one for my phone and laptop and casually reminded me to pack it in my carry-on for tomorrow’s flight. I didn’t even mention the flight This", "url": "https://x.com/XFreeze/status/2138995483398054125", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha89DZZasAEBuS9?format=jpg&name=medium"]}, {"handle": "@mikepat711", "ts": "2027-01-01T13:37:53.000Z", "likes": 575, "reposts": 74, "replies": 54, "snippet": "Grok 5 takes a crack at the Grid explainer video test. For this test, Grok 5 had access to my explainer pipeline with rendering tools, but handled the job completely solo. Writing, animating, etc.", "url": "https://x.com/mikepat711/status/2138993111816876234", "repostedBy": "Elon Musk"}, {"handle": "@mvanhorn", "ts": "2027-01-01T13:08:02.000Z", "likes": 631, "reposts": 51, "replies": 61, "snippet": "Okay, Grok 5 might be as goat as the hype. I'd been rewriting a 200,000 line Rust project into Blood and my other agents had been working for four days and said it was going to take 1 to 2 weeks to finish. And I asked Grok to do it overnight, and it succeeded. Omg.", "url": "https://x.com/mvanhorn/status/2138985602351792269", "repostedBy": "Elon Musk"}, {"handle": "@mustafaakin", "ts": "2027-01-01T12:50:54.000Z", "likes": 362, "reposts": 45, "replies": 35, "snippet": "I've had early access to @SpaceXSI 's Grok 5 Beta for a few days. Best model I've used: great UX taste, handles hard problems on its own, and for me clearly ahead of Opus and Astra. First project is a Win98 emulator for Mac and iPad to play my childhood games. The first games ran", "url": "https://x.com/mustafaakin/status/2138981288761540916", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha8oqAVXQAESLJC?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha8pSixWAAArNzT?format=jpg&name=medium"]}, {"handle": "@arnabgho", "ts": "2027-01-01T12:45:49.000Z", "likes": 965, "reposts": 98, "replies": 96, "snippet": "Grok 5 built the 3D engine, built London, and caught the rocket. Simplicity is the ultimate sophistication.", "url": "https://x.com/arnabgho/status/2138980011101335941", "repostedBy": "Elon Musk"}, {"handle": "@Mr_Salio", "ts": "2027-01-01T12:12:01.000Z", "likes": 431, "reposts": 54, "replies": 43, "snippet": "Grok 5 is absolutely insane The stuff this model is making is genuinely impressive I didn't expect Grok to be this good lmao This isn't blender", "url": "https://x.com/Mr_Salio/status/2138971502942834979", "repostedBy": "Elon Musk"}, {"handle": "@tetsuoai", "ts": "2027-01-01T12:09:47.000Z", "likes": 727, "reposts": 95, "replies": 88, "snippet": "The Oskel Drift, a multiplayer space sandbox I'm building with Grok 5 in Unreal Engine 5. Mine it. Haul it. Try not to lose it.", "url": "https://x.com/tetsuoai/status/2138970942990930046", "repostedBy": "Elon Musk"}, {"handle": "@tetsuoai", "ts": "2027-01-01T11:51:48.000Z", "likes": 920, "reposts": 167, "replies": 129, "snippet": "I gave Grok 5 a few sentences and it built me a full 3D game. About 30 minutes later I had a playable game. You don't need any experience to do this now. Games, apps, tools, whatever you've been wanting to make. Describe it in Grok Build, then publish it and share the link with", "url": "https://x.com/tetsuoai/status/2138966417479549200", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha8iMnabsAAycLs?format=jpg&name=medium"]}, {"handle": "@tetsuoai", "ts": "2027-01-01T09:21:51.000Z", "likes": 1278, "reposts": 186, "replies": 132, "snippet": "Grok 5 made this video in just over an hour. I gave it a song, a few skills I wrote and almost no instructions. This would’ve taken me two days with any other model. I’m genuinely at a loss for words. Nothing I could say would do this model justice.", "url": "https://x.com/tetsuoai/status/2138928681829781590", "repostedBy": "Elon Musk"}, {"handle": "@BrianRoemmele", "ts": "2027-01-01T07:51:49.000Z", "likes": 348, "reposts": 48, "replies": 31, "snippet": "GROK 5 IS THE MOST UNIVERSALLY POWERFUL AI I HAVE EVER SEEN AND USED! I don’t need a standard test, I have my own. I ran 1,871 metric benchmarks and it beats overall every AI model. I’ll be running more testing into 2027 tonight. This changes everything!", "url": "https://x.com/BrianRoemmele/status/2138906024186978599", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha7rsV_a0AAuz4_?format=jpg&name=medium"]}, {"handle": "@XFreeze", "ts": "2027-01-01T07:29:27.000Z", "likes": 1153, "reposts": 160, "replies": 109, "snippet": "Grok 5 is crazy. After the Mars video, I asked it to show me what a Starship landing on the Moon would look like, and it literally made this entire video with code. I still can’t believe how good it is [Quoted: Grok 5 literally made this entire 67-second video of a futuristic city on Mars, with Cybertrucks driving through the streets and Optimus robots watching Starship come in for a landing Grok 5 is absolutely insane]", "url": "https://x.com/XFreeze/status/2138900396139856233", "repostedBy": "Elon Musk"}, {"handle": "@robinebers", "ts": "2027-01-01T07:15:57.000Z", "likes": 354, "reposts": 57, "replies": 52, "snippet": "Grok 5 remastered Quake 3 in the browser - it massively upgraded the graphics - it made it super fast (120fps on my M5 Max) - it's still surprisingly fun so long after release - it even added serverless multiplayer won't lie, i spent 30 minutes playing this just now", "url": "https://x.com/robinebers/status/2138896995192619353", "repostedBy": "Elon Musk"}, {"handle": "@ivanzhouyq", "ts": "2027-01-01T06:08:17.000Z", "likes": 567, "reposts": 59, "replies": 12, "snippet": "Grok 5 Beta stands out on our @databricks ' benchmarks. It excels at the data reasoning and long-horizon tasks for enterprises. • On our OfficeQA Pro V2 benchmark, it now sits at the frontier tier with 6.3 Astra and Gemini Neon. • It achieves the new SOTA score on our", "url": "https://x.com/ivanzhouyq/status/2138879966637154401", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha7Tv77bgAAaBcw?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha7Txy5b0AAr4Aj?format=jpg&name=medium"]}, {"handle": "@AlexFinn", "ts": "2027-01-01T01:08:19.000Z", "likes": 3408, "reposts": 293, "replies": 235, "snippet": "It's over. Grok 5 is the greatest AI model I've ever used This is the best one shot demo I've ever made I handed Grok 5 a video I saw of a Blade Runner simulation, and it watched the video and made it 10x better I'm seriously in awe of the results I'm getting Bravo SpaceX", "url": "https://x.com/AlexFinn/status/2138804479114039735", "repostedBy": "Elon Musk"}, {"handle": "@abundant_labs", "ts": "2026-12-31T22:59:38.000Z", "likes": 607, "reposts": 87, "replies": 29, "snippet": "Grok 5 is the new leader on FrontierRSI! Amazing work by @elonmusk and @SpaceXSI team!! [Quoted: Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so. As with Tesla making all its patents open source and SpaceX launching even directly competitive satellite constellations, we believe in helping others in our fields.]", "url": "https://x.com/abundant_labs/status/2138772093655498919", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5xRjtaIAAevq6?format=jpg&name=medium"]}, {"handle": "@ArtemisConsort", "ts": "2026-12-31T22:58:38.000Z", "likes": 1347, "reposts": 103, "replies": 39, "snippet": "Happy New Year, the acceleration will continue, Grok is #1 at recursive self-improvement, patriots are in control, and it’s all going to be okay. [Quoted: Importantly, Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so. As with Tesla making all its patents open source and SpaceX launching even directly competitive satellite constellations, we believe in helping others in our fields.]", "url": "https://x.com/ArtemisConsort/status/2138771843133886596", "repostedBy": "Elon Musk"}, {"handle": "@mercor", "ts": "2026-12-31T22:36:09.000Z", "likes": 687, "reposts": 65, "replies": 21, "snippet": "Grok 5 from @SpaceXSI improves on APEX-Agents 1.1 and its harder successor, APEX-Agents Pro. Compared with Grok 4.7: APEX-Agents 1.1 Pass@1: 70.0% → 84.0% (+14.0) APEX-Agents Pro rubric score: 28.4% → 49.6% (+21.2) On APEX-Agents 1.1, only Gemini 4 Carbon (84.2%) ranks [Quoted: Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis. This brings SpaceX into the top three Super Intelligence companies.]", "url": "https://x.com/mercor/status/2138766186599112730", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5rR0JbgAA3UxB?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&name=medium"]}, {"handle": "@asadovsky", "ts": "2026-12-31T22:30:33.000Z", "likes": 369, "reposts": 46, "replies": 13, "snippet": "Really strong performance by Grok 5 on LAB 2.0, a challenging eval of complex, real-world legal tasks. We only recently announced LAB 2.0 and haven’t shared the tasks publicly yet, so it couldn’t have been benchmaxxed - which makes this all the more impressive. Notably, LAB 2.0 [Quoted: Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis. This brings SpaceX into the top three Super Intelligence companies.]", "url": "https://x.com/asadovsky/status/2138764776553730174", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&name=medium"]}], "takeaways": ["Grok 5 Beta Medium topped cost-of-intelligence metrics at a 64.3% score for $2.29 average cost.", "External benchmarks showed Grok 5 scoring 84.0% on APEX-Agents 1.1 and beating frontier models on threejseval at $0.69 per scene.", "Critics flagged consumer terms that grant SpaceX an irrevocable license to utilize prompt inputs."], "keyMetrics": ["Grok 5 Benchmark: 64.3%", "Scene generation cost: $0.69", "APEX-Agents 1.1: 84.0%"], "whyItMatters": "Frontier AI competition is intensifying rapidly, with Grok 5 demonstrating practical autonomy in code synthesis, 3D modeling, and engineering at lower operational costs."}, {"id": "relay-protocol-10m-hack-evm", "category": "Security & Flows", "title": "Relay Protocol Halts Chains After $10.9M EVM Exploit", "summary": "Cross-chain service Relay Protocol suffered an exploit resulting in roughly $10.9 million drained across multiple EVM chains on New Year's Day. Blockchain analytics firm PeckShield reported that the attacker converted the stolen assets into 6,662.8 ETH ($10.77M), currently parked in two specific unhosted addresses. Relay paused operations on all supported networks while investigating the breach. The incident adds to warnings from European regulators and Dutch central bank officials about surging AI-assisted cyberattacks targeting financial infrastructure.", "tags": ["Security", "Exploit", "RelayProtocol", "DeFi"], "latestTs": "2027-01-01T15:37:36Z", "postCount": 6, "sources": [{"handle": "@Polymarket", "ts": "2027-01-01T15:37:36.000Z", "likes": 59, "reposts": 10, "replies": 11, "snippet": "JUST IN: Italy records +938% surge in cyberattacks over 3 months, as AI helps hackers find weaknesses in seconds.", "url": "https://x.com/Polymarket/status/2139023242568540238"}, {"handle": "@Polymarket", "ts": "2027-01-01T14:36:00.000Z", "likes": 141, "reposts": 26, "replies": 34, "snippet": "JUST IN: New York now requires AI companies to report dangerous AI incidents to the state within 72 hours, including “loss of control.”", "url": "https://x.com/Polymarket/status/2139007738214580373"}, {"handle": "@Polymarket", "ts": "2027-01-01T14:27:00.000Z", "likes": 256, "reposts": 56, "replies": 33, "snippet": "JUST IN: Crypto service Relay halts operations across all blockchains after suspected $10.9 million hack on New Year's Day.", "url": "https://x.com/Polymarket/status/2139005473021915238"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T13:23:38.000Z", "likes": 40, "reposts": 11, "replies": 8, "snippet": "CYBERSECURITY EXPERTS WARN THAT AI HAS MADE HACKING EASIER AND CHEAPER, INCREASING THE NUMBER OF ATTACKS WE FACE.", "url": "https://x.com/FirstSquawk/status/2138989525359878396"}, {"handle": "@PeckShieldAlert", "ts": "2027-01-01T11:39:51.000Z", "likes": 69, "reposts": 21, "replies": 14, "snippet": "#PeckShieldAlert @RelayProtocol has been exploited for ~$10.9M on #EVM chains. The stolen funds have been swapped for 6,662.8 $ETH ($10.77M), which now sit in 0xE3E665..C7E4d and 0xe8d5F0...311A6, respectively. [Quoted: Relay service paused across all supported chains. We continue to investigate the incident and have taken additional precautionary measures. Relay services remain temporarily paused across all supported chains. Our team is actively working to address the incident and assess]", "url": "https://x.com/PeckShieldAlert/status/2138963410155176274", "images": ["https://pbs.twimg.com/media/Ha8fptXbwAEk4TJ?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha8f4aHawAAuEA-?format=jpg&name=medium"]}, {"handle": "@Polymarket", "ts": "2027-01-01T11:33:00.000Z", "likes": 476, "reposts": 95, "replies": 34, "snippet": "BREAKING: Dutch central bank warns of \"sharp increase\" in cyber incidents at banks.", "url": "https://x.com/Polymarket/status/2138961684798562799"}], "takeaways": ["Relay Protocol paused all services following a $10.9 million exploit across EVM chains.", "Stolen funds were swapped into 6,662.8 ETH across two primary attacker wallets.", "Dutch central bank and cybersecurity agencies warned of a sharp uptick in AI-driven attacks against financial networks."], "keyMetrics": ["Relay hack: $10.9M", "Attacker balance: 6,662.8 ETH"], "whyItMatters": "The first major DeFi exploit of 2027 highlights ongoing cross-chain bridge vulnerabilities and underlines growing risks of automated, AI-assisted exploitation."}, {"id": "etf-flows-and-ripple-escrow-unlock", "category": "Security & Flows", "title": "Crypto Outflows Persist as Ripple Unlocks 500M XRP", "summary": "Spot cryptocurrency exchange-traded products closed out 2026 with consistent outflows, according to Farside data. US spot Bitcoin ETFs registered net outflows of $32.4 million on December 31, led by Fidelity's FBTC (-$25.7M) and BlackRock's IBIT (-$6.7M), while Ethereum ETFs saw $19.4 million shed. Concurrently, Ripple unlocked 500 million XRP ($374.7 million) from scheduled escrow on January 1, with an additional 300 million and 200 million XRP tranches recorded on-chain, while none moved immediately. Elsewhere, a massive 300 million USDC was withdrawn from Aave into an unhosted wallet.", "tags": ["ETF", "Whales", "XRP", "Aave"], "latestTs": "2027-01-01T13:02:50Z", "postCount": 10, "sources": [{"handle": "@whale_alert", "ts": "2027-01-01T13:02:50.000Z", "likes": 133, "reposts": 14, "replies": 18, "snippet": "300,000,000 $XRP (224,495,345 USD) unlocked at #Ripple https:// whale-alert.io/tx/ripple/006D 76DAD1A64A4E02200D95BFA2E96DECFBC4B84B6BD158C90774E27D11EC72 …", "url": "https://x.com/whale_alert/status/2138984292147474657"}, {"handle": "@whale_alert", "ts": "2027-01-01T13:02:38.000Z", "likes": 93, "reposts": 10, "replies": 8, "snippet": "200,000,000 $XRP (149,616,311 USD) unlocked at #Ripple https:// whale-alert.io/tx/ripple/9A37 B3E3FF75A7D196AF68879CF143B28C3AE9C27FF24BE46BF6F14C92126AB7 …", "url": "https://x.com/whale_alert/status/2138984241996198075"}, {"handle": "@DegenerateNews", "ts": "2027-01-01T12:07:43.000Z", "likes": 71, "reposts": 18, "replies": 12, "snippet": "NEW: 500M $XRP WORTH ABOUT $374.7M WAS RELEASED FROM A SCHEDULED ESCROW BACK INTO A RIPPLE ACCOUNT NONE OF IT HAD MOVED BY 11:57 UTC. THE ACCOUNT'S NEXT 500M $XRP ESCROW OPENS FEB 1", "url": "https://x.com/DegenerateNews/status/2138970420829401352", "images": ["https://pbs.twimg.com/media/Ha8mQlmXoAAMbLX?format=jpg&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T12:06:20.000Z", "likes": 12, "reposts": 1, "replies": 1, "snippet": "𝗕𝗶𝘁𝗰𝗼𝗶𝗻 𝗘𝗧𝗙 𝗙𝗹𝗼𝘄 (𝗨𝗦$ 𝗺𝗶𝗹𝗹𝗶𝗼𝗻) – 2026-12-31 TOTAL NET FLOW: -32.4 IBIT: -6.7 FBTC: -25.7 BITB: 0 ARKB: 0 BTCO: 0 EZBC: 0 BRRR: HODL: 0 BTCW: 0 MSBT: 0 GBTC: 0 BTC: 0", "url": "https://x.com/FarsideUK/status/2138970073347854440", "images": ["https://pbs.twimg.com/media/Ha8l8lvWkAAWeji?format=png&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T12:06:13.000Z", "likes": 3, "reposts": 0, "replies": 0, "snippet": "Bitcoin ETF Daily Flow - US$ Blackrock ( $IBIT ): -6.7 million", "url": "https://x.com/FarsideUK/status/2138970046600765781", "images": ["https://pbs.twimg.com/media/Ha8l7D2WYAAu9v4?format=png&name=medium"]}, {"handle": "@FarsideUK", "ts": "2027-01-01T12:06:04.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "𝗘𝘁𝗵𝗲𝗿𝗲𝘂𝗺 𝗘𝗧𝗙 𝗙𝗹𝗼𝘄 (𝗨𝗦$ 𝗺𝗶𝗹𝗹𝗶𝗼𝗻) – 2026-12-31 TOTAL NET FLOW: -19.4 ETHA: -4.3 ETHB: 0 FETH: 0 ETHW: 0 TETH: 0 ETHV: 0 QETH: 0 EZET: 0 MSSE: 0 ETHE: 0 ETH: -15.1", "url": "https://x.com/FarsideUK/status/2138970007661158568"}, {"handle": "@FarsideUK", "ts": "2027-01-01T12:05:58.000Z", "likes": 1, "reposts": 0, "replies": 0, "snippet": "Ethereum ETF Daily Flow - US$ Blackrock ( $ETHA ): -4.3 million", "url": "https://x.com/FarsideUK/status/2138969982772126079"}, {"handle": "@FarsideUK", "ts": "2027-01-01T12:05:58.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": "Ethereum ETF Daily Flow - US$ Blackrock ( $ETHB ): 0 million", "url": "https://x.com/FarsideUK/status/2138969982558187616"}, {"handle": "@whale_alert", "ts": "2027-01-01T11:50:41.000Z", "likes": 291, "reposts": 67, "replies": 40, "snippet": "500,000,000 $XRP (374,724,327 USD) unlocked at #Ripple https:// whale-alert.io/tx/ripple/62A0 7558C47E91CA76FAEED6E5BC12B03213E3B0C5C64515C9C1E1DE029EBD4C …", "url": "https://x.com/whale_alert/status/2138966135227728093"}, {"handle": "@whale_alert", "ts": "2027-01-01T11:35:22.000Z", "likes": 110, "reposts": 25, "replies": 16, "snippet": "300,000,000 $USDC (299,964,855 USD) transferred from #Aave to unknown wallet https:// whale-alert.io/tx/ethereum/0x 25adc0ed8ac2d7773d0e3256baeca76c2b542b812da48dab568677946f8c9d79 …", "url": "https://x.com/whale_alert/status/2138962280255565866"}], "takeaways": ["Spot BTC ETFs posted -$32.4M in net flows, while spot ETH ETFs lost -$19.4M on Dec 31.", "Ripple executed its monthly unlock of 500M XRP ($374.7M) into escrow accounts.", "Whale Alert recorded 300M USDC moved out of Aave into an unlabelled wallet."], "keyMetrics": ["BTC ETF Flows: -$32.4M", "ETH ETF Flows: -$19.4M", "XRP Escrow: 500M ($374.7M)", "Aave transfer: 300M USDC"], "whyItMatters": "Institutional flows remain net negative entering 2027, while scheduled token unlocks keep supply overhang in play for major cap altcoins like XRP."}, {"id": "crypto-market-recap-2026-divergence", "category": "Crypto", "title": "Crypto Market Lost $1.2T in 2026 Amid Divergent Performance", "summary": "Full-year market data showed total crypto capitalization fell from $3.0 trillion to $1.8 trillion in 2026, marking a $1.2 trillion drawdown. Performance across major tokens diverged drastically: Hyperliquid's $HYPE jumped 175% and $ZEC rose 97.1%, while major L1s suffered steep sell-offs, including SOL (-52%), BNB (-46.4%), ETH (-46.2%), and BTC (-43.6%). Despite token price drawdowns, Solana saw over $27 billion in tokenized stocks traded across 2026, with H2 volume expanding to over $20 billion. Traders also pointed to early 2027 technical signs, such as ETH breaking a multi-month descending channel against BTC.", "tags": ["Crypto", "MarketRecap", "Solana", "HYPE"], "latestTs": "2027-01-01T15:10:06Z", "postCount": 11, "sources": [{"handle": "@tokens", "ts": "2027-01-01T15:10:06.000Z", "likes": 7, "reposts": 1, "replies": 1, "snippet": "Four years ago, Solana co-founder @toly started the new year preparing for it to fail. FTX had just collapsed. Most teams stayed and kept building. In 2026, more than $27 billion in tokenized stocks traded on Solana, 24/7.", "url": "https://x.com/tokens/status/2139016319442014652"}, {"handle": "@DegenerateNews", "ts": "2027-01-01T15:05:18.000Z", "likes": 31, "reposts": 3, "replies": 9, "snippet": "$HYPE ROSE 175% IN 2026, FOLLOWED BY $ZEC AT 97.1%, THE S&P 500 AT 6.1%, NASDAQ AT 5.4% AND $TRX AT 0.6% $DOGE FELL 60.7%, $XRP 59.8%, $SOL 52%, $BNB 46.4%, $ETH 46.2%, $BTC 43.6%, THE SILVER ETF SLV 41%, THE GOLD ETF GLD 17.5% AND $LEO 5.4%", "url": "https://x.com/DegenerateNews/status/2139015111570276646"}, {"handle": "@SatoshiFlipper", "ts": "2027-01-01T13:50:43.000Z", "likes": 149, "reposts": 16, "replies": 12, "snippet": "$ETH / $BTC WEEKLY WOW It's def time to pay attention here as the most important crypto trading pair for alt season is breaking out from 18 months of descending channel consolidation", "url": "https://x.com/SatoshiFlipper/status/2138996343896985929", "images": ["https://pbs.twimg.com/media/Ha89JXdXcAAtuo2?format=png&name=medium"]}, {"handle": "@solana", "ts": "2027-01-01T13:43:21.000Z", "likes": 317, "reposts": 52, "replies": 93, "snippet": "Build on Solana", "url": "https://x.com/solana/status/2138994489977196859"}, {"handle": "@tokens", "ts": "2027-01-01T13:42:04.000Z", "likes": 6, "reposts": 0, "replies": 0, "snippet": "DID YOU KNOW: The crypto market lost about $1.2 trillion in 2026, falling from $3 trillion to $1.8 trillion.", "url": "https://x.com/tokens/status/2138994165740605668"}, {"handle": "@SatoshiFlipper", "ts": "2027-01-01T13:21:46.000Z", "likes": 127, "reposts": 2, "replies": 7, "snippet": "$ETH /usdt 1 hour $1600 ETH will soon be behind us for good", "url": "https://x.com/SatoshiFlipper/status/2138989059036831753", "images": ["https://pbs.twimg.com/media/Ha83EUlXEAE0NxY?format=png&name=medium"], "visualKind": "chart", "visualNote": "1-hour candlestick chart for ETH/USD on Binance showing price at $1,612.68 consolidating along an ascending trendline just below horizontal resistance at $1,600-$1,630 with a large green arrow pointing up."}, {"handle": "@tokens", "ts": "2027-01-01T13:03:08.000Z", "likes": 10, "reposts": 1, "replies": 2, "snippet": "INSIGHT: Tokenized stocks traded more than $20B on Solana DEXs in the second half of 2026. That is more than three times the volume of the first half.", "url": "https://x.com/tokens/status/2138984369184489739", "images": ["https://pbs.twimg.com/media/Ha8y8oaa8AAzV_T?format=jpg&name=medium"]}, {"handle": "@tokens", "ts": "2027-01-01T12:33:53.000Z", "likes": 10, "reposts": 1, "replies": 1, "snippet": "Wall Street is closed for New Year's Day. Markets on Solana are open. Follow @tokens for the news that moves them in 2027. [Quoted: Welcome to 2027. A world of markets awaits.]", "url": "https://x.com/tokens/status/2138977005354016970"}, {"handle": "@solana", "ts": "2027-01-01T12:15:00.000Z", "likes": 413, "reposts": 57, "replies": 98, "snippet": "250 days until Breakpoint in SF", "url": "https://x.com/solana/status/2138972255598350708"}, {"handle": "@solana", "ts": "2027-01-01T12:15:00.000Z", "likes": 28, "reposts": 4, "replies": 4, "snippet": "BP27-VIBHU still gets you in for $50 for 30 more days", "url": "https://x.com/solana/status/2138972255845781842", "cardText": "Solana Breakpoint 2027 · Luma", "images": ["https://pbs.twimg.com/card_img/2135826372509728768/o2QsHr4i?format=jpg&name=small"]}, {"handle": "@DegenerateNews", "ts": "2027-01-01T11:59:47.000Z", "likes": 94, "reposts": 6, "replies": 17, "snippet": "NEW: $HYPE HITS A NEW ALL-TIME HIGH AGAINST $BNB", "url": "https://x.com/DegenerateNews/status/2138968424147517889", "images": ["https://pbs.twimg.com/media/Ha8kcalWMAAFhYm?format=jpg&name=medium"], "visualKind": "chart", "visualNote": "15-minute line chart showing $HYPE hitting an all-time high close against $BNB at 0.1552 around 11:15 UTC."}], "takeaways": ["Total crypto market cap dropped $1.2 trillion in 2026 to $1.8 trillion.", "HYPE (+175%) and ZEC (+97.1%) outperformed, while BTC, ETH, and SOL fell 43% to 52%.", "Tokenized equity volume on Solana DEXs exceeded $20B in H2 2026, tripling H1 numbers."], "keyMetrics": ["Crypto Market Cap: $1.8T", "$HYPE 2026 Return: +175%", "$BTC 2026 Return: -43.6%", "Solana Tokenized Equities: $27B+"], "whyItMatters": "The structural contrast between falling token prices and expanding on-chain tokenization volumes indicates that real-world asset (RWA) infrastructure continues to mature regardless of market drawdown."}, {"id": "us-china-chip-bans-trade-tensions", "category": "Macro", "title": "US Chip Restrictions on China Enacted into Law", "summary": "Broad US export controls targeting advanced semiconductor technologies and chipmaking gear to China are taking effect without Trump's signature. In response, China slammed Washington's companion ban on Chinese-made vehicles as 'vile' and officially promised retaliation. Meanwhile, Japanese heavyweights Sony and Hitachi announced a joint initiative to strengthen domestic chip design engineering to secure supply chains. On the domestic front, President Trump projected record economic expansion in 2027, even as global reserve data indicated the US Dollar's share of foreign reserves dipped to 56.3% in Q3 2026, its lowest level since 1995.", "tags": ["Semiconductors", "TradeWar", "Macro", "China"], "latestTs": "2027-01-01T15:23:35Z", "postCount": 11, "sources": [{"handle": "@FirstSquawk", "ts": "2027-01-01T15:23:35.000Z", "likes": 19, "reposts": 4, "replies": 2, "snippet": "SONY, HITACHI, AND OTHERS TEAM UP TO SUPPORT JAPANESE CHIP DESIGN ENGINEERS.", "url": "https://x.com/FirstSquawk/status/2139019715926528162"}, {"handle": "@KobeissiLetter", "ts": "2027-01-01T15:08:57.000Z", "likes": 405, "reposts": 69, "replies": 76, "snippet": "BREAKING: The US Dollar's proportion of the global central bank reserves fell -0.5 percentage points in Q3 2026, to 56.3%, its lowest since 1995. This figure has dropped -8.4 percentage points since 2016 and is on track for its 10th consecutive annual decline. For perspective,", "url": "https://x.com/KobeissiLetter/status/2139016030361977140", "images": ["https://pbs.twimg.com/media/Ha9PvmCXoAArccf?format=jpg&name=medium"], "visualKind": "chart", "visualNote": "Historical line chart of the US Dollar's share of global foreign exchange reserves from 1989 to 2026, dropping to 56.3% from a high of 72.1% in 2001."}, {"handle": "@FirstSquawk", "ts": "2027-01-01T14:47:22.000Z", "likes": 25, "reposts": 3, "replies": 6, "snippet": "Trump on truth social HAPPY NEW YEAR, EVERYONE! The potential is GREAT, maybe GREATER THAN EVER BEFORE! Our Country is perfectly set to “rock and roll!” We have never been in a stronger financial position, with thousands of businesses, factories, and plants opening up all", "url": "https://x.com/FirstSquawk/status/2139010597849346513"}, {"handle": "@tokens", "ts": "2027-01-01T14:43:39.000Z", "likes": 2, "reposts": 0, "replies": 1, "snippet": "JUST IN: Trump says \"records will be broken\" in 2027 if Republicans and Democrats can work together.", "url": "https://x.com/tokens/status/2139009662548938997", "images": ["https://pbs.twimg.com/media/Ha9J87zaEAAFDzK?format=jpg&name=medium"]}, {"handle": "@BullTheoryio", "ts": "2027-01-01T14:39:51.000Z", "likes": 401, "reposts": 40, "replies": 43, "snippet": "BREAKING: President Trump says the US has never been in a stronger financial position, and records will be broken if Republicans and Democrats unify.", "url": "https://x.com/BullTheoryio/status/2139008708566737396", "repostedBy": "The Titan Traders", "images": ["https://pbs.twimg.com/media/Ha9JEOVWwAAQ4jF?format=jpg&name=medium"]}, {"handle": "@FirstSquawk", "ts": "2027-01-01T14:34:46.000Z", "likes": 40, "reposts": 4, "replies": 9, "snippet": "CHINA VOWED ON FRIDAY TO RETALIATE AFTER WASHINGTON BANNED THE SALE OF ITS VEHICLES IN THE UNITED STATES, SLAMMING THE MOVE AS \"VILE\"", "url": "https://x.com/FirstSquawk/status/2139007429597897037"}, {"handle": "@DeItaone", "ts": "2027-01-01T14:33:45.000Z", "likes": 249, "reposts": 55, "replies": 56, "snippet": "$NVDA $AMD $AVGO $ASML - NEW US CHIP CURBS ON CHINA SET TO BECOME LAW Sweeping US restrictions on advanced chip and chipmaking equipment exports to China are expected to become law Friday without Trump's signature, Reuters reports. The legislation could hurt semiconductor", "url": "https://x.com/DeItaone/status/2139007174122606810"}, {"handle": "@DeItaone", "ts": "2027-01-01T14:29:35.000Z", "likes": 287, "reposts": 41, "replies": 59, "snippet": "TRUMP PREDICTS RECORD-BREAKING U.S. ECONOMY IN 2027 NEW YEAR MESSAGE President Trump says the U.S. is in its strongest financial position ever, expressing optimism about economic growth in 2027. “Our Country is perfectly set to rock and roll!” Trump declared, pointing to", "url": "https://x.com/DeItaone/status/2139006123944325255"}, {"handle": "@Polymarket", "ts": "2027-01-01T13:38:00.000Z", "likes": 297, "reposts": 64, "replies": 36, "snippet": "JUST IN: Trump's tariff on imported kitchen cabinets & bathroom vanities set to double to 50% today.", "url": "https://x.com/Polymarket/status/2138993141982064929"}, {"handle": "@FirstSquawk", "ts": "2027-01-01T12:26:03.000Z", "likes": 70, "reposts": 11, "replies": 5, "snippet": "CHINA PROMISES TO TAKE ACTION AGAINST US LAW THAT PROHIBITS CHINESE CARS.", "url": "https://x.com/FirstSquawk/status/2138975036493218282"}, {"handle": "@tokens", "ts": "2027-01-01T12:04:29.000Z", "likes": 2, "reposts": 0, "replies": 0, "snippet": "BREAKING: Trump says his 2027 agenda will make the US the world's \"unrivaled superpower\" in energy, technology and manufacturing.", "url": "https://x.com/tokens/status/2138969607956558066"}], "takeaways": ["US semiconductor export curbs to China became law, hitting suppliers across NVDA, AMD, AVGO, and ASML.", "China promised retaliation after the US implemented bans on Chinese automotive imports.", "USD central bank reserve share slid to 56.3%, reaching its lowest point in over 30 years."], "keyMetrics": ["USD FX Reserve Share: 56.3%", "Cabinet Tariffs: 50%"], "whyItMatters": "Semiconductor export bans and retaliatory actions between the US and China signal ongoing deglobalization, complicating semiconductor supply chains and pushing non-dollar trade settling."}, {"id": "solana-pumpfun-memecoin-trading", "category": "Trenches", "title": "Whales Accumulate Fartcoin and Popcat for Mean-Reversion", "summary": "Memecoin traders on Solana are betting on beaten-down tokens for early 2027 rotations. Notable trader @theunipcs revealed a multi-hundred-thousand dollar long perps position on $FARTCOIN, citing heavy oversold conditions across a two-year decline alongside durable volume and open interest. He also disclosed accumulating spot $POPCAT, calling it an underappreciated low-cap setup. Meanwhile, Pump.fun participants celebrated microcap runners, with $Snape (Black Snape) leaping 188% to cross a $1M market cap, delivering a 33x return for top holders, as whales rotated out of losing $PEPE positions.", "tags": ["Memecoins", "Solana", "Pumpfun", "Fartcoin"], "latestTs": "2027-01-01T15:19:39Z", "postCount": 10, "sources": [{"handle": "@PumpfunEco", "ts": "2027-01-01T15:19:39.000Z", "likes": 45, "reposts": 10, "replies": 12, "snippet": "2027 is off to a gassy start", "url": "https://x.com/PumpfunEco/status/2139018725907108322", "images": ["https://pbs.twimg.com/media/Ha9RpObXsAA3QVC?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha9SHxfWYAA2xm1?format=jpg&name=medium"]}, {"handle": "@theunipcs", "ts": "2027-01-01T14:00:02.000Z", "likes": 225, "reposts": 31, "replies": 79, "snippet": "i put a few hundred thousands into $fartcoin (on perps) because i believe it is a very good meme that is crazy oversold and has good potential i mean it's been down only for almost two years and has maintained strong volume, OI, and decent mindshare so it has to mean revert [Quoted: What do you think will pump harder when Solana starts going up, fartcoin or useless?? I recently read that @theunipcs put $59 million into fartcoin… does that mean he believes fartcoin is more likely to pump than useless…]", "url": "https://x.com/theunipcs/status/2138998689255379293", "images": ["https://pbs.twimg.com/media/Ha841oPWQAAs2Fe?format=jpg&name=medium"]}, {"handle": "@PumpfunEco", "ts": "2027-01-01T13:32:35.000Z", "likes": 6, "reposts": 1, "replies": 1, "snippet": "", "url": "https://x.com/PumpfunEco/status/2138991778003108150", "images": ["https://pbs.twimg.com/media/Ha85q36WQAAS6J7?format=jpg&name=medium"]}, {"handle": "@PumpfunEco", "ts": "2027-01-01T13:32:31.000Z", "likes": 79, "reposts": 8, "replies": 15, "snippet": "Trader @Quanterty is up $292,000 on his $2.59M $PUMP long position.", "url": "https://x.com/PumpfunEco/status/2138991762412912889", "images": ["https://pbs.twimg.com/media/Ha85nnlXAAAySmX?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha85odWXUAAlXNV?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "Trading position card showing trader @Quanterty holding a 3x long position worth $2.59M on $PUMP with an unrealized profit of +$292.16K (+37.9%)."}, {"handle": "@PumpfunEco", "ts": "2027-01-01T12:55:45.000Z", "likes": 78, "reposts": 3, "replies": 12, "snippet": "Solympian is up $20,000 after buying $608 worth of $Snape That's a 33x return so far!", "url": "https://x.com/PumpfunEco/status/2138982512227483658", "images": ["https://pbs.twimg.com/media/Ha8xMoZWsAA9t9R?format=png&name=medium", "https://pbs.twimg.com/media/Ha8xM2yWkAAMMaq?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "Token performance dashboard for Black Snape ($Snape) at a $1.02M market cap alongside user Solympian's position showing a +$20.00K profit (+3,300%) from a $608 entry."}, {"handle": "@theunipcs", "ts": "2027-01-01T12:48:00.000Z", "likes": 475, "reposts": 63, "replies": 161, "snippet": "i've accumulated decent size in $POPCAT via fomo because i genuinely believe this is one of the freest low-cap memecoin plays in the market right now it's so ridiculously well-positioned that i'm honestly surprised i managed to get an entry this good here's my thesis for", "url": "https://x.com/theunipcs/status/2138980559703658713", "images": ["https://pbs.twimg.com/media/Ha8ibsUXQAAFDOT?format=jpg&name=medium"]}, {"handle": "@eliz883", "ts": "2027-01-01T12:29:14.000Z", "likes": 346, "reposts": 24, "replies": 28, "snippet": "$FARTCOIN Eyes on this chart", "url": "https://x.com/eliz883/status/2138975837974147124", "images": ["https://pbs.twimg.com/media/Ha8rL9IWcAAhR3W?format=jpg&name=medium"], "visualKind": "chart", "visualNote": "12-hour candlestick chart of FARTCOIN/USDT on KuCoin testing a descending resistance trendline and horizontal support around $0.0685 with a downward arrow."}, {"handle": "@PumpfunEco", "ts": "2027-01-01T11:40:23.000Z", "likes": 134, "reposts": 13, "replies": 34, "snippet": "$Snape has pumped 188% today!", "url": "https://x.com/PumpfunEco/status/2138963542586105992", "images": ["https://pbs.twimg.com/media/Ha8f99sWoAA1Vk0?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha8f-vBWAAAK1wy?format=png&name=medium"], "visualKind": "chart", "visualNote": "Line chart showing Black Snape ($Snape) token reaching a $1.05M market cap after a 188.2% surge from previous consolidation lows."}, {"handle": "@ai_9684xtpa", "ts": "2027-01-01T11:26:31.000Z", "likes": 27, "reposts": 2, "replies": 10, "snippet": "“Must-Buy Rebound Picks” $PEPE has had a rough couple of weeks An address that bought 416.2 billion PEPE at $0.00000402 nine days ago deposited all the tokens into #Binance 50 minutes ago. Worth $1.57 million, selling them would mean a loss of $108,000 Wallet address [Quoted: Whales’ “Must-Buy-the-Dip List”: $PEPE A new address, 0xADE…4ff1A, deposited 1.68 million USDT into #Binance during the early-morning rebound, then withdrew 416.2 billion PEPE at a price of $0.00000402. Although this was the address’s first position, its linked address,#Bitget https:// arkm.com/explorer/addre ss/0xADE3a63Dbfa197A37F7f4B8944F0Cae90d14ff1A …]", "url": "https://x.com/ai_9684xtpa/status/2138960052950376555", "images": ["https://pbs.twimg.com/media/Ha8b94gbwAAq8rX?format=jpg&name=medium", "https://pbs.twimg.com/media/HaMG3f_aEAA7hTz?format=jpg&name=medium"]}, {"handle": "@c4pt1v", "ts": "2027-01-01T01:58:52.000Z", "likes": 88, "reposts": 6, "replies": 3, "snippet": "$USELESS 1D | Wave (2) approaching completion. UPDATE In my previous update, I wrote “Strength precedes expansion.” The breakout from the multi-month falling wedge was the first meaningful shift in market structure. What we’re witnessing now is the first major test of that [Quoted: $USELESS 1D Strength where $BTC had none. Pay attention to what refuses to die when everything else is bleeding. That’s where the next cycle’s leaders often reveal themselves. After an 82% correction from $356M to $63M,]", "url": "https://x.com/c4pt1v/status/2138817199921869170", "repostedBy": "Unipcs (aka 'Bonk Guy')", "images": ["https://pbs.twimg.com/media/Ha6a6A-XkAAWgle?format=jpg&name=medium", "https://pbs.twimg.com/media/HYtANdRXYAAINgs?format=jpg&name=medium"]}], "takeaways": ["@theunipcs opened large-scale perps longs on $FARTCOIN and accumulated spot $POPCAT.", "Pump.fun microcap $Snape climbed 188% in a day to reach a $1.05M market cap.", "Whale addresses dumped 416.2B PEPE into Binance at a $108k loss after dip-buying failed."], "keyMetrics": ["$Snape gain: +188%", "$Snape market cap: $1.05M", "PEPE sale: 416.2B tokens ($1.57M)"], "whyItMatters": "Trench sentiment is testing whether beaten-down 2024-2025 meme leaders can mean-revert as market participants seek asymmetrical leverage bets."}], "signals": {"macro_regime": {"risk_tone": "mixed", "drivers": ["US-China chip curbs and auto bans escalating trade frictions", "US strikes on Cuba and troop threats raising geopolitical risk", "US Dollar share in central bank reserves hits multi-decade low of 56.3%"]}, "risk_alerts": [{"severity": "high", "type": "exploit", "assets": ["ETH"], "headline": "Relay Protocol halted across all chains following $10.9M exploit", "url": "https://x.com/PeckShieldAlert/status/2138963410155176274", "handle": "@PeckShieldAlert"}, {"severity": "medium", "type": "macro_shock", "assets": ["BTC", "ETH"], "headline": "Trump refuses to rule out Cuba ground troop deployment", "url": "https://x.com/Polymarket/status/2139017379585601909", "handle": "@Polymarket"}], "asset_sentiment": {"BTC": {"bias": "mixed", "catalyst": "Consolidating around $50K Polymarket distribution after negative year-end ETF outflows (-$32.4M)."}, "ETH": {"bias": "bullish", "catalyst": "Breaking out from 18-month descending channel consolidation against BTC on weekly charts."}, "SOL": {"bias": "bullish", "catalyst": "Tokenized stock trading on Solana DEXs reached $27B in 2026, led by strong H2 growth."}, "HYPE": {"bias": "bullish", "catalyst": "Hit all-time high vs BNB; gained 175% in 2026, leading crypto outperformance."}, "XRP": {"bias": "bearish", "catalyst": "500M scheduled escrow unlocked ($374.7M) by Ripple creating persistent supply overhang."}}, "meme_narratives": [{"theme": "Mean-reversion on veteran Solana memecoins", "keywords": ["fartcoin", "popcat", "useless", "pumpfun"], "momentum": "emerging", "origin_handle": "@theunipcs", "url": "https://x.com/theunipcs/status/2138998689255379293"}]}};
+
+    const CATEGORY_META = {
+      All:                { label: "All",             color: "var(--btn)" },
+      Trenches:           { label: "Trenches",        color: "var(--c-trenches)" },
+      "Security & Flows": { label: "Security & Flows",color: "var(--c-security)" },
+      Crypto:             { label: "Crypto",          color: "var(--c-crypto)" },
+      Macro:              { label: "Macro",           color: "var(--c-macro)" },
+      "Tech & AI":        { label: "Tech & AI",       color: "var(--c-tech)" },
+      Politics:           { label: "Politics",        color: "var(--c-politics)" },
+      Memes:              { label: "Memes & Culture", color: "var(--c-memes)" },
+      Sports:             { label: "Sports",          color: "var(--c-sports)" },
+      Markets:            { label: "Markets & Tech",  color: "var(--c-markets)" }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === "function") {
+        try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      }
+    }
+
+    // Open external X links natively outside Telegram's internal webview on Android.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-external]");
+      if (!a) return;
+      const url = a.getAttribute("href");
+      if (!url || !url.startsWith("https://")) return;
+      if (tg && typeof tg.openLink === "function") {
+        e.preventDefault();
+        try {
+          tg.openLink(url);
+        } catch (_) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
+    const STORIES = Array.isArray(DIGEST.stories) ? DIGEST.stories : [];
+    const COUNTS = DIGEST.category_counts || {};
+
+    let activeTab = "All";
+    let sortMode = "engaging";
+    let query = "";
+
+    function storyEngagement(s) {
+      return (s.sources || []).reduce(
+        (sum, x) => sum + (x.likes || 0) + (x.reposts || 0) * 2 + (x.replies || 0),
+        0
+      );
+    }
+
+    function storyPeakLikes(s) {
+      return Math.max(...(s.sources || []).map(x => x.likes || 0), 0);
+    }
+
+    function formatPST(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PST";
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(v);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initHeaderAndBreakdown() {
+      document.getElementById("date-label").textContent = DIGEST.date_label || "";
+      document.getElementById("window-label").textContent = DIGEST.window_label || "";
+      document.getElementById("scanned-count").textContent = DIGEST.scanned_count || 0;
+      document.getElementById("story-total").textContent = STORIES.length;
+      document.getElementById("digest-note").textContent = DIGEST.note || "";
+
+      const clustered = DIGEST.clustered_count || Object.values(COUNTS).reduce((a, b) => a + b, 0);
+      const scanned = DIGEST.scanned_count || clustered;
+      document.getElementById("breakdown-title").textContent = `Feed Breakdown (${clustered} clustered · ${scanned} scanned)`;
+      document.getElementById("breakdown-total").textContent = `${clustered} posts`;
+
+      const bar = document.getElementById("dist-bar");
+      const legend = document.getElementById("dist-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+
+      Object.entries(COUNTS).forEach(([cat, count]) => {
+        if (!CATEGORY_META[cat] || !count) return;
+        const pct = clustered > 0 ? ((count / clustered) * 100).toFixed(1) : "0";
+
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "dist-seg";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = CATEGORY_META[cat].color;
+        seg.title = `${CATEGORY_META[cat].label}: ${count} posts (${pct}%)`;
+        seg.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        bar.appendChild(seg);
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${CATEGORY_META[cat].color}"></span><span>${esc(CATEGORY_META[cat].label)}</span><span class="cnt">${count}</span>`;
+        item.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      const keys = ["All", "Trenches", "Security & Flows", "Crypto", "Macro", "Tech & AI", "Politics", "Memes", "Sports", "Markets"];
+      keys.forEach((k) => {
+        const count = k === "All" ? STORIES.length : STORIES.filter(s => s.category === k).length;
+        if (k !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = activeTab === k ? "tab active" : "tab";
+        btn.innerHTML = `${esc(CATEGORY_META[k].label)}<span class="tab-cnt">${count}</span>`;
+        btn.addEventListener("click", () => {
+          haptic();
+          activeTab = k;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSort() {
+      document.getElementById("sort-engaging").classList.toggle("active", sortMode === "engaging");
+      document.getElementById("sort-newest").classList.toggle("active", sortMode === "newest");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const q = query.trim().toLowerCase();
+
+      const list = STORIES.filter((s) => {
+        if (activeTab !== "All" && s.category !== activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          s.title,
+          s.summary,
+          s.category,
+          s.whyItMatters || "",
+          ...(s.takeaways || []),
+          ...(s.keyMetrics || []),
+          ...(s.tags || []),
+          ...(s.sources || []).map(src => `${src.handle} ${src.snippet} ${src.repostedBy || ""} ${src.cardText || ""} ${src.visualNote || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") {
+          return new Date(b.latestTs) - new Date(a.latestTs);
+        }
+        return storyEngagement(b) - storyEngagement(a);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+      empty.classList.remove("show");
+
+      grid.innerHTML = list.map((s) => {
+        const meta = CATEGORY_META[s.category] || { label: s.category, color: "var(--btn)" };
+        const peakLikes = storyPeakLikes(s);
+        const postLabel = s.postCount === 1 ? "1 post" : `${s.postCount} posts`;
+        const primaryUrl = (s.sources && s.sources[0] && s.sources[0].url) ? s.sources[0].url : "#";
+
+        const sourcesHtml = (s.sources || []).map((src) => {
+          const thumbUrl = Array.isArray(src.images) && src.images[0] && String(src.images[0]).startsWith("https://")
+            ? src.images[0]
+            : "";
+          const visualLabel = src.visualKind ? String(src.visualKind) : "image";
+          return `
+          <div class="src">
+            <div class="src-head">
+              <div class="src-who">
+                <a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(src.handle)}</a>
+                ${src.repostedBy ? `<span class="muted">via ${esc(src.repostedBy)}</span>` : ""}
+                <span class="muted">•</span>
+                <span class="muted num">${esc(formatPST(src.ts))}</span>
+              </div>
+              <div class="src-stats">
+                <span title="Likes">♥ ${fmtNum(src.likes)}</span>
+                <span title="Reposts">↻ ${fmtNum(src.reposts)}</span>
+                <span title="Replies">💬 ${fmtNum(src.replies)}</span>
+              </div>
+            </div>
+            <p class="src-snippet">${esc(src.snippet)}</p>
+            ${src.cardText ? `<p class="src-card">🔗 ${esc(src.cardText)}</p>` : ""}
+            ${src.visualNote ? `
+              <div class="src-visual">
+                <span class="src-visual-label">📷 ${esc(visualLabel)}:</span>${esc(src.visualNote)}
+                ${thumbUrl ? `<a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer"><img class="src-thumb" src="${esc(thumbUrl)}" alt="${esc(visualLabel)}" loading="lazy" /></a>` : ""}
+              </div>
+            ` : (thumbUrl ? `<a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer"><img class="src-thumb" src="${esc(thumbUrl)}" alt="Post image" loading="lazy" /></a>` : "")}
+          </div>
+        `;
+        }).join("");
+
+        const metricsHtml = Array.isArray(s.keyMetrics) && s.keyMetrics.length
+          ? `<div class="metrics">${s.keyMetrics.map(m => `<span class="metric-pill">${esc(m)}</span>`).join("")}</div>`
+          : "";
+
+        const takeawaysHtml = Array.isArray(s.takeaways) && s.takeaways.length
+          ? `<ul class="takeaways">${s.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`
+          : "";
+
+        const whyHtml = s.whyItMatters
+          ? `<div class="why-box" style="border-left-color:${meta.color}"><span class="why-label">Why it matters</span>${esc(s.whyItMatters)}</div>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span class="dot" style="background:${meta.color}"></span>
+                  ${esc(meta.label)}
+                </span>
+                <span class="ts">${esc(formatPST(s.latestTs))}</span>
+              </div>
+              <h2>
+                <a href="${esc(primaryUrl)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+              </h2>
+              ${metricsHtml}
+              <p class="summary">${esc(s.summary)}</p>
+              ${takeawaysHtml}
+              ${whyHtml}
+              <div class="tags">
+                ${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <details>
+                <summary>
+                  <span class="num">${esc(postLabel)} · top ♥ ${fmtNum(peakLikes)}</span>
+                  <span class="toggle-label when-closed">Show sources ▾</span>
+                  <span class="toggle-label when-open">Hide sources ▴</span>
+                </summary>
+                <div class="sources">${sourcesHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      renderSort();
+      renderCards();
+    }
+
+    document.getElementById("sort-engaging").addEventListener("click", () => {
+      haptic();
+      sortMode = "engaging";
+      render();
+    });
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      haptic();
+      sortMode = "newest";
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    initHeaderAndBreakdown();
+    render();
+  </script>
+</body>
+</html>
