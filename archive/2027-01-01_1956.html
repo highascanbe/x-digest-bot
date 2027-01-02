@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>X Following Digest — Jan 1, 2027</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #f6f7f9);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --surface: rgba(127, 134, 150, 0.09);
+      --text: var(--tg-theme-text-color, #111827);
+      --muted: var(--tg-theme-hint-color, #5b6472);
+      --link: var(--tg-theme-link-color, #0b6bcb);
+      --btn: var(--tg-theme-button-color, #1d4ed8);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(127, 134, 150, 0.24);
+      --border-strong: rgba(127, 134, 150, 0.42);
+      --c-trenches: #ec4899;
+      --c-security: #f97316;
+      --c-crypto: #f59e0b;
+      --c-macro: #3b82f6;
+      --c-tech: #06b6d4;
+      --c-politics: #ef4444;
+      --c-memes: #a855f7;
+      --c-sports: #10b981;
+      --c-markets: #3b82f6;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--tg-theme-bg-color, #0f1115);
+        --card: var(--tg-theme-secondary-bg-color, #181c24);
+        --surface: rgba(255, 255, 255, 0.06);
+        --text: var(--tg-theme-text-color, #eef1f5);
+        --muted: var(--tg-theme-hint-color, #9aa4b2);
+        --link: var(--tg-theme-link-color, #60a5fa);
+        --btn: var(--tg-theme-button-color, #3b82f6);
+        --btn-text: var(--tg-theme-button-text-color, #ffffff);
+        --border: rgba(255, 255, 255, 0.11);
+        --border-strong: rgba(255, 255, 255, 0.22);
+        --shadow: none;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a { color: var(--link); text-decoration: none; }
+    a:hover, a:active { text-decoration: underline; }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .wrap { padding: 22px 20px 36px; gap: 16px; }
+      .header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .eyebrow strong { color: var(--text); font-weight: 600; }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 600px;
+    }
+
+    .subtitle strong { color: var(--text); font-weight: 600; }
+
+    .sort-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sort-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sort-btn.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    /* Breakdown card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .panel-head strong { font-weight: 600; }
+    .panel-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .dist-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .dist-seg {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .dist-seg:hover { opacity: 0.82; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .legend-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .legend-item:hover { color: var(--text); }
+    .legend-item .cnt { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab .tab-cnt {
+      margin-left: 4px;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab.active {
+      background: var(--btn);
+      color: var(--btn-text);
+      border-color: var(--btn);
+    }
+
+    .search-box {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .search-box { width: 250px; }
+    }
+
+    .search-box input {
+      width: 100%;
+      appearance: none;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input::placeholder { color: var(--muted); }
+    .search-box input:focus { border-color: var(--btn); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ts {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.32;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a { color: var(--text); }
+    .card h2 a:hover, .card h2 a:active { color: var(--link); }
+
+    .summary {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+      opacity: 0.88;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .metric-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .takeaways {
+      margin: 2px 0 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.75px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+
+    .why-box {
+      margin-top: 2px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface);
+      border-left: 3px solid var(--btn);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .why-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-foot {
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+
+    details > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details > summary::-webkit-details-marker { display: none; }
+    .toggle-label { color: var(--link); font-weight: 600; }
+    details[open] .when-closed { display: none; }
+    details:not([open]) .when-open { display: none; }
+
+    .sources { margin-top: 4px; }
+
+    .src {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .src-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      font-size: 12px;
+    }
+
+    .src-who {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .src-who a { font-weight: 600; }
+    .src-who .muted { color: var(--muted); }
+
+    .src-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .src-snippet {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--muted);
+    }
+
+    .src-card {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+
+    .src-visual {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .src-visual-label {
+      font-weight: 650;
+      color: var(--muted);
+      margin-right: 4px;
+      text-transform: capitalize;
+    }
+
+    .src-thumb {
+      display: block;
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 8px;
+      margin-top: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty.show { display: block; }
+    .empty strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .empty span { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      footer { flex-direction: row; justify-content: space-between; }
+    }
+
+    .num { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div>
+        <div class="eyebrow">
+          <strong>Following Feed Digest</strong>
+          <span>•</span>
+          <span id="date-label"></span>
+          <span>•</span>
+          <span class="num" id="window-label"></span>
+        </div>
+        <h1>X Timeline Summary</h1>
+        <p class="subtitle">
+          <span id="scanned-count" class="num"></span> unique posts clustered into
+          <strong id="story-total" class="num"></strong> stories.
+          <span id="digest-note"></span>
+        </p>
+      </div>
+      <div class="sort-group">
+        <button id="sort-engaging" type="button" class="sort-btn active">Top Engaged</button>
+        <button id="sort-newest" type="button" class="sort-btn">Newest</button>
+      </div>
+    </header>
+
+    <section class="panel" aria-label="Feed breakdown">
+      <div class="panel-head">
+        <strong id="breakdown-title">Feed Breakdown</strong>
+        <span id="breakdown-total"></span>
+      </div>
+      <div id="dist-bar" class="dist-bar"></div>
+      <div id="dist-legend" class="legend"></div>
+    </section>
+
+    <div class="controls">
+      <nav id="tabs" class="tabs" aria-label="Categories"></nav>
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search stories, @handles, tickers..." autocomplete="off" />
+      </div>
+    </div>
+
+    <main id="cards-grid" class="grid"></main>
+
+    <div id="empty-state" class="empty">
+      <strong>No matching stories</strong>
+      <span>Try clearing your search or switching category tabs.</span>
+    </div>
+
+    <footer>
+      <span>Promoted ads and old non-repost tweets were skipped. Charts, screenshots &amp; memes decoded via Gemini Vision.</span>
+      <span>Tap any headline or @handle to open the post directly on X.</span>
+    </footer>
+  </div>
+
+  <script>
+    const DIGEST = {"date_label": "Jan 1, 2027", "window_label": "2:48 PM – 7:56 PM PST", "scanned_count": 152, "clustered_count": 136, "note": "Auto-collected 150 posts (152 scanned, 14 images analyzed with Gemini Vision; stop=max_posts).", "category_counts": {"Trenches": 0, "Security & Flows": 4, "Crypto": 1, "Macro": 0, "Tech & AI": 10, "Politics": 120, "Memes": 1, "Sports": 0}, "stories": [{"id": "us-israel-massive-strikes-iran-retaliation", "category": "Politics", "title": "US and Israel Launch Massive Strikes Across Iran Prompting Escalation", "summary": "The United States and Israel initiated unprecedented joint strikes across Iran, deploying B-1 bombers and dropping a 21,600-pound GBU-43 Massive Ordnance Air Blast (MOAB) bomb on an Islamic Revolutionary Guard Corps (IRGC) island. Striking targets including the Fordow nuclear facility and command centers, Axios reported senior officials indicating Iran's Supreme Leader Mojtaba Khamenei and former nuclear negotiator Saeed Jalili may have been killed. In response, Iran's IRGC launched at least ten waves of ballistic missiles targeting Israeli bases (Palmachim, Haifa) and regional facilities hosting U.S. troops across Saudi Arabia, Qatar, and Kuwait. Gulf defense forces across Jordan, Bahrain, Qatar, and Saudi Arabia intercepted incoming salvos, while widespread shelter-in-place orders were issued for American diplomatic personnel throughout the Middle East.", "tags": ["Geopolitics", "Iran", "US Military", "Middle East"], "latestTs": "2027-01-02T03:56:12Z", "postCount": 108, "sources": [{"handle": "@FirstSquawk", "ts": "2027-01-02T03:56:12.000Z", "likes": 12, "reposts": 3, "replies": 3, "snippet": "THREE PEOPLE KILLED IN ATTACKS ON IRAN'S CITY OF TABRIZ, IRNA REPORTS", "url": "https://x.com/FirstSquawk/status/2139209114459033987"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:51:29.000Z", "likes": 17, "reposts": 2, "replies": 3, "snippet": "QATAR AIRWAYS SAYS IT IS CLOSELY WATCHING THE SITUATION IN THE REGION AND STAYING IN CLOSE COORDINATION WITH RELEVANT AUTHORITIES", "url": "https://x.com/FirstSquawk/status/2139207929614266478"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:50:05.000Z", "likes": 8, "reposts": 0, "replies": 3, "snippet": "JORDAN'S ARMED FORCES SAY THEY INTERCEPTED SEVEN BALLISTIC MISSILES LAUNCHED FROM IRAN", "url": "https://x.com/FirstSquawk/status/2139207577653424613"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:49:27.000Z", "likes": 14, "reposts": 2, "replies": 6, "snippet": "JORDAN'S ARMED FORCES: INTERCEPTED SEVEN BALLISTIC MISSILES LAUNCHED FROM IRAN - JORDANIAN STATE NEWS AGENCY", "url": "https://x.com/financialjuice/status/2139207418839961861"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:49:07.000Z", "likes": 12, "reposts": 4, "replies": 3, "snippet": "IRAN'S PARLIAMENT SPEAKER QALIBAF: We will inflict devastating blows on the criminal enemies and their allies in the region and beyond, and we will avenge the innocent blood of our brothers; The Iranian nation stands united and resolute and will bury its enemies. Sit back and", "url": "https://x.com/FirstSquawk/status/2139207335138808260"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:47:47.000Z", "likes": 9, "reposts": 0, "replies": 3, "snippet": "QALIBAF SAYS ON X THAT THE IRANIAN NATION STANDS UNITED AND STEADFAST AND WILL BURY ITS ENEMIES", "url": "https://x.com/FirstSquawk/status/2139206997153300631"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:47:33.000Z", "likes": 18, "reposts": 4, "replies": 5, "snippet": "IRAN'S PARLIAMENT SPEAKER QALIBAF: We will inflict devastating blows on the criminal enemies and their allies in the region and beyond, and we will avenge the innocent blood of our brothers; The Iranian nation stands united and resolute and will bury its enemies. Sit back and", "url": "https://x.com/FirstSquawk/status/2139206941150773291"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:46:51.000Z", "likes": 16, "reposts": 2, "replies": 3, "snippet": "IRAN'S QALIBAF SAYS ON X THAT IRAN WILL AVENGE THE BLOOD OF ITS BROTHERS", "url": "https://x.com/FirstSquawk/status/2139206761882202506"}, {"handle": "@KobeissiLetter", "ts": "2027-01-02T03:46:34.000Z", "likes": 388, "reposts": 55, "replies": 44, "snippet": "BREAKING: Iran's Speaker of the Parliament Ghalibaf posts on X hours after reports stated that the US and Israel targeted him in tonight's airstrikes.", "url": "https://x.com/KobeissiLetter/status/2139206690901733789", "images": ["https://pbs.twimg.com/media/Ha_84mJWsAASFXN?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "A translated X post from Iranian Parliament Speaker MB Ghalibaf (@mb_ghalibaf) warning of devastating blows to enemies, avenging fallen brothers, and defending the homeland to the last breath."}, {"handle": "@Polymarket", "ts": "2027-01-02T03:46:18.000Z", "likes": 304, "reposts": 33, "replies": 23, "snippet": "JUST IN: Trump reveals he chose strikes over waiting for sanctions to work on Iran — \"I'm more of a kinetic person.\"", "url": "https://x.com/Polymarket/status/2139206623482523878"}, {"handle": "@ashtoshii", "ts": "2027-01-02T03:46:12.000Z", "likes": 0, "reposts": 0, "replies": 0, "snippet": ". [Quoted: Israel tells US Iran's Khamenei was in a building it \"flattened\" — Axios]", "url": "https://x.com/ashtoshii/status/2139206597490442541", "images": ["https://pbs.twimg.com/media/Ha_z0RAWcAA7lDj?format=jpg&name=medium"], "visualKind": "photo", "visualNote": "Workers installing a massive photographic banner of Ayatollah Ali Khamenei on the side of an urban building structure in Iran."}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:45:59.000Z", "likes": 12, "reposts": 2, "replies": 6, "snippet": "QALIBAF SAYS ON X THERE WILL BE NO LIMITS TO IRAN'S STRIKES AGAINST ITS ENEMIES AND THEIR ALLIES", "url": "https://x.com/FirstSquawk/status/2139206544642416780"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:45:09.000Z", "likes": 22, "reposts": 4, "replies": 6, "snippet": "IRAN'S PARLIAMENT SPEAKER QALIBAF VOWS DEVASTATING BLOWS ON 'CRIMINAL ENEMIES' AND THEIR ALLIES IN REGION AND BEYOND", "url": "https://x.com/FirstSquawk/status/2139206333232787612"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:44:34.000Z", "likes": 25, "reposts": 1, "replies": 8, "snippet": "IRAN'S PARLIAMENT SPEAKER QALIBAF ON X: WE WILL INFLICT DEVASTATING BLOWS ON THE 'CRIMINAL ENEMIES' AND THEIR ALLIES IN THE REGION AND BEYOND", "url": "https://x.com/financialjuice/status/2139206188793204881"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:41:59.000Z", "likes": 8, "reposts": 0, "replies": 4, "snippet": "BAHRAIN SAYS IT INTERCEPTED IRANIAN AIR ATTACKS", "url": "https://x.com/FirstSquawk/status/2139205539154505749"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:41:31.000Z", "likes": 11, "reposts": 2, "replies": 6, "snippet": "BAHRAIN: INTERCEPTED IRANIAN AIR ATTACKS", "url": "https://x.com/financialjuice/status/2139205422296772614"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:39:45.000Z", "likes": 21, "reposts": 2, "replies": 3, "snippet": "IRAN'S REVOLUTIONARY GUARDS CLAIM ATTACKS ON ISRAEL'S DEFENCE MINISTRY, UAE'S AL MINHAD BASE AND QATAR'S AL-UDEID BASE", "url": "https://x.com/FirstSquawk/status/2139204978061496456"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:38:37.000Z", "likes": 41, "reposts": 10, "replies": 4, "snippet": "DUBAI AIRPORTS SAYS UAE TEMPORARILY AND PARTIALLY CLOSES ITS AIRSPACE", "url": "https://x.com/FirstSquawk/status/2139204689921200573"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:38:29.000Z", "likes": 13, "reposts": 3, "replies": 3, "snippet": "QATAR SAYS NO DAMAGE WAS CAUSED BY THE ATTACKS", "url": "https://x.com/FirstSquawk/status/2139204658682036638"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:33:40.000Z", "likes": 25, "reposts": 4, "replies": 3, "snippet": "IRANIAN STATE TV REPORTS AN EXPLOSION WAS HEARD IN AHVAZ", "url": "https://x.com/FirstSquawk/status/2139203445496447159"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:32:13.000Z", "likes": 17, "reposts": 2, "replies": 6, "snippet": "IRAN'S STATE TV: EXPLOSION HEARD IN AHVAZ", "url": "https://x.com/financialjuice/status/2139203081694802030"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:32:13.000Z", "likes": 14, "reposts": 3, "replies": 4, "snippet": "SOME FLIGHTS AT DUBAI AIRPORT AND MAKTOUM AIRPORT DELAYED OR CANCELED AFTER TEMPORARY PARTIAL CLOSURE OF UAE AIRSPACE", "url": "https://x.com/FirstSquawk/status/2139203078725439988"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:31:45.000Z", "likes": 26, "reposts": 4, "replies": 6, "snippet": "DUBAI AIRPORT: SOME FLIGHTS AT THE AIRPORT AND MAKTOUM AIRPORT ARE DELAYED OR CANCELED FOLLOWING TEMPORARY PARTIAL CLOSURE OF UAE AIRSPACE", "url": "https://x.com/financialjuice/status/2139202963033739751"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:26:06.000Z", "likes": 18, "reposts": 0, "replies": 3, "snippet": "IRAN'S MEHR NEWS AGENCY REPORTS AIR DEFENCES WERE BRIEFLY REACTIVATED IN TEHRAN", "url": "https://x.com/FirstSquawk/status/2139201540309274947"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:25:29.000Z", "likes": 63, "reposts": 9, "replies": 3, "snippet": "EXPLOSION HEARD IN TEHRAN, IRAN'S MEHR NEWS AGENCY REPORTS", "url": "https://x.com/FirstSquawk/status/2139201387493982447"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:24:45.000Z", "likes": 12, "reposts": 1, "replies": 3, "snippet": "US EMBASSY IN OMAN ORDERS ALL PERSONNEL TO SHELTER IN PLACE AMID ESCALATING HOSTILITIES", "url": "https://x.com/FirstSquawk/status/2139201200478363752"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:23:15.000Z", "likes": 10, "reposts": 4, "replies": 6, "snippet": "IRAN'S MEHR NEWS AGENCY: AIR DEFENCES BRIEFLY REACTIVATED IN TEHRAN", "url": "https://x.com/financialjuice/status/2139200823515054309"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:22:53.000Z", "likes": 21, "reposts": 2, "replies": 6, "snippet": "EXPLOSION HEARD IN TEHRAN - MEHR NEWS AGENCY", "url": "https://x.com/financialjuice/status/2139200730216972298"}, {"handle": "@DeItaone", "ts": "2027-01-02T03:21:44.000Z", "likes": 207, "reposts": 21, "replies": 11, "snippet": "IRAN SAYS FORDOW NUCLEAR FACILITY TARGETED IN US-ISRAELI STRIKE Iran’s Atomic Energy Organization said the Fordow nuclear facility was targeted by US-Israeli strikes on Saturday, according to Iranian state television. The agency stated that there was no risk of radioactive", "url": "https://x.com/DeItaone/status/2139200441816678770"}, {"handle": "@Polymarket", "ts": "2027-01-02T03:21:43.000Z", "likes": 1186, "reposts": 107, "replies": 41, "snippet": "BREAKING: Trump declares new Iran operation is \"double Epic Fury in terms of firepower.\"", "url": "https://x.com/Polymarket/status/2139200438914466006"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:21:31.000Z", "likes": 14, "reposts": 2, "replies": 3, "snippet": "SAUDI FOREIGN MINISTRY SAYS ATTACKS ON THE KINGDOM CAME DESPITE ITS RECENT EFFORTS TO AVOID A RETURN TO ESCALATION", "url": "https://x.com/FirstSquawk/status/2139200386150109481"}, {"handle": "@KobeissiLetter", "ts": "2027-01-02T03:21:19.000Z", "likes": 2079, "reposts": 183, "replies": 64, "snippet": "BREAKING: Senior US officials say Israel has told the US that it believes Iran's Supreme Leader Mojtaba Khamenei was killed in tonight's airstrikes, per Axios. Israeli officials say they have \"strong indications\" that Khamenei was in the compound that was bombed.", "url": "https://x.com/KobeissiLetter/status/2139200335382286549"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:20:53.000Z", "likes": 22, "reposts": 3, "replies": 4, "snippet": "SAUDI FOREIGN MINISTRY CONDEMNS IRANIAN ATTACKS ON AL-KHARJ IN THE KINGDOM", "url": "https://x.com/FirstSquawk/status/2139200228918251986"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:19:01.000Z", "likes": 32, "reposts": 3, "replies": 3, "snippet": "IRAN SAYS FORDOW NUCLEAR SITE WAS ATTACKED BUT THERE IS NO RADIATION THREAT", "url": "https://x.com/FirstSquawk/status/2139199760351564264"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:17:08.000Z", "likes": 30, "reposts": 8, "replies": 5, "snippet": "US EMBASSY IN ISRAEL ORDERS ALL GOVERNMENT EMPLOYEES AND FAMILY MEMBERS TO SHELTER IN PLACE", "url": "https://x.com/FirstSquawk/status/2139199286265151837"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:14:14.000Z", "likes": 41, "reposts": 6, "replies": 7, "snippet": "IRAN'S REVOLUTIONARY GUARDS CLAIM THEY STRUCK A U.S. POSITION AT SAUDI ARABIA'S KING KHALID BASE", "url": "https://x.com/FirstSquawk/status/2139198554497569239"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:13:36.000Z", "likes": 19, "reposts": 2, "replies": 5, "snippet": "IRAN'S REVOLUTIONARY GUARDS CLAIM ATTACKS ON ISRAEL'S PALMACHIM AND HAIFA BASES, AND KUWAIT'S ALI AL SALEM BASE", "url": "https://x.com/FirstSquawk/status/2139198396036694414"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:13:23.000Z", "likes": 34, "reposts": 3, "replies": 6, "snippet": "IRAN'S REVOLUTIONARY GUARDS: ATTACKED US POSITION IN SAUDI ARABIA'S KING KHALED BASE", "url": "https://x.com/financialjuice/status/2139198339862208594"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:13:02.000Z", "likes": 31, "reposts": 5, "replies": 6, "snippet": "IRAN'S REVOLUTIONARY GUARDS: ATTACKED ISRAEL'S PALMACHIM AND HAIFA BASES AND KUWAIT'S ALI AL SALEM BASE", "url": "https://x.com/financialjuice/status/2139198254864617864"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:11:53.000Z", "likes": 21, "reposts": 6, "replies": 4, "snippet": "US EMBASSY IN SAUDI ARABIA ORDERS ALL EMBASSY AND CONSULATE STAFF TO SHELTER IN PLACE AMID ESCALATING HOSTILITIES", "url": "https://x.com/FirstSquawk/status/2139197964476457398"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:11:08.000Z", "likes": 19, "reposts": 1, "replies": 6, "snippet": "US EMBASSY IN SAUDI ARABIA: ALL US EMBASSY AND CONSULATE PERSONNEL HAVE BEEN DIRECTED TO SHELTER IN PLACE DUE TO ESCALATING HOSTILITIES", "url": "https://x.com/financialjuice/status/2139197773912141901"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:11:03.000Z", "likes": 30, "reposts": 2, "replies": 4, "snippet": "KUWAIT SAYS IT IS DEALING WITH IRANIAN MISSILE ATTACKS", "url": "https://x.com/FirstSquawk/status/2139197754505359419"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:10:25.000Z", "likes": 14, "reposts": 3, "replies": 4, "snippet": "IRAN'S ATOMIC ENERGY ORGANIZATION SAYS THERE IS NO RISK OF RADIATION CONTAMINATION FOLLOWING ATTACK", "url": "https://x.com/FirstSquawk/status/2139197595612549424"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:09:33.000Z", "likes": 31, "reposts": 9, "replies": 6, "snippet": "IRAN ATOMIC ENERGY ORGANIZATION: NO RISK OF RADIATION CONTAMINATION AFTER ATTACK - IRAN'S STATE TV", "url": "https://x.com/financialjuice/status/2139197377449709579"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:08:51.000Z", "likes": 38, "reposts": 11, "replies": 5, "snippet": "IRAN'S ATOMIC ENERGY AGENCY SAYS US AND ISRAEL ATTACKED FORDOW NUCLEAR FACILITY, STATE TV REPORTS", "url": "https://x.com/FirstSquawk/status/2139197199091458060"}, {"handle": "@Polymarket", "ts": "2027-01-02T03:08:21.000Z", "likes": 792, "reposts": 78, "replies": 21, "snippet": "BREAKING: Israel reportedly has \"strong indications\" Iran's Supreme Leader Khamenei was in the compound it struck. — Axios", "url": "https://x.com/Polymarket/status/2139197074788802588"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:08:11.000Z", "likes": 72, "reposts": 11, "replies": 8, "snippet": "IRAN ATOMIC ENERGY ORGANIZATION: FORDOW NUCLEAR FACILITY ATTACKED BY US AND ISRAEL - IRAN'S STATE TV", "url": "https://x.com/financialjuice/status/2139197031683919945"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:07:37.000Z", "likes": 12, "reposts": 4, "replies": 4, "snippet": "US EMBASSY IN KUWAIT ORDERS ALL PERSONNEL TO SHELTER IN PLACE AS HOSTILITIES ESCALATE", "url": "https://x.com/FirstSquawk/status/2139196890768171041"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:06:55.000Z", "likes": 39, "reposts": 6, "replies": 4, "snippet": "ISRAELI MILITARY SAYS IT HAS IDENTIFIED MISSILES FIRED FROM IRAN FOR THE TENTH TIME", "url": "https://x.com/FirstSquawk/status/2139196715001696638"}, {"handle": "@DeItaone", "ts": "2027-01-02T03:06:30.000Z", "likes": 139, "reposts": 15, "replies": 19, "snippet": "IRANIAN FOREIGN MINISTER TO IRAN'S STATE TV: WE WILL DEFEND OURSELVES RESOLUTELY", "url": "https://x.com/DeItaone/status/2139196608281456848"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:06:15.000Z", "likes": 30, "reposts": 5, "replies": 5, "snippet": "ISRAELI MILITARY SAYS IT IS CURRENTLY CARRYING OUT ADDITIONAL WAVES OF STRIKES IN IRAN", "url": "https://x.com/FirstSquawk/status/2139196544415150126"}, {"handle": "@DeItaone", "ts": "2027-01-02T03:06:08.000Z", "likes": 195, "reposts": 19, "replies": 11, "snippet": "ISRAELI MILITARY SAYS IT IDENTIFIED MISSILES LAUNCHED FROM IRAN FOR THE TENTH TIME", "url": "https://x.com/DeItaone/status/2139196518045208867"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:06:00.000Z", "likes": 15, "reposts": 3, "replies": 6, "snippet": "US EMBASSY IN KUWAIT: ALL US EMBASSY PERSONNEL HAVE BEEN DIRECTED TO SHELTER IN PLACE DUE TO ESCALATING HOSTILITIES", "url": "https://x.com/financialjuice/status/2139196484021027125"}, {"handle": "@unusual_whales", "ts": "2027-01-02T03:05:32.000Z", "likes": 2350, "reposts": 162, "replies": 79, "snippet": "JUST IN: The US dropped the \"Mother of All Bombs\" on Iran, CENTCOM confirms. The 21,600-pound GBU-43 MOAB, the largest non-nuclear bomb in the US arsenal, hit an island used by the IRGC. It's the first time it's been used since 2017, against ISIS-K in Afghanistan.", "url": "https://x.com/unusual_whales/status/2139196366249406965"}, {"handle": "@financialjuice", "ts": "2027-01-02T03:05:32.000Z", "likes": 21, "reposts": 2, "replies": 7, "snippet": "ISRAELI MILITARY: CURRENTLY CONTINUING ADDITIONAL WAVES OF STRIKES IN IRAN", "url": "https://x.com/financialjuice/status/2139196365460668753"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T03:05:08.000Z", "likes": 32, "reposts": 5, "replies": 4, "snippet": "IRAN'S FOREIGN MINISTER TELLS STATE TV THE COUNTRY WILL DEFEND ITSELF RESOLUTELY", "url": "https://x.com/FirstSquawk/status/2139196264013312093"}, {"handle": "@_ms_izzy", "ts": "2027-01-02T03:01:22.000Z", "likes": 10, "reposts": 0, "replies": 1, "snippet": "Allah ye7me libnan ya rab", "url": "https://x.com/_ms_izzy/status/2139195316826251356"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:59:49.000Z", "likes": 29, "reposts": 1, "replies": 4, "snippet": "Witness reports suggest more loud explosions in Tehran and southern city of Ahvaz.", "url": "https://x.com/FirstSquawk/status/2139194926688862500"}, {"handle": "@DEGEN_WIRE", "ts": "2027-01-02T02:59:29.000Z", "likes": 14, "reposts": 1, "replies": 0, "snippet": "A SENIOR US OFFICIAL TELLS AXIOS ISRAEL THINKS IRAN'S SUPREME LEADER MOJTABA KHAMENEI WAS KILLED IN ITS STRIKE BUT HAS NOT CONFIRMED IT THE OFFICIAL SAID \"IF HE WAS IN THAT BUILDING, HE'S DEAD\"", "url": "https://x.com/DEGEN_WIRE/status/2139194843616379193", "repostedBy": "DEGEN NEWS"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:59:27.000Z", "likes": 13, "reposts": 1, "replies": 3, "snippet": "T rump to The New York Times: We detected limited activity at the Jabal al-Fas site in Iran", "url": "https://x.com/FirstSquawk/status/2139194835366269142"}, {"handle": "@Polymarket", "ts": "2027-01-02T02:59:21.000Z", "likes": 2876, "reposts": 457, "replies": 82, "snippet": "BREAKING: U.S. State Department issues worldwide caution alert, urging Americans to \"exercise heightened vigilance.\"", "url": "https://x.com/Polymarket/status/2139194810422395099"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:59:02.000Z", "likes": 25, "reposts": 3, "replies": 5, "snippet": "US EMBASSY IN QATAR ORDERS SHELTER-IN-PLACE FOR ALL PERSONNEL", "url": "https://x.com/FirstSquawk/status/2139194728520540626"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:58:27.000Z", "likes": 17, "reposts": 3, "replies": 3, "snippet": "QATAR TELLS PUBLIC SECURITY THREAT HAS BEEN ELIMINATED", "url": "https://x.com/FirstSquawk/status/2139194581157868005"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:57:55.000Z", "likes": 30, "reposts": 3, "replies": 7, "snippet": "IRANIAN FOREIGN MINISTER TO IRAN'S STATE TV: THIS WAR PROVES THAT THE US IS A ROGUE STATE AND A DANGER TO WORLD PEACE", "url": "https://x.com/FirstSquawk/status/2139194449012105549"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:57:45.000Z", "likes": 15, "reposts": 1, "replies": 4, "snippet": "IRAN'S FOREIGN MINISTER TELLS STATE TV THE WAR SHOWS US IS A ROGUE STATE AND DANGER TO WORLD PEACE", "url": "https://x.com/FirstSquawk/status/2139194407568252996"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:57:31.000Z", "likes": 20, "reposts": 3, "replies": 3, "snippet": "The U.S. State Department advised Americans worldwide to exercise increased caution. — WBC24", "url": "https://x.com/FirstSquawk/status/2139194349699408317"}, {"handle": "@DeItaone", "ts": "2027-01-02T02:57:29.000Z", "likes": 321, "reposts": 37, "replies": 36, "snippet": "IRANIAN FOREIGN MINISTER TO IRAN'S STATE TV: THIS WAR PROVES THAT THE US IS A ROGUE STATE AND A DANGER TO WORLD PEACE", "url": "https://x.com/DeItaone/status/2139194340882727327"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:57:12.000Z", "likes": 55, "reposts": 15, "replies": 3, "snippet": "US EMBASSY IN BAHRAIN ORDERS ALL PERSONNEL TO SHELTER IN PLACE", "url": "https://x.com/FirstSquawk/status/2139194266874462286"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:56:38.000Z", "likes": 10, "reposts": 3, "replies": 3, "snippet": "QATAR'S DEFENCE MINISTRY SAYS IT IS CURRENTLY INTERCEPTING HOSTILE AIR ATTACKS", "url": "https://x.com/FirstSquawk/status/2139194123693494504"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:55:58.000Z", "likes": 50, "reposts": 3, "replies": 4, "snippet": "ISRAELI MILITARY SAYS IT HAS DETECTED MISSILES FIRED FROM IRAN FOR A NINTH TIME", "url": "https://x.com/FirstSquawk/status/2139193959507460337"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:54:01.000Z", "likes": 19, "reposts": 5, "replies": 7, "snippet": "US EMBASSY IN BAHRAIN: IMPLEMENTING SHELTER-IN-PLACE REQUIREMENT FOR ALL PERSONNEL", "url": "https://x.com/financialjuice/status/2139193468794589216"}, {"handle": "@Polymarket", "ts": "2027-01-02T02:52:00.000Z", "likes": 1764, "reposts": 126, "replies": 67, "snippet": "BREAKING: Trump declares he's \"not really looking for negotiations\" with Iran.", "url": "https://x.com/Polymarket/status/2139192958511628708"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:49:50.000Z", "likes": 20, "reposts": 5, "replies": 7, "snippet": "QATAR DEFENCE MINISTRY: CURRENTLY INTERCEPTING HOSTILE AIR ATTACKS", "url": "https://x.com/financialjuice/status/2139192415227351378"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:43:31.000Z", "likes": 31, "reposts": 5, "replies": 3, "snippet": "QATAR WARNS PUBLIC OF A SECURITY THREAT", "url": "https://x.com/FirstSquawk/status/2139190822663066049"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:42:45.000Z", "likes": 25, "reposts": 6, "replies": 7, "snippet": "QATAR ISSUES WARNING TO PUBLIC OF SECURITY THREAT", "url": "https://x.com/financialjuice/status/2139190630689456212"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:40:11.000Z", "likes": 8, "reposts": 0, "replies": 3, "snippet": "SAUDI CIVIL DEFENSE SAYS DANGER HAS PASSED IN KHARJ GOVERNORATE", "url": "https://x.com/FirstSquawk/status/2139189984859168927"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:39:06.000Z", "likes": 53, "reposts": 4, "replies": 7, "snippet": "EMIRATES: TEMPORARILY SUSPENDED CHECK-IN FOR FLIGHTS DEPARTING FROM DUBAI", "url": "https://x.com/financialjuice/status/2139189712325612005"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:38:50.000Z", "likes": 5, "reposts": 1, "replies": 3, "snippet": "SAUDI CIVIL DEFENSE SAYS DANGER HAS PASSED IN AL SULAYYIL GOVERNORATE", "url": "https://x.com/FirstSquawk/status/2139189647570042965"}, {"handle": "@Polymarket", "ts": "2027-01-02T02:37:59.000Z", "likes": 605, "reposts": 39, "replies": 19, "snippet": "BREAKING: Israel warns Iranians near nuclear & military sites \"your presence near these facilities and weapons endangers your lives.\"", "url": "https://x.com/Polymarket/status/2139189430783209834"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:36:54.000Z", "likes": 89, "reposts": 7, "replies": 6, "snippet": "US MILITARY SAYS AMERICAN FORCES DROPPED GBU-43 BOMB ON IRANIAN ISLAND USED BY IRGC IN OPERATION'S FIRST HOUR", "url": "https://x.com/FirstSquawk/status/2139189157851509016"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:35:50.000Z", "likes": 17, "reposts": 5, "replies": 4, "snippet": "SAUDI CIVIL DEFENCE ISSUES ALERT OVER POTENTIAL DANGER IN AL KHARJ GOVERNORATE", "url": "https://x.com/FirstSquawk/status/2139188893149012475"}, {"handle": "@FirstSquawk", "ts": "2027-01-02T02:35:05.000Z", "likes": 15, "reposts": 0, "replies": 3, "snippet": "SAUDI CIVIL DEFENSE ISSUES ALERT OVER POTENTIAL DANGER IN AS SULAYYIL GOVERNORATE, RIYADH PROVINCE", "url": "https://x.com/FirstSquawk/status/2139188700554887600"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:29:16.000Z", "likes": 44, "reposts": 6, "replies": 8, "snippet": "US MILITARY: DURING INITIAL HOUR OF OPERATION, US FORCES DROPPED A GBU-43 MASSIVE ORDNANCE AIR BLAST MUNITION ON AN IRANIAN ISLAND USED BY IRGC", "url": "https://x.com/financialjuice/status/2139187240274104638"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:26:59.000Z", "likes": 19, "reposts": 3, "replies": 6, "snippet": "FOUR KILLED IN US-ISRAELI ATTACKS IN SOUTHERN IRAN'S BANDAR ABBAS - MEHR NEWS AGENCY", "url": "https://x.com/financialjuice/status/2139186664610177314"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:21:39.000Z", "likes": 21, "reposts": 8, "replies": 7, "snippet": "US EMBASSY IN BAGHDAD: AMERICANS IN IRAQ SHOULD CONSIDER SHELTERING IN PLACE", "url": "https://x.com/financialjuice/status/2139185320931320287"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:17:46.000Z", "likes": 60, "reposts": 9, "replies": 12, "snippet": "ISRAELI MILITARY ISSUES EVACUATION WARNING FOR RESIDENTS NEAR INDUSTRIAL MILITARY PLANTS AND NUCLEAR FACILITIES ACROSS IRAN", "url": "https://x.com/financialjuice/status/2139184342748496219"}, {"handle": "@Polymarket", "ts": "2027-01-02T02:17:08.000Z", "likes": 614, "reposts": 90, "replies": 9, "snippet": "BREAKING: U.S. embassy staff in Jordan ordered to shelter in place immediately.", "url": "https://x.com/Polymarket/status/2139184186674307445"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:14:48.000Z", "likes": 21, "reposts": 3, "replies": 7, "snippet": "US EMBASSY IN JERUSALEM DIRECTS ALL US GOVERNMENT EMPLOYEES AND THEIR FAMILY MEMBERS TO SHELTER IN PLACE - POST ON X", "url": "https://x.com/financialjuice/status/2139183596460028363"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:14:11.000Z", "likes": 15, "reposts": 4, "replies": 6, "snippet": "US EMBASSY IN JERUSALEM: JERUSALEM AND TEL AVIV CONSULAR SECTIONS TO CLOSE ON MONDAY JANUARY 4", "url": "https://x.com/financialjuice/status/2139183443028152702"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:13:04.000Z", "likes": 18, "reposts": 1, "replies": 6, "snippet": "REPORTS OF AN EXPLOSION HEARD IN ZANJAN - IRAN'S SEPAH NEWS", "url": "https://x.com/financialjuice/status/2139183163607752926"}, {"handle": "@DeItaone", "ts": "2027-01-02T02:12:35.000Z", "likes": 241, "reposts": 21, "replies": 17, "snippet": "ISRAELI MILITARY SAYS IT IDENTIFIED MISSILES LAUNCHED FROM IRAN FOR THE EIGHTH TIME", "url": "https://x.com/DeItaone/status/2139183041398587411"}, {"handle": "@Polymarket", "ts": "2027-01-02T02:10:11.000Z", "likes": 3913, "reposts": 259, "replies": 87, "snippet": "BREAKING: Trump declares it's \"easier to beat them than to make a deal\" with Iran.", "url": "https://x.com/Polymarket/status/2139182435698929818"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:09:47.000Z", "likes": 29, "reposts": 4, "replies": 7, "snippet": "ARAB SOURCES REPORT THAT THE SOUND OF THE EXPLOSION WAS HEARD AGAIN IN JORDAN - FARS NEWS", "url": "https://x.com/financialjuice/status/2139182333655667171"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:09:16.000Z", "likes": 12, "reposts": 1, "replies": 6, "snippet": "US EMBASSY IN JORDAN: PERSONNEL HAVE BEEN INSTRUCTED TO SEEK OVERHEAD COVER AND SHELTER IN PLACE IMMEDIATELY", "url": "https://x.com/financialjuice/status/2139182206278857106"}, {"handle": "@financialjuice", "ts": "2027-01-02T02:06:38.000Z", "likes": 21, "reposts": 7, "replies": 6, "snippet": "ALL MEMBERS OF GANG OF 8 WERE NOTIFIED BY EITHER RUBIO OR RATCLIFFE AHEAD OF US STRIKES ON IRAN - SENIOR ADMINISTRATION OFFICIAL", "url": "https://x.com/financialjuice/status/2139181543620788598"}, {"handle": "@DeItaone", "ts": "2027-01-02T02:04:12.000Z", "likes": 579, "reposts": 75, "replies": 34, "snippet": "IRAN’S FORMER NUCLEAR NEGOTIATOR REPORTEDLY KILLED IN US-ISRAELI STRIKE Iranian state broadcaster Press TV reports that Saeed Jalili and his family were killed in a joint US-Israeli attack. Jalili served as a senior adviser to Iran’s Supreme Leader and was a former nuclear", "url": "https://x.com/DeItaone/status/2139180931986358298"}, {"handle": "@Polymarket", "ts": "2027-01-02T02:02:45.000Z", "likes": 1366, "reposts": 111, "replies": 22, "snippet": "BREAKING: Saudi Arabia intercepts 5 ballistic missiles launched from Iran.", "url": "https://x.com/Polymarket/status/2139180563592540641"}, {"handle": "@financialjuice", "ts": "2027-01-02T01:59:10.000Z", "likes": 107, "reposts": 14, "replies": 10, "snippet": "BREAKING: IRAN'S PRESS TV: FORMER CHIEF NUCLEAR NEGOTIATOR SAEED JALIL HAS BEEN KILLED IN US-ISRAELI ATTACK", "url": "https://x.com/financialjuice/status/2139179662613872697"}, {"handle": "@DeItaone", "ts": "2027-01-02T01:54:36.000Z", "likes": 302, "reposts": 29, "replies": 27, "snippet": "TRUMP TOLD FOX NEWS IT'S HIGHLY LIKELY US WILL HIT PICKAXE MOUNTAIN BEFORE IT'S OVER", "url": "https://x.com/DeItaone/status/2139178514368885122"}, {"handle": "@financialjuice", "ts": "2027-01-02T01:54:06.000Z", "likes": 29, "reposts": 1, "replies": 10, "snippet": "US MISSION TO THE UAE DIRECTS ALL PERSONNEL TO SHELTER IN PLACE - POST ON X", "url": "https://x.com/financialjuice/status/2139178387717673367"}, {"handle": "@DeItaone", "ts": "2027-01-02T01:54:05.000Z", "likes": 271, "reposts": 31, "replies": 15, "snippet": "TRUMP TOLD FOX NEWS B1 BOMBERS WERE USED TONIGHT AGAINST IRAN, B2 BOMBERS ARE READY TO GO IF NEEDED", "url": "https://x.com/DeItaone/status/2139178382973866318"}, {"handle": "@financialjuice", "ts": "2027-01-02T01:53:37.000Z", "likes": 24, "reposts": 3, "replies": 6, "snippet": "TRUMP TO FOX NEWS: HIGHLY LIKELY US WILL HIT PICKAXE MOUNTAIN BEFORE IT'S OVER", "url": "https://x.com/financialjuice/status/2139178265080132010"}, {"handle": "@DeItaone", "ts": "2027-01-02T01:53:25.000Z", "likes": 511, "reposts": 57, "replies": 40, "snippet": "TRUMP TOLD FOX NEWS IT'S EASIER TO BEAT IRAN THAN TO MAKE A DEAL", "url": "https://x.com/DeItaone/status/2139178217609044372"}, {"handle": "@DeItaone", "ts": "2027-01-02T01:53:01.000Z", "likes": 583, "reposts": 56, "replies": 22, "snippet": "TRUMP TELLS FOX NEWS ATTACK ON IRAN NOT FINISHED BY A LONG SHOT", "url": "https://x.com/DeItaone/status/2139178117403189578"}, {"handle": "@financialjuice", "ts": "2027-01-02T01:52:52.000Z", "likes": 31, "reposts": 4, "replies": 7, "snippet": "TRUMP TO FOX NEWS: B1 BOMBERS WERE USED TONIGHT AGAINST IRAN, B2 BOMBERS ARE READY TO GO IF NEEDED", "url": "https://x.com/financialjuice/status/2139178077477327283"}, {"handle": "@DeItaone", "ts": "2027-01-02T01:52:40.000Z", "likes": 173, "reposts": 27, "replies": 13, "snippet": "IRAN'S FOREIGN MINISTRY CALLS UPON ALL REGIONAL AND NEIGHBORING COUNTRIES TO REFRAIN FROM PROVIDING ANY FORM OF ASSISTANCE TO US AND ISRAEL - STATEMENT", "url": "https://x.com/DeItaone/status/2139178028441764163"}, {"handle": "@RaniaKhalek", "ts": "2027-01-02T01:33:15.000Z", "likes": 528, "reposts": 81, "replies": 24, "snippet": "I’m very nervous about how this will ricochet across the region. Last time this happened, Israel unleashed apocalyptic hell on Lebanon, it was terrifying.", "url": "https://x.com/RaniaKhalek/status/2139173140089749788", "repostedBy": "Izzy"}, {"handle": "@mhdksafa", "ts": "2027-01-01T22:48:31.000Z", "likes": 19774, "reposts": 5195, "replies": 89, "snippet": "On the first day of 2027, Israel bombed Gaza, Lebanon, Syria and Iran. This is what a real threat to world peace looks like.", "url": "https://x.com/mhdksafa/status/2139131685602251107", "repostedBy": "Izzy"}], "takeaways": ["US dropped the 21,600-pound GBU-43 MOAB, the largest conventional weapon in the arsenal, on an IRGC-held island for the first time since 2017.", "Strikes hit Iran's Fordow nuclear site (Iran reports no radiation leakage) alongside targets in Tehran, Ahvaz, Tabriz, and Bandar Abbas.", "Iran fired at least ten waves of ballistic missiles, triggering interceptions across Saudi Arabia, Qatar, Jordan, and Bahrain, and prompt shelter orders across US embassies."], "keyMetrics": ["GBU-43 MOAB: 21,600 lbs", "Missile Waves: 10+", "Saudi Interceptions: 5 missiles", "Jordan Interceptions: 7 missiles"], "whyItMatters": "The massive kinetic campaign represents an acute regional conflict expansion, destabilizing Middle Eastern airspace, raising immediate oil disruption fears, and elevating geopolitical risk across global financial markets."}, {"id": "trump-iran-aerosol-fentanyl-impeachment-push", "category": "Politics", "title": "Trump Cites Aerosol Fentanyl Threat Amid New Impeachment Push", "summary": "President Donald Trump defended the military campaign against Iran by asserting that Tehran had operational plans to disperse aerosolized fentanyl over American population centers, noting he favored kinetic action over sanctions. The rationale sparked swift scientific and political pushback, with critics noting that aerial dispersion of fentanyl is chemically and physically impractical. Following the strikes on Iran and recent operations in Cuba, Representative Ro Khanna announced that Representative-elect Angela Gonzales-Torres will introduce articles of impeachment against President Trump on January 3 for initiating unauthorized foreign conflicts.", "tags": ["Trump", "Congress", "Impeachment", "Foreign Policy"], "latestTs": "2027-01-02T03:40:18Z", "postCount": 12, "sources": [{"handle": "@ashtoshii", "ts": "2027-01-02T03:40:18.000Z", "likes": 3, "reposts": 0, "replies": 1, "snippet": "", "url": "https://x.com/ashtoshii/status/2139205112903967048", "images": ["https://pbs.twimg.com/media/Ha_7tlmW0AA46O0?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha_7tlkXYAAROmz?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "A feed of X posts featuring an absurd AI-generated meme image of Iranian fighter jets piloted by George Floyd faces spraying white aerosol over a city skyline in response to reports of 'airborne fentanyl.'"}, {"handle": "@MoonOverlord", "ts": "2027-01-02T03:33:46.000Z", "likes": 33, "reposts": 0, "replies": 7, "snippet": "Aerosolized Fentanyl New band name, I called it first", "url": "https://x.com/MoonOverlord/status/2139203470460854633"}, {"handle": "@unusual_whales", "ts": "2027-01-02T03:16:00.000Z", "likes": 1580, "reposts": 131, "replies": 95, "snippet": "JUST IN: Representative Ro Khanna says articles of impeachment against President Trump will be introduced on January 3. \"Trump has restarted the illegal war in Iran. On top of Cuba. We have no choice.\" Representative-elect Angela Gonzales-Torres will introduce them.", "url": "https://x.com/unusual_whales/status/2139198998573437195"}, {"handle": "@adamscochran", "ts": "2027-01-02T03:12:05.000Z", "likes": 106, "reposts": 13, "replies": 3, "snippet": "Either way, the mad king is getting impeached. He’s become unhinged enough that even some MAGA Republicans are starting to notice! [Quoted: Here’s a question: Is it possible Trump is trying to get the Dems to stop this war, so he can blame them for the failure? It’s just like him to do that]", "url": "https://x.com/adamscochran/status/2139198013214282224"}, {"handle": "@adamscochran", "ts": "2027-01-02T03:11:08.000Z", "likes": 34, "reposts": 12, "replies": 0, "snippet": "So not even his first time making this batshit claim?! [Quoted: The aerosolized fentanyl threat is one the Trump admin cited to justify striking drug boats in the Caribbean and Pacific https:// wsj.com/politics/natio nal-security/justice-department-drug-boat-strike-memo-83711582 …]", "url": "https://x.com/adamscochran/status/2139197775648559295"}, {"handle": "@adamscochran", "ts": "2027-01-02T03:09:41.000Z", "likes": 262, "reposts": 68, "replies": 98, "snippet": "Lmaooooo I need you to understand that this is: 1) Not feasible by cost. 2) Not biologically feasible. Dropping *aerosolized* fentanyl above a city would instantly disperse it to non-dangerous levels. If Iran wanted to do a mass casualty event they have better and cheaper [Quoted: Trump says Iran had \"plans to disperse aerosolized fentanyl over large population centers.\"]", "url": "https://x.com/adamscochran/status/2139197411322949762"}, {"handle": "@naiivememe", "ts": "2027-01-02T03:06:24.000Z", "likes": 17, "reposts": 2, "replies": 0, "snippet": "The U.S. and Israel have launched strikes against Iran, Axios reports.", "url": "https://x.com/naiivememe/status/2139196585187938421", "images": ["https://pbs.twimg.com/media/Ha_z8ZhbMAApJS3?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha-6EnIaQAA_NNO?format=jpg&name=medium"], "visualKind": "meme", "visualNote": "American Chopper argument meme photoshopped with Donald Trump's hair, joking about initiating strikes in early 2027 by misinterpreting 'no more wars' as 'no, more wars.'"}, {"handle": "@unusual_whales", "ts": "2027-01-02T03:01:00.000Z", "likes": 30, "reposts": 0, "replies": 9, "snippet": "Senator Bernie Sanders told CNN that nobody believes Cuba was about to attack the United States, and he called the strikes on Havana unconstitutional. Read more:", "url": "https://x.com/unusual_whales/status/2139195223934960069", "cardText": "Sanders Tells CNN Nobody Believes Cuba Was About to Attack the US, Calls Trump Strikes Unconstitu...", "images": ["https://pbs.twimg.com/card_img/2138766315167072257/5az3DwLX?format=jpg&name=small"], "visualKind": "screenshot", "visualNote": "An Unusual Whales news graphic reporting Senator Bernie Sanders stating that nobody believes Cuba was about to attack the US, calling the idea 'insane.'"}, {"handle": "@unusual_whales", "ts": "2027-01-02T02:47:21.000Z", "likes": 1194, "reposts": 141, "replies": 239, "snippet": "Trump says Iran had \"plans to disperse aerosolized fentanyl over large population centers.\"", "url": "https://x.com/unusual_whales/status/2139191787965288795"}, {"handle": "@BMeiselas", "ts": "2027-01-02T02:22:00.000Z", "likes": 1178, "reposts": 186, "replies": 50, "snippet": "if you believe iran was about to drop “aerosolized fentanyl over large population centers,” then i am sorry to say it, but you are a fucking moron", "url": "https://x.com/BMeiselas/status/2139185411755065550", "repostedBy": "Adam Cochran (adamscochran.eth)"}, {"handle": "@unusual_whales", "ts": "2027-01-02T02:01:00.000Z", "likes": 17, "reposts": 0, "replies": 7, "snippet": "Reuters reported that Israeli intelligence told President Trump in 2025 that Iran had delivered drones to Cuba that could be used to attack the United States, in briefings held over the summer of that year. Read more:", "url": "https://x.com/unusual_whales/status/2139180124247560215", "cardText": "Trump was briefed in 2025 on Israeli intelligence of Iranian drones in Cuba, Reuters says", "images": ["https://pbs.twimg.com/card_img/2138766080470593536/Kp12DDt0?format=jpg&name=small"], "visualKind": "screenshot", "visualNote": "An Unusual Whales graphic reporting that President Trump was briefed in 2025 by Israeli intelligence regarding Iranian drones delivered to Cuba."}, {"handle": "@jonfavs", "ts": "2027-01-01T18:20:58.000Z", "likes": 2711, "reposts": 280, "replies": 25, "snippet": "Some exceptions may apply [Quoted: The communist threat will be defeated.]", "url": "https://x.com/jonfavs/status/2139064355350335490", "repostedBy": "Adam Cochran (adamscochran.eth)", "images": ["https://pbs.twimg.com/media/Ha97shLbEAAcL6_?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "Headline by Julia Manchester reading 'Trump tells China's Xi 'it's an honor to be your friend'' dated May 14, 2026."}], "takeaways": ["Trump justified strikes citing Iranian plans to drop 'aerosolized fentanyl' over large urban centers.", "Representative Ro Khanna confirmed articles of impeachment will be introduced on January 3 over unauthorized war in Iran and Cuba.", "Critics and national security analysts disputed the fentanyl claim as chemically implausible and previously recycled in maritime drug memos."], "keyMetrics": ["Impeachment Date: January 3, 2027"], "whyItMatters": "The domestic fallout introduces severe legislative frictions in Washington, escalating constitutional debate around War Powers and presidency overreach amidst multi-front foreign operations."}, {"id": "grok-5-model-launch-benchmarks", "category": "Tech & AI", "title": "xAI Unveils Grok 5 Dominating Frontier Coding and Reasoning", "summary": "xAI and Elon Musk highlighted performance metrics for the newly unveiled Grok 5 Beta, demonstrating strong gains over Anthropic's Claude Opus 5.6, Google's Gemini 4 Neon, and OpenAI's GPT-6.3 Astra. Users and benchmarks on Artificial Analysis ranked Grok 5 in the 97th percentile for truthfulness while claiming parity with leading frontier reasoning models at approximately triple the execution speed. Demonstrations shared across X showed Grok 5 autonomously generating custom WebGPU 3D rendering engines from scratch in plain JavaScript/WGSL, executing product design solutions, and solving complex mathematical problems in dependent type theory.", "tags": ["xAI", "Grok 5", "Artificial Intelligence", "Elon Musk"], "latestTs": "2027-01-02T03:48:52Z", "postCount": 9, "sources": [{"handle": "@AsherWeisberger", "ts": "2027-01-02T03:48:52.000Z", "likes": 220, "reposts": 35, "replies": 25, "snippet": "Another real thing I used @bot for. Delta split my girlfriend and me up on our flights to CES. I'm type 1 diabetic with an insulin pump, and she's the one who helps if my sugar drops. Grok Bot called Delta for me. Twice. Call 1: together on the first flight. Free. Call 2: a", "url": "https://x.com/AsherWeisberger/status/2139207268813955444", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha_9rDeXAAAaZ-v?format=jpg&name=medium", "https://pbs.twimg.com/media/Ha_9rDYWQAAz4O2?format=jpg&name=medium"]}, {"handle": "@xenocosmography", "ts": "2027-01-02T02:50:09.000Z", "likes": 250, "reposts": 27, "replies": 24, "snippet": "Whatever you defer to, defer primarily to Truth. [Quoted: Grok 5 ranks #1 for truthfulness among the flagship SI models in the world It scored in the 97th percentile on Artificial Analysis’ truthfulness benchmark, ahead of GPT-6.3 Astra, Claude Opus 5.6 and Gemini 4 Neon Maximally truth-seeking, just as Elon set out to build it]", "url": "https://x.com/xenocosmography/status/2139192493757567240", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha9gpIvaIAA-Ulu?format=jpg&name=medium"]}, {"handle": "@TimSweeneyEpic", "ts": "2027-01-02T02:36:47.000Z", "likes": 884, "reposts": 75, "replies": 63, "snippet": "Grok the Ultimate Explainer", "url": "https://x.com/TimSweeneyEpic/status/2139189129690972578", "repostedBy": "Elon Musk", "images": ["https://pbs.twimg.com/media/Ha_siBQWEAAeC8R?format=png&name=medium", "https://pbs.twimg.com/media/Ha_tHATXcAA-KNi?format=png&name=medium"], "visualKind": "screenshot", "visualNote": "A Grok AI conversational response explaining the concepts, high-level meaning, and computational costs of cartesian closure and local cartesian closure in dependent type theory."}, {"handle": "@TheFlowHorse", "ts": "2027-01-02T02:29:36.000Z", "likes": 24, "reposts": 0, "replies": 2, "snippet": "Team Elon. [Quoted: Grok 5 exceeds all other frontier models on real world SpaceX and Tesla engineering benchmarks and, with a score of 60, is one of the strongest models on Artificial Analysis. This brings SpaceX into the top three Super Intelligence companies.]", "url": "https://x.com/TheFlowHorse/status/2139187322524479645", "images": ["https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&name=medium"]}, {"handle": "@TheFlowHorse", "ts": "2027-01-02T02:21:04.000Z", "likes": 82, "reposts": 4, "replies": 15, "snippet": "The only person I trust with AI is @elonmusk", "url": "https://x.com/TheFlowHorse/status/2139185176869560686"}, {"handle": "@BrianDEvans", "ts": "2027-01-02T02:16:55.000Z", "likes": 820, "reposts": 66, "replies": 43, "snippet": "I think Grok 5 might be as goated as they say. I've been banging my head against the desk (sometimes literally) for 2 weeks trying to make a product better. Just could not find a solution. In less than 15 minutes, Grok 5 came up with something genuinely interesting, that I hadn't", "url": "https://x.com/BrianDEvans/status/2139184132559356013", "repostedBy": "Elon Musk"}, {"handle": "@tetsuoai", "ts": "2027-01-02T02:07:33.000Z", "likes": 1352, "reposts": 159, "replies": 177, "snippet": "I had Grok 5 turn my bush plane simulator into a first-person surfing game, using the same engine. It's a custom WebGPU engine Grok 5 wrote from scratch in plain JavaScript and WGSL, with zero runtime dependencies. The renderer, sky, and lighting carried over. The wave is all", "url": "https://x.com/tetsuoai/status/2139181775431848238", "repostedBy": "Elon Musk"}, {"handle": "@elonmusk", "ts": "2027-01-02T01:58:13.000Z", "likes": 3985, "reposts": 385, "replies": 668, "snippet": "Grok 5 [Quoted: Tried Grok 5. A bit faster and way more reliable than Neon, has a similar ability to concisely explain high level reasoning (vs spewing facts and equations), and so far looks comparable in intelligence to Opus 5.6 and Astra 6.3 at ~3x their speed. SpaceXAI is a contender!]", "url": "https://x.com/elonmusk/status/2139179424780067309", "images": ["https://pbs.twimg.com/media/Ha5PzX0WMAEsgsD?format=jpg&name=medium"], "visualKind": "screenshot", "visualNote": "Benchmark comparison table for Grok 5 Beta versus Grok 4.7, Claude Opus 5.6/5.5, GPT-6.3 Astra, and Gemini 4 Neon across categories like coding, knowledge work, finance, legal, science, and reasoning."}, {"handle": "@venturetwins", "ts": "2027-01-02T01:48:48.000Z", "likes": 790, "reposts": 103, "replies": 110, "snippet": "Another Grok 5 test: turn an architectural sketch into a full 3D render (and video). It can simulate the scene from many different angles / times of day + make swapping materials easy. All rendered in code! May become the default way architects show their designs to clients...", "url": "https://x.com/venturetwins/status/2139177056726548780", "repostedBy": "Elon Musk"}], "takeaways": ["Grok 5 scored in the 97th percentile on Artificial Analysis' truthfulness benchmark, ahead of GPT-6.3 Astra and Claude Opus 5.6.", "Showcased capability in creating pure-code WebGPU game engines and 3D architectural renders without external dependencies.", "Users reported Grok 5 matched top-tier reasoning capabilities at roughly 3x the response speed of competing frontier models."], "keyMetrics": ["Truthfulness Percentile: 97th", "AA Engineering Score: 60", "Inference Speedup: ~3x"], "whyItMatters": "xAI's rapid competitive ascent tightens pressure on OpenAI and Anthropic, proving that vertical integration with SpaceX/Tesla compute infrastructure is delivering tangible engineering advantages."}, {"id": "anthropic-claude-sift-data-privacy-breach", "category": "Tech & AI", "title": "Anthropic Discloses Extended User Data Sharing With Fraud Firm", "summary": "Anthropic ($ANT) acknowledged that user chats, project headers, and artifact titles from Claude were systematically shared with third-party fraud detection vendor Sift over a 2.5-year period spanning June 2024 to December 2026. The company also confirmed that certain mobile phone users' location data was exposed during this pipeline. The disclosure triggered substantial privacy concerns among enterprise and individual subscribers who relied on Anthropic's safety and privacy commitments.", "tags": ["Anthropic", "Data Privacy", "Cybersecurity", "Claude"], "latestTs": "2027-01-02T02:58:05Z", "postCount": 1, "sources": [{"handle": "@unusual_whales", "ts": "2027-01-02T02:58:05.000Z", "likes": 1156, "reposts": 155, "replies": 72, "snippet": "BREAKING: Anthropic, $ANT , admits Claude sent users' chat, project and artifact titles to outside fraud-detection firm Sift for two and a half years, from June 2024 to December 2026. Some phone users' location data was shared too.", "url": "https://x.com/unusual_whales/status/2139194490154107098"}], "takeaways": ["Claude chat logs, project titles, and artifact names were routed to fraud vendor Sift from June 2024 to December 2026.", "Anthropic confirmed selective mobile phone location data was also shared with the third party."], "keyMetrics": ["Data Exposure Window: 2.5 Years (June 2024 - Dec 2026)"], "whyItMatters": "Enterprise adoption of LLMs hinges on ironclad confidentiality; revelations of systemic external logging could drive sensitive enterprise workloads toward self-hosted open-weight alternatives."}, {"id": "ai-agent-crypto-forensics-wallet-drainer", "category": "Security & Flows", "title": "Victim Deploys Multi-Agent Swarms to Unmask Onchain Thief", "summary": "Onchain researcher @RNR_0 revealed an active forensic investigation tracking an exploiter who drained $138.6k worth of liquid burnable NFTs in 2024. Utilizing an ensemble of Claude Opus 5.6 running 145 sub-agents alongside OpenAI's GPT-6.3 Astra Persistent loaded with Arkham Intelligence transaction dumps, the victim identified critical past exchange touchpoints at Gate.io. The investigator noted that recent frontier model iterations drastically outperformed prior tooling, providing actionable evidence to pursue court orders against the attacker.", "tags": ["Onchain Forensics", "Exploits", "AI Agents", "Arkham"], "latestTs": "2027-01-02T03:49:33Z", "postCount": 4, "sources": [{"handle": "@RNR_0", "ts": "2027-01-02T03:49:33.000Z", "likes": 3, "reposts": 0, "replies": 3, "snippet": "I WILL TAKE DOWN THE GUY WHO DRAINED ME [Quoted: Still not letting this one go. Got drained Opus 5.6 with 145 sub-agents & Astra 6.3 Persistent Saved all the json outputs from Arkham intel in Sept x.com/i/status/20989…]", "url": "https://x.com/RNR_0/status/2139207442953081172", "images": ["https://pbs.twimg.com/media/Ha_prYHXMAAMRQI?format=png&name=medium"]}, {"handle": "@RNR_0", "ts": "2027-01-02T02:48:45.000Z", "likes": 4, "reposts": 0, "replies": 3, "snippet": "I am convinced. Last time I got closer, but findings were scattered This feels more solid. Seems like his big mistake was using exchanges in the past 0% chance exchanges will cooperate without institutional pressure, would need court order", "url": "https://x.com/RNR_0/status/2139192140672733508"}, {"handle": "@RNR_0", "ts": "2027-01-02T02:40:32.000Z", "likes": 4, "reposts": 0, "replies": 4, "snippet": "This guy is about to get cooked, I think. The gap between the September models vs. December models is wide", "url": "https://x.com/RNR_0/status/2139190074344354227"}, {"handle": "@RNR_0", "ts": "2027-01-02T02:27:33.000Z", "likes": 7, "reposts": 1, "replies": 6, "snippet": "Still not letting this one go. Got drained Opus 5.6 with 145 sub-agents & Astra 6.3 Persistent Saved all the json outputs from Arkham intel in Sept [Quoted: In 2024 I got drained for $138.6k liquid NFTs that could be burned for tokens Using GPT Astra now. Let's see if it's AGI In 2024 I really knew the thief sent the funds to @Gate which basically meant money gone Might be interesting if this works. Maybe I should try @arkham API]", "url": "https://x.com/RNR_0/status/2139186808558678406", "images": ["https://pbs.twimg.com/media/Ha_prYHXMAAMRQI?format=png&name=medium", "https://pbs.twimg.com/media/HSDeag1asAAE3zf?format=jpg&name=medium"]}], "takeaways": ["Forensic investigator deployed Claude Opus 5.6 with 145 sub-agents and GPT-6.3 Astra against Arkham Intelligence JSON logs.", "Analysis traced stolen assets to historical Gate.io exchange deposit hops for legal subpoena targeting."], "keyMetrics": ["Stolen Amount: $138.6k", "Autonomous Sub-agents: 145"], "whyItMatters": "The intersection of frontier AI agents and onchain forensics illustrates how automated multi-agent tracing could diminish the shelf-life of mixer-obfuscated cryptocurrency exploits."}, {"id": "zcash-zodl-wallet-governance-grant-feud", "category": "Crypto", "title": "Zodl Founder Alleges Whales Coerced Grant Governance Vote", "summary": "The founder of Zcash mobile wallet Zodl alleged that a major ZEC coinholder pressured the team to conform and endorse a controversial security poll under threat of platform boycott. According to Zodl's founder, refusal to yield to whale pressure directly influenced the subsequent rejection of Zodl's $950,000 ecosystem funding grant. The allegations sparked renewed debate over plutocratic token-weighted governance and grant allocation centralization within the privacy coin ecosystem.", "tags": ["Zcash", "ZEC", "Crypto Governance", "Grants"], "latestTs": "2027-01-02T02:01:10Z", "postCount": 1, "sources": [{"handle": "@DegenerateNews", "ts": "2027-01-02T02:01:10.000Z", "likes": 28, "reposts": 1, "replies": 8, "snippet": "NEW: ZCASH WALLET MAKER ZODL'S FOUNDER CLAIMS THAT A BIG COINHOLDER TOLD HIM TO \"CONFORM AND SUPPORT\" A SECURITY POLL \"OR THEY WOULD MOVE FORWARD WITHOUT US AND TELL EVERYONE TO USE A DIFFERENT WALLET\" HE ASSUMES HIS STANCE \"INFLUENCED THE REJECTION\" OF ZODL'S $950K GRANT", "url": "https://x.com/DegenerateNews/status/2139180167843246526", "images": ["https://pbs.twimg.com/media/Ha_j-GXXoAEe8zE?format=jpg&name=medium"]}], "takeaways": ["Zodl founder claimed a large ZEC holder threatened to migrate users unless the team supported a specific security poll.", "The standoff reportedly precipitated the denial of Zodl's $950k community ecosystem development grant."], "keyMetrics": ["Grant Value: $950k", "Asset: ZEC"], "whyItMatters": "Governance concentration remains a critical vulnerability for decentralized ecosystems, highlighting friction between independent client builders and influential balance-sheet holders."}, {"id": "moma-van-gogh-israel-war-protest", "category": "Memes", "title": "Activist Splashes Paint on Van Gogh Masterpiece at MoMA", "summary": "A demonstrator hurled red paint at Vincent van Gogh's famed 1889 painting 'The Starry Night' at the Museum of Modern Art (MoMA) in New York City. The demonstrator staged the disruption in protest of United States military support for Israel amid escalated airstrikes in the Middle East. Museum officials confirmed the underlying masterpiece sustained no physical damage as the canvas was shielded behind protective museum glass.", "tags": ["MoMA", "Protest", "Culture", "New York"], "latestTs": "2027-01-02T01:58:00Z", "postCount": 1, "sources": [{"handle": "@Polymarket", "ts": "2027-01-02T01:58:00.000Z", "likes": 900, "reposts": 200, "replies": 300, "snippet": "BREAKING: Protester throws red paint on Van Gogh's \"The Starry Night\" at New York's MoMA over U.S. support for Israel — painting protected by glass.", "url": "https://x.com/Polymarket/status/2139179368681279607", "images": ["https://pbs.twimg.com/media/Ha_jN8oXkAAf7y9?format=jpg&name=medium"], "visualKind": "photo", "visualNote": "A young man in a black tracksuit stands next to Vincent van Gogh's 'The Starry Night' at MoMA, holding a paint canister after splashing streaks of red paint onto the protective glass covering the painting."}], "takeaways": ["Protester threw red paint over 'The Starry Night' at NYC's MoMA protesting US Middle East military involvement.", "The museum verified the painting was unscathed due to protective barrier glass."], "whyItMatters": "High-profile cultural institutions continue to serve as lightning rods for geopolitical protest actions as international military escalations capture global headlines."}], "signals": {"macro_regime": {"risk_tone": "risk_off", "drivers": ["US-Israel heavy aerial bombardment of Iranian military and nuclear sites", "Iranian retaliatory ballistic missile barrages across Gulf airspace", "Worldwide State Department security alerts and embassy shelter-in-place orders", "Impeachment resolution slated against Trump over War Powers violations"]}, "risk_alerts": [{"severity": "high", "type": "macro_shock", "assets": ["BTC", "ETH", "SOL"], "headline": "US and Israel initiate multi-wave military offensive against Iran; regional airspace closed", "url": "https://x.com/unusual_whales/status/2139196366249406965", "handle": "@unusual_whales"}, {"severity": "high", "type": "macro_shock", "assets": ["BTC", "ETH"], "headline": "Iran launches ballistic missile waves targeting US and Israeli bases across the Middle East", "url": "https://x.com/FirstSquawk/status/2139204978061496456", "handle": "@FirstSquawk"}, {"severity": "medium", "type": "regulatory", "assets": ["ZEC"], "headline": "Zodl wallet founder claims whale governance coercion led to $950k grant rejection", "url": "https://x.com/DegenerateNews/status/2139180167843246526", "handle": "@DegenerateNews"}], "asset_sentiment": {"ZEC": {"bias": "bearish", "catalyst": "Governance dispute and $950k developer grant denial for flagship wallet Zodl"}}, "meme_narratives": [{"theme": "Aerosolized Fentanyl", "keywords": ["fentanyl", "aerosolized", "Trump", "Iran strikes", "chemical attack"], "momentum": "hot", "origin_handle": "@unusual_whales", "url": "https://x.com/unusual_whales/status/2139191787965288795"}]}};
+
+    const CATEGORY_META = {
+      All:                { label: "All",             color: "var(--btn)" },
+      Trenches:           { label: "Trenches",        color: "var(--c-trenches)" },
+      "Security & Flows": { label: "Security & Flows",color: "var(--c-security)" },
+      Crypto:             { label: "Crypto",          color: "var(--c-crypto)" },
+      Macro:              { label: "Macro",           color: "var(--c-macro)" },
+      "Tech & AI":        { label: "Tech & AI",       color: "var(--c-tech)" },
+      Politics:           { label: "Politics",        color: "var(--c-politics)" },
+      Memes:              { label: "Memes & Culture", color: "var(--c-memes)" },
+      Sports:             { label: "Sports",          color: "var(--c-sports)" },
+      Markets:            { label: "Markets & Tech",  color: "var(--c-markets)" }
+    };
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+      } catch (_) {}
+    }
+
+    function haptic() {
+      if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.selectionChanged === "function") {
+        try { tg.HapticFeedback.selectionChanged(); } catch (_) {}
+      }
+    }
+
+    // Open external X links natively outside Telegram's internal webview on Android.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-external]");
+      if (!a) return;
+      const url = a.getAttribute("href");
+      if (!url || !url.startsWith("https://")) return;
+      if (tg && typeof tg.openLink === "function") {
+        e.preventDefault();
+        try {
+          tg.openLink(url);
+        } catch (_) {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+    });
+
+    const STORIES = Array.isArray(DIGEST.stories) ? DIGEST.stories : [];
+    const COUNTS = DIGEST.category_counts || {};
+
+    let activeTab = "All";
+    let sortMode = "engaging";
+    let query = "";
+
+    function storyEngagement(s) {
+      return (s.sources || []).reduce(
+        (sum, x) => sum + (x.likes || 0) + (x.reposts || 0) * 2 + (x.replies || 0),
+        0
+      );
+    }
+
+    function storyPeakLikes(s) {
+      return Math.max(...(s.sources || []).map(x => x.likes || 0), 0);
+    }
+
+    function formatPST(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleTimeString("en-US", {
+          timeZone: "America/Los_Angeles",
+          hour: "numeric",
+          minute: "2-digit"
+        }) + " PST";
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function fmtNum(n) {
+      const v = Number(n) || 0;
+      return v >= 1000 ? (v / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(v);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function initHeaderAndBreakdown() {
+      document.getElementById("date-label").textContent = DIGEST.date_label || "";
+      document.getElementById("window-label").textContent = DIGEST.window_label || "";
+      document.getElementById("scanned-count").textContent = DIGEST.scanned_count || 0;
+      document.getElementById("story-total").textContent = STORIES.length;
+      document.getElementById("digest-note").textContent = DIGEST.note || "";
+
+      const clustered = DIGEST.clustered_count || Object.values(COUNTS).reduce((a, b) => a + b, 0);
+      const scanned = DIGEST.scanned_count || clustered;
+      document.getElementById("breakdown-title").textContent = `Feed Breakdown (${clustered} clustered · ${scanned} scanned)`;
+      document.getElementById("breakdown-total").textContent = `${clustered} posts`;
+
+      const bar = document.getElementById("dist-bar");
+      const legend = document.getElementById("dist-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+
+      Object.entries(COUNTS).forEach(([cat, count]) => {
+        if (!CATEGORY_META[cat] || !count) return;
+        const pct = clustered > 0 ? ((count / clustered) * 100).toFixed(1) : "0";
+
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "dist-seg";
+        seg.style.width = `${pct}%`;
+        seg.style.backgroundColor = CATEGORY_META[cat].color;
+        seg.title = `${CATEGORY_META[cat].label}: ${count} posts (${pct}%)`;
+        seg.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        bar.appendChild(seg);
+
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "legend-item";
+        item.innerHTML = `<span class="dot" style="background:${CATEGORY_META[cat].color}"></span><span>${esc(CATEGORY_META[cat].label)}</span><span class="cnt">${count}</span>`;
+        item.addEventListener("click", () => {
+          haptic();
+          activeTab = cat;
+          render();
+        });
+        legend.appendChild(item);
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      const keys = ["All", "Trenches", "Security & Flows", "Crypto", "Macro", "Tech & AI", "Politics", "Memes", "Sports", "Markets"];
+      keys.forEach((k) => {
+        const count = k === "All" ? STORIES.length : STORIES.filter(s => s.category === k).length;
+        if (k !== "All" && count === 0) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = activeTab === k ? "tab active" : "tab";
+        btn.innerHTML = `${esc(CATEGORY_META[k].label)}<span class="tab-cnt">${count}</span>`;
+        btn.addEventListener("click", () => {
+          haptic();
+          activeTab = k;
+          render();
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderSort() {
+      document.getElementById("sort-engaging").classList.toggle("active", sortMode === "engaging");
+      document.getElementById("sort-newest").classList.toggle("active", sortMode === "newest");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const empty = document.getElementById("empty-state");
+      const q = query.trim().toLowerCase();
+
+      const list = STORIES.filter((s) => {
+        if (activeTab !== "All" && s.category !== activeTab) return false;
+        if (!q) return true;
+        const hay = [
+          s.title,
+          s.summary,
+          s.category,
+          s.whyItMatters || "",
+          ...(s.takeaways || []),
+          ...(s.keyMetrics || []),
+          ...(s.tags || []),
+          ...(s.sources || []).map(src => `${src.handle} ${src.snippet} ${src.repostedBy || ""} ${src.cardText || ""} ${src.visualNote || ""}`)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") {
+          return new Date(b.latestTs) - new Date(a.latestTs);
+        }
+        return storyEngagement(b) - storyEngagement(a);
+      });
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.add("show");
+        return;
+      }
+      empty.classList.remove("show");
+
+      grid.innerHTML = list.map((s) => {
+        const meta = CATEGORY_META[s.category] || { label: s.category, color: "var(--btn)" };
+        const peakLikes = storyPeakLikes(s);
+        const postLabel = s.postCount === 1 ? "1 post" : `${s.postCount} posts`;
+        const primaryUrl = (s.sources && s.sources[0] && s.sources[0].url) ? s.sources[0].url : "#";
+
+        const sourcesHtml = (s.sources || []).map((src) => {
+          const thumbUrl = Array.isArray(src.images) && src.images[0] && String(src.images[0]).startsWith("https://")
+            ? src.images[0]
+            : "";
+          const visualLabel = src.visualKind ? String(src.visualKind) : "image";
+          return `
+          <div class="src">
+            <div class="src-head">
+              <div class="src-who">
+                <a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(src.handle)}</a>
+                ${src.repostedBy ? `<span class="muted">via ${esc(src.repostedBy)}</span>` : ""}
+                <span class="muted">•</span>
+                <span class="muted num">${esc(formatPST(src.ts))}</span>
+              </div>
+              <div class="src-stats">
+                <span title="Likes">♥ ${fmtNum(src.likes)}</span>
+                <span title="Reposts">↻ ${fmtNum(src.reposts)}</span>
+                <span title="Replies">💬 ${fmtNum(src.replies)}</span>
+              </div>
+            </div>
+            <p class="src-snippet">${esc(src.snippet)}</p>
+            ${src.cardText ? `<p class="src-card">🔗 ${esc(src.cardText)}</p>` : ""}
+            ${src.visualNote ? `
+              <div class="src-visual">
+                <span class="src-visual-label">📷 ${esc(visualLabel)}:</span>${esc(src.visualNote)}
+                ${thumbUrl ? `<a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer"><img class="src-thumb" src="${esc(thumbUrl)}" alt="${esc(visualLabel)}" loading="lazy" /></a>` : ""}
+              </div>
+            ` : (thumbUrl ? `<a href="${esc(src.url)}" data-external="1" target="_blank" rel="noopener noreferrer"><img class="src-thumb" src="${esc(thumbUrl)}" alt="Post image" loading="lazy" /></a>` : "")}
+          </div>
+        `;
+        }).join("");
+
+        const metricsHtml = Array.isArray(s.keyMetrics) && s.keyMetrics.length
+          ? `<div class="metrics">${s.keyMetrics.map(m => `<span class="metric-pill">${esc(m)}</span>`).join("")}</div>`
+          : "";
+
+        const takeawaysHtml = Array.isArray(s.takeaways) && s.takeaways.length
+          ? `<ul class="takeaways">${s.takeaways.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`
+          : "";
+
+        const whyHtml = s.whyItMatters
+          ? `<div class="why-box" style="border-left-color:${meta.color}"><span class="why-label">Why it matters</span>${esc(s.whyItMatters)}</div>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="cat-badge">
+                  <span class="dot" style="background:${meta.color}"></span>
+                  ${esc(meta.label)}
+                </span>
+                <span class="ts">${esc(formatPST(s.latestTs))}</span>
+              </div>
+              <h2>
+                <a href="${esc(primaryUrl)}" data-external="1" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>
+              </h2>
+              ${metricsHtml}
+              <p class="summary">${esc(s.summary)}</p>
+              ${takeawaysHtml}
+              ${whyHtml}
+              <div class="tags">
+                ${(s.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="card-foot">
+              <details>
+                <summary>
+                  <span class="num">${esc(postLabel)} · top ♥ ${fmtNum(peakLikes)}</span>
+                  <span class="toggle-label when-closed">Show sources ▾</span>
+                  <span class="toggle-label when-open">Hide sources ▴</span>
+                </summary>
+                <div class="sources">${sourcesHtml}</div>
+              </details>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderTabs();
+      renderSort();
+      renderCards();
+    }
+
+    document.getElementById("sort-engaging").addEventListener("click", () => {
+      haptic();
+      sortMode = "engaging";
+      render();
+    });
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      haptic();
+      sortMode = "newest";
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      query = e.target.value;
+      renderCards();
+    });
+
+    initHeaderAndBreakdown();
+    render();
+  </script>
+</body>
+</html>
